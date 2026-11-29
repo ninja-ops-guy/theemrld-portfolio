@@ -153,10 +153,22 @@ def validate_v2(m: dict) -> dict:
     need(isinstance(changed, list) and changed and all(type(n) is int and 1 <= n <= m['page_count'] for n in changed)
          and changed == sorted(set(changed)), 'Changed pages must be unique sorted page numbers')
     if m['edition'] == 'ixiv':
-        need(m['page_count'] == 514, 'I–XIV release must stop at page 514')
+        pagination = m.get('pagination')
+        if pagination:
+            need(not m.get('finished_only') and pagination.get('source_release') == 'ixiv-9b2f94974027'
+                 and pagination.get('source_page_count') == 514, 'Unknown pagination source')
+            groups = pagination.get('pages', [])
+            need(isinstance(groups, list) and len(groups) == m['page_count']
+                 and all(isinstance(g, list) and g for g in groups), 'Pagination inventory mismatch')
+            originals = [n for group in groups for n in group if type(n) is int]
+            additions = [n for group in groups for n in group if type(n) is not int]
+            need(sorted(originals) == list(range(1, 515)) and sorted(additions) == ['her', 'route']
+                 and groups[-1] == [514], 'Pagination must preserve every original page and the final coda')
+        else:
+            need(m['page_count'] == 514, 'I–XIV page-count changes require an explicit pagination migration')
+            need(changed == list(range(1, 515)), 'I–XIV first release needs the complete image inventory')
         need(all(i['path'] == f'techops-comic/volumes-i-xiv/{n:03d}.webp'
                  for n, i in enumerate(m['images'], 1)), 'I–XIV image paths differ from registered folder')
-        need(changed == list(range(1, 515)), 'I–XIV first release needs the complete image inventory')
     for field in ('content_revision', 'compatibility_revision'):
         need(bool(re.fullmatch('[a-z0-9][a-z0-9-]{0,119}', m[field])), 'Invalid revision identity')
     corrections = m['corrections']
