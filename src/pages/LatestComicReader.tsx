@@ -45,7 +45,6 @@ function bookmark(book: Book) {
     if (!migration || migration.toRevision !== book.revision) return 0;
     const old = localStorage.getItem(`techops-hero:${book.id}:${migration.fromRevision}:page`);
     const mapped = old ? migration.pages[old] : 0;
-    if (mapped) localStorage.setItem(key, String(mapped));
     return mapped || 0;
   } catch { return 0; }
 }

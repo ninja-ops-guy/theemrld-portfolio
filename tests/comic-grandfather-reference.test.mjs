@@ -13,8 +13,8 @@ test('Felicia grandfather artwork is the approved XIII 29 replacement', () => {
     '3428da2138356ed243b0a8419baed0efd4e25ad794990bea4879e359fd5c9e38');
 });
 
-test('only XIII page 29 redirects to the corrected local artwork', () => {
-  assert.match(reader, /book\.id === 'xiii-r' && page === 29/);
+test('only the historical XIII revision page 29 redirects to the corrected local artwork', () => {
+  assert.match(reader, /book\.id === 'xiii-r' && book\.revision === 'corrected-85c2fbd8c80b' && page === 29/);
   assert.match(reader, /grandfatherArtFix/);
   assert.match(reader, /\$\{book\.imageBase\}\$\{String\(page\)\.padStart\(3, '0'\)\}\.webp/);
 });

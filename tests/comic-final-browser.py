@@ -201,6 +201,20 @@ try:
                     expect(page.locator('.comic-current-continue')).to_have_count(0)
                 checked(f'{name}: {id} PDF link, loaded pages, navigation, scenes, ending and continuation')
 
+            migrations = json.loads((ROOT / 'src/data/comic-bookmark-migrations.json').read_text())
+            for edition, old_page in [('g',314), ('xiii-r',24), ('ixiv',319)]:
+                migration = migrations[edition]
+                expected_page = migration['pages'][str(old_page)]
+                page.evaluate('''([edition, migration, oldPage]) => {
+                    localStorage.removeItem(`techops-hero:${edition}:${migration.toRevision}:page`);
+                    localStorage.setItem(`techops-hero:${edition}:${migration.fromRevision}:page`, String(oldPage));
+                }''', [edition, migration, old_page])
+                page.goto(reader_url(edition), wait_until='domcontentloaded')
+                page.get_by_role('button', name=f'Resume · p. {expected_page}', exact=False).click()
+                expect(page.get_by_label('Jump to page', exact=True)).to_have_value(str(expected_page))
+                page_image(page)
+            checked(f'{name}: prior-edition bookmarks resume at the same story beats')
+
             collection_requests = []
             def record_artwork(request):
                 if request.resource_type == 'image' and (
