@@ -13,9 +13,9 @@
       "title": "The corrected collection",
       "pageCount": 318,
       "revision": "g-pacing-5508929170ca",
-      "pdfFilename": "TechOps-Hero-G-Approved-Localized-Revision.pdf",
-      "pdfSha256": "bdbde28151a56f7ca70b591f16a57db65d61b3efaeef9cb3bf8c552c7e361ac8",
-      "pdfBytes": 540793694,
+      "pdfFilename": "TechOps-Hero-G-XII-Bridge.pdf",
+      "pdfSha256": "5508929170ca9e25e60f39338cd6d624508e46ccad252ea034e0e4d675e121eb",
+      "pdfBytes": 388224495,
       "imagePath": "techops-comic/revision-g/",
       "width": 2160,
       "height": 3240,
@@ -708,12 +708,12 @@
           }
         ]
       },
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/c6612934ab30bde2a11d54ab63b41c3d25ffbc08/techops-comic/revision-g/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-g-localized-bdbde28151a5/TechOps-Hero-G-Approved-Localized-Revision.pdf",
-      "mediaCommit": "c6612934ab30bde2a11d54ab63b41c3d25ffbc08",
-      "releaseTag": "techops-g-localized-bdbde28151a5",
-      "publisherRelease": "g-localized-bdbde28151a5",
-      "contentRevision": "g-localized-bdbde28151a5"
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/db0171706088539ace9f935c0a4b3938213a0fbe/techops-comic/revision-g/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-g-pacing-5508929170ca/TechOps-Hero-G-XII-Bridge.pdf",
+      "mediaCommit": "db0171706088539ace9f935c0a4b3938213a0fbe",
+      "releaseTag": "techops-g-pacing-5508929170ca",
+      "publisherRelease": "g-pacing-5508929170ca",
+      "contentRevision": "g-pacing-5508929170ca"
     },
     "xiii-r": {
       "id": "xiii-r",
