@@ -721,10 +721,10 @@
       "title": "The Last Launch",
       "pageCount": 54,
       "revision": "xiii-r-pacing-871ae2eed74f",
-      "releaseTag": "techops-xiii-grandfather-pdf-20261113",
-      "pdfFilename": "TechOps-Hero-Volume-XIII-The-Last-Launch-Grandfather-Corrected.pdf",
-      "pdfSha256": "d9a88cae0217cc0ece73955b96e187a93b0e33f0d0da092cea0588e14db2047d",
-      "pdfBytes": 66806862,
+      "releaseTag": "techops-xiii-r-pacing-871ae2eed74f",
+      "pdfFilename": "TechOps-Hero-XIII-Pacing-Revised.pdf",
+      "pdfSha256": "871ae2eed74f422869fd783ade2c07cff4f5ed8ceaaf5eb19f5eeaf0ef9b57f4",
+      "pdfBytes": 24915711,
       "imagePath": "techops-comic/volume-xiii-revised/",
       "width": 2160,
       "height": 3240,
@@ -833,8 +833,11 @@
           }
         ]
       },
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/aa8c132035a46e73fb47ee14e05e371909799d64/techops-comic/volume-xiii-revised/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiii-grandfather-pdf-20261113/TechOps-Hero-Volume-XIII-The-Last-Launch-Grandfather-Corrected.pdf"
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/f87002503fdc50206054d165bc86c6c6b3bb8fe9/techops-comic/volume-xiii-revised/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiii-r-pacing-871ae2eed74f/TechOps-Hero-XIII-Pacing-Revised.pdf",
+      "mediaCommit": "f87002503fdc50206054d165bc86c6c6b3bb8fe9",
+      "publisherRelease": "xiii-r-pacing-871ae2eed74f",
+      "contentRevision": "xiii-r-pacing-871ae2eed74f"
     },
     "xiv": {
       "id": "xiv",
