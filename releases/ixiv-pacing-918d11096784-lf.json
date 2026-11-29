@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "release_id": "ixiv-pacing-918d11096784-lf",
+  "manifest_sha256": "bf5ae736a0e4fe4b9d9d1e8820247907b496bcbf2b73ddbef4bf196f256fbba4",
+  "requests": {
+    "xii-xiii-pacing-publish-20261129-02": {
+      "binding": {
+        "action": "publish",
+        "expected_head": "1a59ec3c9ec7a505ea3116309f7de64828aff4f1",
+        "manifest_sha256": "bf5ae736a0e4fe4b9d9d1e8820247907b496bcbf2b73ddbef4bf196f256fbba4"
+      },
+      "first_run": "46302319649"
+    }
+  },
+  "phase": "REGISTERED",
+  "last_request": "xii-xiii-pacing-publish-20261129-02",
+  "last_run": "46302319649",
+  "source": {
+    "phase": "SOURCE_AVAILABLE_NOT_YET_VERIFIED",
+    "reason": "ZIP metadata matches; source bytes have not yet been verified.",
+    "source_url": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-ixiv-pacing-918d11096784",
+    "hash_verified": false
+  }
+}
