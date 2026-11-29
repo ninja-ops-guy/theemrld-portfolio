@@ -18,11 +18,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 MANIFEST = json.loads((ROOT / 'src/data/comic-current-editions.json').read_text(encoding='utf-8'))
 LABELS = json.loads((ROOT / 'src/data/comic-display-labels.json').read_text(encoding='utf-8'))
 SERVING = json.loads((ROOT / 'src/data/comic-collection-serving.json').read_text(encoding='utf-8'))
-LEGACY_COUNTS = {'g': 316, 'xiii-r': 49, 'xiv': 133}
-IXIV_RELEASE = 'ixiv-9b2f94974027'
+LEGACY_COUNTS = {'g': 318, 'xiii-r': 54, 'xiv': 133}
+IXIV_RELEASE = 'ixiv-pacing-918d11096784'
 BOOK_COUNTS = dict(LEGACY_COUNTS)
 if MANIFEST['books'].get('ixiv', {}).get('publisherRelease') == IXIV_RELEASE:
-    BOOK_COUNTS['ixiv'] = 514
+    BOOK_COUNTS['ixiv'] = 512
 ORDER = ['ixiv', *LEGACY_COUNTS] if 'ixiv' in BOOK_COUNTS else list(LEGACY_COUNTS)
 COLLECTION = MANIFEST['books']['g']
 COLLECTION_PATH = f"{SERVING['directory']}/{COLLECTION['mediaCommit']}/"

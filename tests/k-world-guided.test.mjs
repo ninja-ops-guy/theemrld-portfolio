@@ -29,7 +29,7 @@ test('The published score preserves Iona’s cues and matches the memory artwork
   assert.equal(score.minimumPlayMs, 30000);
   assert.deepEqual(score.quietPages.filter(q=>q.edition!=='ixiv'), [{ edition: 'g', number: 136 }]);
   assert.deepEqual(score.quietPages.filter(q=>q.edition==='ixiv').map(q=>q.number),
-    GUIDED_EDITIONS.ixiv ? [138,319,320,321,344,346,376,377,510,511,512,513,514] : []);
+    GUIDED_EDITIONS.ixiv ? [138,321,322,323,343,345,374,375,508,509,510,511,512] : []);
   assert.equal(resolveGuidedCue(score, at(137, 'g')).id, 'iona-building-blast');
   for (const page of [136, 174, 205, 214, 219]) {
     assert.equal(resolveGuidedCue(score, at(page, 'g')), null);
@@ -135,7 +135,7 @@ test('Cue identity changes when a song or its scope changes', () => {
 test('immediate cue pages survive import and reject invalid edition or page values', () => {
   const input = { ...emptyGuidedScore(), immediateCuePages: [{ edition: 'g', number: 53 }] };
   assert.deepEqual(parseGuidedScore(JSON.stringify(input)).immediateCuePages, input.immediateCuePages);
-  for (const immediateCuePages of [{}, [{ edition: 'g', number: 317 }], [{ edition: 'other', number: 53 }]]) {
+  for (const immediateCuePages of [{}, [{ edition: 'g', number: GUIDED_EDITIONS.g.pageCount + 1 }], [{ edition: 'other', number: 53 }]]) {
     assert.throws(() => validateGuidedScore({ ...input, immediateCuePages }), /immediate cue page/i);
   }
 });

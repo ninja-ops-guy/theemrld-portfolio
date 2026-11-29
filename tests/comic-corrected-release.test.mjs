@@ -7,7 +7,7 @@ const hashes={g:'c18407af88e9ba6dbb5ed4707fc998bd19e12d31c59b2f92b87f58d8a0bfa50
 function assertExactReleasePdfUrl(book, tag, filename) {
   assert.equal(book.pdfUrl, `https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/${tag}/${filename}`);
 }
-test('corrected masters retain exact identities and counts',()=>{for(const [id,count] of Object.entries({g:316,'xiii-r':49,xiv:133})){const b=manifest.books[id];assert.equal(b.pageCount,count);if (b.publisherRelease) {
+test('corrected masters retain exact identities and counts',()=>{for(const [id,count] of Object.entries({g:318,'xiii-r':54,xiv:133})){const b=manifest.books[id];assert.equal(b.pageCount,count);if (b.publisherRelease) {
   assert.match(b.publisherRelease, /^[a-z0-9][a-z0-9-]{0,79}$/);
   const approved=JSON.parse(readFileSync(new URL(`../publishing/releases/${b.publisherRelease}.json`,import.meta.url)));
   assert.equal(approved.schema_version,2); assert.notEqual(approved.lifecycle,'retired');
@@ -17,33 +17,15 @@ test('corrected masters retain exact identities and counts',()=>{for(const [id,c
   assert.equal(b.revision,approved.compatibility_revision); assert.equal(b.releaseTag,approved.source.tag);
   assert.ok(approved.corrections.length>0 && approved.corrections.every(c=>['included','not_applicable'].includes(c.status) && c.evidence));
 } else assert.equal(b.pdfSha256,hashes[id]);assert.match(b.imageBase,new RegExp(`/[a-f0-9]{40}/techops-comic/`));assert.match(b.pdfUrl,/^https:\/\/github\.com\/ninja-ops-guy\/theemrld-portfolio\/releases\/download\//);}});
-test('Volume XIII PDF download uses independently verified grandfather-corrected release',()=>{
+test('Volume XIII pacing release preserves the grandfather correction and exact source pins',()=>{
   const book=manifest.books['xiii-r'];
-  const published=JSON.parse(readFileSync(new URL('../public/techops-comic/current-editions.json',import.meta.url)));
-  const original='techops-corrected-20261110-c18407af-97f16edf';
-  const pdfTag='techops-xiii-grandfather-pdf-20261113';
-  const name='TechOps-Hero-Volume-XIII-The-Last-Launch-Grandfather-Corrected.pdf';
-  assert.equal(book.releaseTag,pdfTag);
-  assert.equal(book.pdfFilename,name);
-  assert.equal(book.pdfSha256,'d9a88cae0217cc0ece73955b96e187a93b0e33f0d0da092cea0588e14db2047d');
-  assert.equal(book.pdfBytes,66806862);
-  assert.equal(book.pdfUrl,'https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/'+pdfTag+'/'+name);
-  assert.deepEqual(published.books['xiii-r'],book);
-  assert.equal(book.pageCount,49);
-  assert.equal(book.revision,'corrected-85c2fbd8c80b');
-  const collection=manifest.books.g;
-  assert.deepEqual(published.books.g,collection);
-  if (collection.publisherRelease) {
-    assert.match(collection.publisherRelease,/^[a-z0-9][a-z0-9-]{0,79}$/);
-    const approved=JSON.parse(readFileSync(new URL(`../publishing/releases/${collection.publisherRelease}.json`,import.meta.url)));
-    assert.equal(approved.schema_version,2);
-    assert.notEqual(approved.lifecycle,'retired');
-    assert.equal(approved.edition,'g');
-    assertExactReleasePdfUrl(collection,approved.source.tag,approved.pdf.filename);
-  } else {
-    assertExactReleasePdfUrl(collection,original,'TechOps-Hero-Revision-G-Complete.pdf');
-  }
-  assert.equal(manifest.books['xiii-r'].imageBase.includes('/aa8c132035a46e73fb47ee14e05e371909799d64/'),true);
+  const m=JSON.parse(readFileSync(new URL('../publishing/releases/xiii-r-pacing-871ae2eed74f.json',import.meta.url)));
+  assert.equal(book.pageCount,54);
+  assert.equal(book.publisherRelease,m.id);
+  assert.equal(book.pdfSha256,m.pdf.sha256);
+  assertExactReleasePdfUrl(book,m.source.tag,m.pdf.filename);
+  const reader=readFileSync(new URL('../src/pages/LatestComicReader.tsx',import.meta.url),'utf8');
+  assert.ok(reader.includes("book.revision === 'corrected-85c2fbd8c80b' && page === 29"));
 });
 
 test('G PDF URL binding rejects wrong tags and filenames and preserves legacy fallback',()=>{
@@ -68,19 +50,19 @@ test('combined I-XIV soundtrack and PDF pins stay within the approved release',(
   const b=manifest.books.ixiv;
   if(!b){assert.equal(GUIDED_EDITIONS.ixiv,undefined);return;}
   const m=JSON.parse(readFileSync(new URL('../publishing/releases/'+b.publisherRelease+'.json',import.meta.url)));
-  assert.equal(m.page_count,514);
+  assert.equal(m.page_count,512);
   assert.equal(b.pdfSha256,m.pdf.sha256);
   assert.equal(b.pdfBytes,m.pdf.bytes);
-  assert.ok(m.delivery?.tag);
+  assert.ok(m.delivery?.tag || m.source?.tag);
   if(m.finished_only===true) {
     assert.equal(Object.hasOwn(m,'source'),false);
     assert.equal(b.mediaCommit,m.delivery.media_commit);
-  } else assert.notEqual(m.delivery.tag,m.source.tag);
-  assertExactReleasePdfUrl(b,m.delivery.tag,m.pdf.filename);
+  } else if(m.delivery) assert.notEqual(m.delivery.tag,m.source.tag);
+  assertExactReleasePdfUrl(b,m.delivery?.tag ?? m.source.tag,m.pdf.filename);
   const score=validateGuidedScore(JSON.parse(readFileSync(new URL('../public/k-world/guided-cues.json',import.meta.url))));
   assert.equal(score.cues.filter(c=>c.edition==='ixiv').length,82);
   assert.ok(score.cues.some(c=>c.edition==='ixiv'&&resolveGuidedCue(score,{edition:'ixiv',page:c.startPage,revision:b.revision})===c));
-  for(let p=510;p<=514;p++) {
+  for(let p=508;p<=512;p++) {
     assert.equal(resolveGuidedCue(score,{edition:'ixiv',page:p,revision:b.revision}),null);
     assert.ok(score.quietPages.some(entry=>entry.edition==='ixiv'&&entry.number===p));
   }
