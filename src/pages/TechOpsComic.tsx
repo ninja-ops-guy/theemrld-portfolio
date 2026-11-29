@@ -6,7 +6,7 @@ import source from '../data/comic-current-editions.json';
 export default function TechOpsComic() {
   const [params] = useSearchParams();
   const edition = params.get('edition');
-  const current = edition === 'g' || edition === 'xiii-r' || edition === 'xiv' || (edition === 'ixiv' && ['ixiv-9b2f94974027', 'ixiv-pacing-918d11096784'].includes((source.books as Record<string, {publisherRelease?: string}>).ixiv?.publisherRelease ?? ''));
+  const current = edition === 'g' || edition === 'xiii-r' || edition === 'xiv' || (edition === 'ixiv' && ['ixiv-9b2f94974027', 'ixiv-pacing-918d11096784-lf'].includes((source.books as Record<string, {publisherRelease?: string}>).ixiv?.publisherRelease ?? ''));
   if (current || (!edition && !params.has('page'))) return <LatestComicReader key={edition === 'xiii-r' ? 'xiii-r' : 'collection'} />;
 
   // Retired editions go to the correct current book, not to an unrelated old page number.

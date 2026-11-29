@@ -18,7 +18,7 @@ const books = Object.fromEntries(Object.entries(source.books).map(([id, book]) =
   ...book, ...displayLabels[id as keyof typeof displayLabels],
 }])) as Record<string, Book>;
 const legacyEditions = ['g', 'xiii-r', 'xiv'];
-const ixivReady = ['ixiv-9b2f94974027', 'ixiv-pacing-918d11096784'].includes(books.ixiv?.publisherRelease ?? '');
+const ixivReady = ['ixiv-9b2f94974027', 'ixiv-pacing-918d11096784-lf'].includes(books.ixiv?.publisherRelease ?? '');
 const editionOrder = ixivReady ? ['ixiv', ...legacyEditions] : legacyEditions;
 const defaultEdition = ixivReady ? 'ixiv' : 'g';
 const base = import.meta.env.BASE_URL + 'techops-comic/';

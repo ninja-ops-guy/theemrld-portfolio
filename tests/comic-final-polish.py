@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BOOKS=json.loads((ROOT/'src/data/comic-current-editions.json').read_text(encoding='utf-8'))['books']
 LABELS=json.loads((ROOT/'src/data/comic-display-labels.json').read_text(encoding='utf-8'))
 IDS=['g','xiii-r','xiv']
-if BOOKS.get('ixiv',{}).get('publisherRelease')=='ixiv-pacing-918d11096784': IDS.append('ixiv')
+if BOOKS.get('ixiv',{}).get('publisherRelease')=='ixiv-pacing-918d11096784-lf': IDS.append('ixiv')
 BASE=os.environ.get('COMIC_BASE_URL','http://127.0.0.1:4173/').rstrip('/')+'/'
 OUT=Path(os.environ.get('COMIC_QA_DIR','qa/comic-final'))
 OUT.mkdir(parents=True,exist_ok=True)
