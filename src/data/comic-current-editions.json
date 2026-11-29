@@ -708,12 +708,12 @@
           }
         ]
       },
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/db0171706088539ace9f935c0a4b3938213a0fbe/techops-comic/revision-g/",
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/2b616c6fd87469dca25737ab3bea8c0124c0475e/techops-comic/revision-g/",
       "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-g-pacing-5508929170ca/TechOps-Hero-G-XII-Bridge.pdf",
-      "mediaCommit": "db0171706088539ace9f935c0a4b3938213a0fbe",
+      "mediaCommit": "2b616c6fd87469dca25737ab3bea8c0124c0475e",
       "releaseTag": "techops-g-pacing-5508929170ca",
-      "publisherRelease": "g-pacing-5508929170ca",
-      "contentRevision": "g-pacing-5508929170ca"
+      "publisherRelease": "g-pacing-5508929170ca-lf",
+      "contentRevision": "g-pacing-5508929170ca-lf"
     },
     "xiii-r": {
       "id": "xiii-r",
