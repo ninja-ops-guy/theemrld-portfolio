@@ -12,7 +12,7 @@
       "first_run": "46302319649"
     }
   },
-  "phase": "STAGED_NOT_PUBLISHED",
+  "phase": "QUALIFIED_NOT_PUBLISHED",
   "last_request": "xii-xiii-pacing-publish-20261129-02",
   "last_run": "46302319649",
   "source": {
@@ -22,5 +22,13 @@
     "hash_verified": false
   },
   "staged_head": "1a59ec3c9ec7a505ea3116309f7de64828aff4f1",
-  "media_commit": "efc529ff0edcaf4b1f25aed9b5b12cd8e61d7579"
+  "media_commit": "efc529ff0edcaf4b1f25aed9b5b12cd8e61d7579",
+  "qualification": {
+    "head": "1a59ec3c9ec7a505ea3116309f7de64828aff4f1",
+    "base": "4a33fa1a37b344c48002dceaf09949bde6ea31ef",
+    "tree": "d8090a8f1850032c959030cc8b68f5ba1ececbc7",
+    "reviewed_head": "1a59ec3c9ec7a505ea3116309f7de64828aff4f1",
+    "run_id": "46302319649",
+    "manifest_sha256": "bf5ae736a0e4fe4b9d9d1e8820247907b496bcbf2b73ddbef4bf196f256fbba4"
+  }
 }
