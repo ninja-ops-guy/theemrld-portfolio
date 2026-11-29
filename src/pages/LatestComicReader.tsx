@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react';
 import source from '../data/comic-current-editions.json';
+import bookmarkMigrations from '../data/comic-bookmark-migrations.json';
 import displayLabels from '../data/comic-display-labels.json';
 import collection from '../data/comic-collection-serving.json';
 import ComicMusicBar from '../components/ComicMusicBar';
@@ -17,14 +18,14 @@ const books = Object.fromEntries(Object.entries(source.books).map(([id, book]) =
   ...book, ...displayLabels[id as keyof typeof displayLabels],
 }])) as Record<string, Book>;
 const legacyEditions = ['g', 'xiii-r', 'xiv'];
-const ixivReady = books.ixiv?.publisherRelease === 'ixiv-9b2f94974027';
+const ixivReady = ['ixiv-9b2f94974027', 'ixiv-pacing-918d11096784'].includes(books.ixiv?.publisherRelease ?? '');
 const editionOrder = ixivReady ? ['ixiv', ...legacyEditions] : legacyEditions;
 const defaultEdition = ixivReady ? 'ixiv' : 'g';
 const base = import.meta.env.BASE_URL + 'techops-comic/';
 // Page 29 of revised XIII uses the corrected Felicia/grandfather tea-table panel.
 // Other pages remain pinned to their original immutable media releases.
 const grandfatherArtFix = import.meta.env.BASE_URL + 'assets/comic/volume-xiii-029-grandfather.webp';
-const imageUrl = (book: Book, page: number) => book.id === 'xiii-r' && page === 29
+const imageUrl = (book: Book, page: number) => book.id === 'xiii-r' && book.revision === 'corrected-85c2fbd8c80b' && page === 29
   ? grandfatherArtFix
   : `${book.imageBase}${String(page).padStart(3, '0')}.webp`;
 
@@ -34,7 +35,20 @@ function readingImageUrl(book: Book, page: number, section: Section) {
   return `${import.meta.env.BASE_URL}${collection.directory}/${book.mediaCommit}/${folder}/${String(page).padStart(3, '0')}.webp`;
 }
 function validPage(value: string | null, total: number) { const n=Number(value); return Number.isInteger(n) && n>=1 && n<=total ? n : 0; }
-function bookmark(book: Book) { try { return validPage(localStorage.getItem(`techops-hero:${book.id}:${book.revision}:page`),book.pageCount); } catch { return 0; } }
+function bookmark(book: Book) {
+  try {
+    const key = `techops-hero:${book.id}:${book.revision}:page`;
+    const saved = validPage(localStorage.getItem(key), book.pageCount);
+    if (saved) return saved;
+    const migrations = bookmarkMigrations as Record<string, {fromRevision: string; toRevision: string; pages: Record<string, number>}>;
+    const migration = migrations[book.id];
+    if (!migration || migration.toRevision !== book.revision) return 0;
+    const old = localStorage.getItem(`techops-hero:${book.id}:${migration.fromRevision}:page`);
+    const mapped = old ? migration.pages[old] : 0;
+    if (mapped) localStorage.setItem(key, String(mapped));
+    return mapped || 0;
+  } catch { return 0; }
+}
 
 let advisorySeen = false;
 
