@@ -12,7 +12,7 @@
       "first_run": "46302319649"
     }
   },
-  "phase": "MERGED_DEPLOYMENT_REQUESTED",
+  "phase": "PUBLISHED_HASH_VERIFIED",
   "last_request": "xii-xiii-pacing-publish-20261129-02",
   "last_run": "46302319649",
   "source": {
@@ -47,5 +47,13 @@
       "checkpoint": "success",
       "publish": "success"
     }
+  },
+  "deployment_run": 46303175159,
+  "live_receipt": {
+    "status": "PUBLISHED_HASH_VERIFIED",
+    "release_id": "ixiv-pacing-918d11096784-lf",
+    "commit": "1a59ec3c9ec7a505ea3116309f7de64828aff4f1",
+    "url": "https://kterminal.site/",
+    "physical_mobile_test": false
   }
 }
