@@ -833,11 +833,11 @@
           }
         ]
       },
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/f87002503fdc50206054d165bc86c6c6b3bb8fe9/techops-comic/volume-xiii-revised/",
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/5d8e67c5b4e7453d69fd0dc7b682530a685a9702/techops-comic/volume-xiii-revised/",
       "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiii-r-pacing-871ae2eed74f/TechOps-Hero-XIII-Pacing-Revised.pdf",
-      "mediaCommit": "f87002503fdc50206054d165bc86c6c6b3bb8fe9",
-      "publisherRelease": "xiii-r-pacing-871ae2eed74f",
-      "contentRevision": "xiii-r-pacing-871ae2eed74f"
+      "mediaCommit": "5d8e67c5b4e7453d69fd0dc7b682530a685a9702",
+      "publisherRelease": "xiii-r-pacing-871ae2eed74f-lf",
+      "contentRevision": "xiii-r-pacing-871ae2eed74f-lf"
     },
     "xiv": {
       "id": "xiv",
