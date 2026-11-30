@@ -1,0 +1,438 @@
+{
+  "schema_version": 2,
+  "repository": "ninja-ops-guy/theemrld-portfolio",
+  "id": "xiii-r-continuity-cbd4c2420e43",
+  "title": "XIII — XIII continuity revision",
+  "edition": "xiii-r",
+  "target": {
+    "pr": 145,
+    "branch": "release/xiii-continuity-20261129"
+  },
+  "base_media_commit": "5d8e67c5b4e7453d69fd0dc7b682530a685a9702",
+  "source": {
+    "tag": "techops-xiii-r-continuity-cbd4c2420e43",
+    "asset": "xiii-r-continuity-cbd4c2420e43.zip",
+    "bytes": 38447274,
+    "sha256": "84b1af8ab7b96ab53940ae67e251ca16bdd22319f3243cfcfb40080a60144101"
+  },
+  "pdf": {
+    "path": "master.pdf",
+    "filename": "TechOps-Hero-XIII-Continuity-Revised.pdf",
+    "bytes": 27145364,
+    "sha256": "cbd4c2420e43d8987fd7a448540406f124ff1bbfddfbd937e77d9bd6d27f4f35"
+  },
+  "page_count": 54,
+  "images": [
+    {
+      "path": "techops-comic/volume-xiii-revised/001.webp",
+      "bytes": 1221828,
+      "sha256": "0934b32ee1a3cd1e73b37b9f5e16b09a5926e27bf81373472000306d2f20b109",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/002.webp",
+      "bytes": 147288,
+      "sha256": "b7895a9545a684bbda23b0664aca706018f0bb5220255a0671a460b0642e9af5",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/003.webp",
+      "bytes": 994340,
+      "sha256": "b51f6946f3cea898a0affd31e72add8af82003473ac08dfd54c891bb741a5ec7",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/004.webp",
+      "bytes": 819354,
+      "sha256": "a400e1485132e752e1936e0ea147b256e11005770109145400eedd273af8cc3e",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/005.webp",
+      "bytes": 881192,
+      "sha256": "7f1e5d657278ce687e9da0cbfd7df2718fff1557f6b2f9d2c68e7233e3da0267",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/006.webp",
+      "bytes": 847058,
+      "sha256": "31d3bfcb9457126535286697b2054bd9b907aaf6808eb0354da1304d6f7f58e6",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/007.webp",
+      "bytes": 944006,
+      "sha256": "c49909ebd4ab30857233b2d10cbb0147ad62e1484398d9c28c0c8489dfd064d4",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/008.webp",
+      "bytes": 752972,
+      "sha256": "e3ef49fcfbcb64ca48ab78a9a2d76b1c704be6e4118f81aa54a08e2d6556ad3b",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/009.webp",
+      "bytes": 722716,
+      "sha256": "aee531359506752d655886ac50745c4d99b497e3ebc77ec48ec4a9f118656a23",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/010.webp",
+      "bytes": 867342,
+      "sha256": "9195c336c8c84fa8899700dc6b246106800a60b333d66020f64d90a7ab8e131a",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/011.webp",
+      "bytes": 670016,
+      "sha256": "1b3fc1c2e493eb63ca79e421fb2890add19cbd0370adaa8d8c7468711a71f8c6",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/012.webp",
+      "bytes": 794534,
+      "sha256": "78c9ab2d393ed95f6ddde07c68ed6764f000b18f16e840b2f8c76629a4a0d638",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/013.webp",
+      "bytes": 744774,
+      "sha256": "6c75eaa8315e9eba3998af046453ab5fb579223cc901088330446f42a528b3e2",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/014.webp",
+      "bytes": 856140,
+      "sha256": "43558cfa4c01374990020bb1615f1ad3f687ffc4e31e1926e347d6063b10353e",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/015.webp",
+      "bytes": 722802,
+      "sha256": "ea431ee305aaa5728241f0b68904e2da6cbceab5d822060f72db4fa10622904a",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/016.webp",
+      "bytes": 714788,
+      "sha256": "77f6e308edc5daa7340a924b7e51c581d7debbdc3c0fe9a2b372b301bff4444a",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/017.webp",
+      "bytes": 820346,
+      "sha256": "ef99aee8faac35c40075e215e7346c04b5a742dee7805bc07976d9837dc89cf3",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/018.webp",
+      "bytes": 839348,
+      "sha256": "8e561eb6087ae48570eb01c342bc57451da069ae8c783b428b359343538dab7d",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/019.webp",
+      "bytes": 770246,
+      "sha256": "8b25d15e09650fdf3e0bd05c64dfd73c9bc256887f8036e81754c7ae16c363c8",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/020.webp",
+      "bytes": 1113400,
+      "sha256": "6bbc542b78d5f3ccd9c825b948fc6f2056cb987a448e63ef2a3f360e6971bf3e",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/021.webp",
+      "bytes": 917044,
+      "sha256": "6cceccf6516808b8b9900ff6d5c9efa865d57405c22201121a888af2b37e2159",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/022.webp",
+      "bytes": 645986,
+      "sha256": "6b4ada7b2137f8067d7b4423abe5986c5b41e1470ac002840d2936fcd3f15626",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/023.webp",
+      "bytes": 827470,
+      "sha256": "1315b9604cf9dbc7e5bd92706a5a6045ca29738f7fd3271a0423e2961fefe010",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/024.webp",
+      "bytes": 816930,
+      "sha256": "b1e38e233b7db88efd81b644f276b627d288baf3c4771a3ed720506f0f66b941",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/025.webp",
+      "bytes": 670840,
+      "sha256": "9546a5958e14b20ec7aca0b215e8e3bfe28f962406a34808ebd7c90841dd34bb",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/026.webp",
+      "bytes": 849900,
+      "sha256": "5855d560786c8d11f69b5b0adb974b8e1c9fc481a66638e7733e2115595a0757",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/027.webp",
+      "bytes": 828682,
+      "sha256": "97648d00cb6ba3ba0f88febabc911aa6bf469a952bb0a61d87f81965f8b4703b",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/028.webp",
+      "bytes": 552238,
+      "sha256": "ea63b2276aa0db6f3ee3bdbe38b5ff43745552cb85c739e4ae33059691757873",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/029.webp",
+      "bytes": 874262,
+      "sha256": "ba0332df1749694f4e068571215067f1cb36809a5e4c242b424be6976e2af823",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/030.webp",
+      "bytes": 959884,
+      "sha256": "9fdb796033b1d6885277dc41de20217d967132a782e19ca9bc39bf3cea1339ae",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/031.webp",
+      "bytes": 899320,
+      "sha256": "d09215516338c074e92ebe093868b8f674ca77a2386d3e48226bc8d1b93871bc",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/032.webp",
+      "bytes": 857896,
+      "sha256": "4e745a6ead901880f1db7ec3aca75c1a35b73014d81efc3656984ad51958220d",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/033.webp",
+      "bytes": 936972,
+      "sha256": "de7fa71a09c2f1bf127a1066dfdb5597f9c731392e63442837be31f570fe74b4",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/034.webp",
+      "bytes": 901550,
+      "sha256": "1d279e17739534a93f67f8c990cd238b4928d6cc8ab934cdbc610af01f7fc2eb",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/035.webp",
+      "bytes": 811862,
+      "sha256": "1ad7613ca5358b78f36971bd73afc4b40380a2da4ee20a5cd82cc1ca0c5928ea",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/036.webp",
+      "bytes": 801744,
+      "sha256": "3b8e726a9797852ecf89f67c4b037dabc3b6299177d34c9fd61f43477e104c92",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/037.webp",
+      "bytes": 989606,
+      "sha256": "ec62acc2ecbf5fbdae3771138b1335f2fa01a2f8a946444806863b886c05bca5",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/038.webp",
+      "bytes": 800526,
+      "sha256": "c8a9659b638622f26b6d5aedff2b4d0e383ca3a94e6f96dda06eb108c4895555",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/039.webp",
+      "bytes": 812634,
+      "sha256": "247e209c6e96ebe3d9110bae5def99403ab979baca22a1ee04cadd36af910eb4",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/040.webp",
+      "bytes": 761390,
+      "sha256": "9276c41f661ca24f7e011e9e0820f81b797b4f875a6ff977adf1b24cd2c6d997",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/041.webp",
+      "bytes": 678916,
+      "sha256": "6485f458f1375528067f843e881d07243cbf642084f58e12aaf621d8d3e3b912",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/042.webp",
+      "bytes": 706666,
+      "sha256": "324564bce375ad62e480d1a7d201b81727686677d38dab19fc261b9bdb66d63c",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/043.webp",
+      "bytes": 742082,
+      "sha256": "973b39f5805e8ceef882fcc2014c52846afcf6d8d738b06ba7aecf210ee005cc",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/044.webp",
+      "bytes": 716994,
+      "sha256": "1fdd8f25d114abd167b5d3a9a453ecdd65c7f1eac04277f0aea89fa46247618a",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/045.webp",
+      "bytes": 773294,
+      "sha256": "7e9659a0f914e932230352ec09e697b038db800cf76b13c897283c759cd71355",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/046.webp",
+      "bytes": 639684,
+      "sha256": "d023dfcee8711148ff1b6223837cabdacd267624889f6dc886072715c9365777",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/047.webp",
+      "bytes": 787488,
+      "sha256": "5f1a8b766027d4772f4aed47606ddc383cab527e2ffd9178c0039171861d2720",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/048.webp",
+      "bytes": 767702,
+      "sha256": "aa99000a3e442ffd82b86a9f555f31281dbae2d5470cddd8301e194be9efb7c8",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/049.webp",
+      "bytes": 783050,
+      "sha256": "eba0c89cb8a40833ad30918ed0053a22b0512016dbbe97b1b959ee9efc7e4657",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/050.webp",
+      "bytes": 792764,
+      "sha256": "cd0b2d359f2907367d70fae2a5d894b8ccfd74304eb4b633f126f9adbbbd457f",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/051.webp",
+      "bytes": 735450,
+      "sha256": "58e72057657fbcaf04bf71aa295b5eeb14a7dce18655dafa13dae17f78357262",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/052.webp",
+      "bytes": 817818,
+      "sha256": "f2d9b794394c8ac429dd39e7542a5f9a11a1fdc6b48dc82056f90fdbd75a4db7",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/053.webp",
+      "bytes": 760258,
+      "sha256": "78e8d7917d1fe27a25d695db3024a7bacc1260e00bfc45a98922c28fb69881d0",
+      "width": 2160,
+      "height": 3240
+    },
+    {
+      "path": "techops-comic/volume-xiii-revised/054.webp",
+      "bytes": 37246,
+      "sha256": "a18f708f969e6e1c839f9ff6e1696629c599d27444b92d1ee4ea531979475e29",
+      "width": 2160,
+      "height": 3240
+    }
+  ],
+  "changed_pages": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    37,
+    38,
+    39,
+    40,
+    47,
+    48
+  ],
+  "content_revision": "xiii-r-continuity-cbd4c2420e43",
+  "compatibility_revision": "xiii-r-pacing-871ae2eed74f",
+  "corrections": [
+    {
+      "id": "xiii-continuity",
+      "status": "included",
+      "evidence": "Explicit prep chronology; dock reunion restored with original artwork; intact-support evacuation; service-transport nomenclature; ongoing contact; acknowledged medical handoff; arrival logistics; distinction between passed life-support check and denied destination request. XIV and XII including final musical count unchanged pixel-for-pixel."
+    },
+    {
+      "id": "ship-redesign",
+      "status": "not-applicable",
+      "evidence": "Rejected single-engine raw candidates; preserved established twin-engine artwork."
+    }
+  ],
+  "publication_policy": "current-only",
+  "site_url": "https://kterminal.site/",
+  "reader_path": "/#/comic?edition=xiii-r&page={page}"
+}
