@@ -35,5 +35,17 @@
   "dispatch_intent": {
     "run_id": "46536208801",
     "merge_sha": "c01120b3ef75c161e3e8614722e58bfc66264e19"
+  },
+  "last_outcome": {
+    "run": "https://github.com/ninja-ops-guy/theemrld-portfolio/actions/runs/46536208801",
+    "jobs": {
+      "resolve": "success",
+      "prepare": "skipped",
+      "stage": "success",
+      "staged": "success",
+      "qualify": "success",
+      "checkpoint": "success",
+      "publish": "success"
+    }
   }
 }
