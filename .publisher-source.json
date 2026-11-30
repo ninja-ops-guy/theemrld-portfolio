@@ -1,7 +1,7 @@
 {
-  "base_media_commit": "171b9346f90a54abcdf12b6e13098531d036fb40",
-  "manifest_sha256": "ae1d3aa5ad6b7e6a3bfeefbddd5924286a4445299602d077093a6e7c65112156",
-  "release_id": "xiii-r-sequence-8f1117f659ad",
+  "base_media_commit": "27eabcac40f9b444bbad4c3037096465c051c479",
+  "manifest_sha256": "eb48764b65b57625cd821c4c43cd76117545ab48ac10b8b44ad835c7e120404b",
+  "release_id": "xiii-r-opening-6214ec50bd03",
   "schema_version": 1,
-  "source_sha256": "5f717bd684b6e74cb6fde34cb3271c3ac9a4ab7de972850bd98368b90bbba18d"
+  "source_sha256": "0113692061cef7492dd8fe770fb605a2fb7555be6283270a91d90eed469bdd21"
 }
