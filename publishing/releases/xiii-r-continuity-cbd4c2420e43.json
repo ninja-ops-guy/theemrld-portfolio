@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "repository": "ninja-ops-guy/theemrld-portfolio",
-  "id": "xiii-r-continuity-25174beb7b5b",
+  "id": "xiii-r-continuity-cbd4c2420e43",
   "title": "XIII — XIII continuity revision",
   "edition": "xiii-r",
   "target": {
@@ -10,16 +10,16 @@
   },
   "base_media_commit": "5d8e67c5b4e7453d69fd0dc7b682530a685a9702",
   "source": {
-    "tag": "techops-xiii-r-continuity-25174beb7b5b",
-    "asset": "xiii-r-continuity-25174beb7b5b.zip",
-    "bytes": 38447284,
-    "sha256": "7e1ec3e389729d0cd973c77cb7bb96c10d85cc349cc969389d998279d57a7c8a"
+    "tag": "techops-xiii-r-continuity-cbd4c2420e43",
+    "asset": "xiii-r-continuity-cbd4c2420e43.zip",
+    "bytes": 38447274,
+    "sha256": "84b1af8ab7b96ab53940ae67e251ca16bdd22319f3243cfcfb40080a60144101"
   },
   "pdf": {
     "path": "master.pdf",
     "filename": "TechOps-Hero-XIII-Continuity-Revised.pdf",
-    "bytes": 27145374,
-    "sha256": "25174beb7b5b0d17456b8a71c7e7945befae84c5e284ef351e13958f3b3b9013"
+    "bytes": 27145364,
+    "sha256": "cbd4c2420e43d8987fd7a448540406f124ff1bbfddfbd937e77d9bd6d27f4f35"
   },
   "page_count": 54,
   "images": [
@@ -418,7 +418,7 @@
     47,
     48
   ],
-  "content_revision": "xiii-r-continuity-25174beb7b5b",
+  "content_revision": "xiii-r-continuity-cbd4c2420e43",
   "compatibility_revision": "xiii-r-pacing-871ae2eed74f",
   "corrections": [
     {

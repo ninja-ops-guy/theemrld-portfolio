@@ -19,7 +19,7 @@ test('corrected masters retain exact identities and counts',()=>{for(const [id,c
 } else assert.equal(b.pdfSha256,hashes[id]);assert.match(b.imageBase,new RegExp(`/[a-f0-9]{40}/techops-comic/`));assert.match(b.pdfUrl,/^https:\/\/github\.com\/ninja-ops-guy\/theemrld-portfolio\/releases\/download\//);}});
 test('Volume XIII pacing release preserves the grandfather correction and exact source pins',()=>{
   const book=manifest.books['xiii-r'];
-  const m=JSON.parse(readFileSync(new URL('../publishing/releases/xiii-r-continuity-25174beb7b5b.json',import.meta.url)));
+  const m=JSON.parse(readFileSync(new URL('../publishing/releases/xiii-r-continuity-cbd4c2420e43.json',import.meta.url)));
   assert.equal(book.pageCount,54);
   assert.equal(book.publisherRelease,m.id);
   assert.equal(book.pdfSha256,m.pdf.sha256);

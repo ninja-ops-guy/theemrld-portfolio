@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "repository": "ninja-ops-guy/theemrld-portfolio",
-  "id": "ixiv-continuity-311d4945bd76",
+  "id": "ixiv-continuity-4e12f1604711",
   "title": "I-XIV — XIII continuity revision",
   "edition": "ixiv",
   "target": {
@@ -10,16 +10,16 @@
   },
   "base_media_commit": "efc529ff0edcaf4b1f25aed9b5b12cd8e61d7579",
   "source": {
-    "tag": "techops-ixiv-continuity-311d4945bd76",
-    "asset": "ixiv-continuity-311d4945bd76.zip",
-    "bytes": 415370027,
-    "sha256": "5df3c9339694470d2b9174a585c389c1d5df7abe1da484240fdfc613865feb14"
+    "tag": "techops-ixiv-continuity-4e12f1604711",
+    "asset": "ixiv-continuity-4e12f1604711.zip",
+    "bytes": 415370174,
+    "sha256": "3a39dea33bab1a9346a3f7283cec04d23c62e9c9349511c5b73fa5b1c6a1e7ac"
   },
   "pdf": {
     "path": "master.pdf",
     "filename": "TechOps-Hero-I-XIV-Continuity-Revised.pdf",
-    "bytes": 406210333,
-    "sha256": "311d4945bd769b7bddc674362ee49a2d3eb54080cbf98edd86edd4e276567c77"
+    "bytes": 406210480,
+    "sha256": "4e12f1604711c803924d8ead9cbce45e5f5a76d788e9a5a4cc339095f4f26cfa"
   },
   "page_count": 512,
   "images": [
@@ -3624,7 +3624,7 @@
     367,
     368
   ],
-  "content_revision": "ixiv-continuity-311d4945bd76",
+  "content_revision": "ixiv-continuity-4e12f1604711",
   "compatibility_revision": "ixiv-pacing-918d11096784",
   "corrections": [
     {
