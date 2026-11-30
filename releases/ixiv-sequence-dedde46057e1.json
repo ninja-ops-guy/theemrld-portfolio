@@ -12,7 +12,7 @@
       "first_run": "46524496285"
     }
   },
-  "phase": "REGISTERED",
+  "phase": "STAGED_NOT_PUBLISHED",
   "last_request": "xiii-sequence-publish-20261130-01",
   "last_run": "46524496285",
   "source": {
@@ -20,5 +20,7 @@
     "reason": "ZIP metadata matches; source bytes have not yet been verified.",
     "source_url": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-ixiv-sequence-dedde46057e1",
     "hash_verified": false
-  }
+  },
+  "staged_head": "828b9ff9389233c789403068386375dbcde1f611",
+  "media_commit": "70e614adf8d26280c325f62296454c418966c472"
 }
