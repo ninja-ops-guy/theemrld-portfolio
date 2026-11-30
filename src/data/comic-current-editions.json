@@ -4532,15 +4532,15 @@
         ]
       },
       "imagePath": "techops-comic/volumes-i-xiv/",
-      "mediaCommit": "efc529ff0edcaf4b1f25aed9b5b12cd8e61d7579",
-      "releaseTag": "techops-ixiv-pacing-918d11096784",
-      "publisherRelease": "ixiv-pacing-918d11096784-lf",
-      "contentRevision": "ixiv-pacing-918d11096784-lf",
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/efc529ff0edcaf4b1f25aed9b5b12cd8e61d7579/techops-comic/volumes-i-xiv/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-pacing-918d11096784/TechOps-Hero-I-XIV-Pacing-Revised.pdf",
-      "pdfFilename": "TechOps-Hero-I-XIV-Pacing-Revised.pdf",
-      "pdfSha256": "918d11096784b2c49174a698e26cc2d2f85ef0f819dd09d81071974858b72e6b",
-      "pdfBytes": 398317843
+      "mediaCommit": "659dc4a066bb89ef5e728713d91cfcb08d517175",
+      "releaseTag": "techops-ixiv-continuity-4e12f1604711",
+      "publisherRelease": "ixiv-continuity-4e12f1604711",
+      "contentRevision": "ixiv-continuity-4e12f1604711",
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/659dc4a066bb89ef5e728713d91cfcb08d517175/techops-comic/volumes-i-xiv/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-continuity-4e12f1604711/TechOps-Hero-I-XIV-Continuity-Revised.pdf",
+      "pdfFilename": "TechOps-Hero-I-XIV-Continuity-Revised.pdf",
+      "pdfSha256": "4e12f1604711c803924d8ead9cbce45e5f5a76d788e9a5a4cc339095f4f26cfa",
+      "pdfBytes": 406210480
     }
   }
 }
