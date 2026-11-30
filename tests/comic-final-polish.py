@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BOOKS=json.loads((ROOT/'src/data/comic-current-editions.json').read_text(encoding='utf-8'))['books']
 LABELS=json.loads((ROOT/'src/data/comic-display-labels.json').read_text(encoding='utf-8'))
 IDS=['g','xiii-r','xiv']
-if BOOKS.get('ixiv',{}).get('publisherRelease')=='ixiv-sequence-dedde46057e1': IDS.append('ixiv')
+if BOOKS.get('ixiv',{}).get('publisherRelease')=='ixiv-opening-a0f2b1be2cf4': IDS.append('ixiv')
 BASE=os.environ.get('COMIC_BASE_URL','http://127.0.0.1:4173/').rstrip('/')+'/'
 OUT=Path(os.environ.get('COMIC_QA_DIR','qa/comic-final'))
 OUT.mkdir(parents=True,exist_ok=True)
@@ -48,9 +48,9 @@ try:
             assert sorted(select.locator('option').all_text_contents())==sorted(expected)
             if 'ixiv' in IDS:
                 select.select_option('ixiv')
-                expect(page.get_by_label('FROM PAGE',exact=True)).to_have_attribute('max','512')
+                expect(page.get_by_label('FROM PAGE',exact=True)).to_have_attribute('max','510')
             select.select_option('xiii-r')
-            expect(page.get_by_label('FROM PAGE',exact=True)).to_have_attribute('max','54')
+            expect(page.get_by_label('FROM PAGE',exact=True)).to_have_attribute('max','52')
             select.select_option('xiv')
             expect(page.get_by_label('FROM PAGE',exact=True)).to_have_attribute('max','133')
             page.get_by_role('button',name='Close soundtrack editor',exact=True).click()

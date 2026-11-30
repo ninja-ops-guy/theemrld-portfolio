@@ -5,9 +5,9 @@
     "xiii": "reviewed-1c74863c",
     "legacy": "11.2",
     "g": "g-pacing-5508929170ca",
-    "xiii-r": "xiii-r-sequence-20261130",
+    "xiii-r": "xiii-r-opening-20261130",
     "xiv": "corrected-97f16edf9df0",
-    "ixiv": "ixiv-sequence-20261130"
+    "ixiv": "ixiv-opening-20261130"
   },
   "cues": [
     {
@@ -958,191 +958,191 @@
       "id": "ixiv-xiii-r-3-good-afternoon",
       "edition": "ixiv",
       "startPage": 324,
-      "endPage": 334,
+      "endPage": 332,
       "title": "Good afternoon",
       "url": "https://soundcloud.com/raikouno/good-afternoon"
     },
     {
       "id": "ixiv-xiii-r-14-milwaukee-walkie-talkie",
       "edition": "ixiv",
-      "startPage": 341,
-      "endPage": 347,
+      "startPage": 339,
+      "endPage": 345,
       "title": "Milwaukee walkie talkie",
       "url": "https://soundcloud.com/raikouno/milwaukee-walkie-talkie"
     },
     {
       "id": "ixiv-xiii-r-24-watchman-what-of-the-night",
       "edition": "ixiv",
-      "startPage": 336,
-      "endPage": 336,
+      "startPage": 334,
+      "endPage": 334,
       "title": "Watchman, What of the Night (Nightwalker?!)",
       "url": "https://soundcloud.com/raikouno/watchman-what-of-the-night"
     },
     {
       "id": "ixiv-xiii-r-24-watchman-what-of-the-night-2",
       "edition": "ixiv",
-      "startPage": 338,
-      "endPage": 340,
+      "startPage": 336,
+      "endPage": 338,
       "title": "Watchman, What of the Night (Nightwalker?!)",
       "url": "https://soundcloud.com/raikouno/watchman-what-of-the-night"
     },
     {
       "id": "ixiv-xiii-r-24-watchman-what-of-the-night-2-part2",
       "edition": "ixiv",
-      "startPage": 349,
-      "endPage": 351,
+      "startPage": 347,
+      "endPage": 349,
       "title": "Watchman, What of the Night (Nightwalker?!)",
       "url": "https://soundcloud.com/raikouno/watchman-what-of-the-night"
     },
     {
       "id": "ixiv-xiii-r-29-picking-up-the-pieces",
       "edition": "ixiv",
-      "startPage": 352,
-      "endPage": 355,
+      "startPage": 350,
+      "endPage": 353,
       "title": "Picking Up The Pieces",
       "url": "https://soundcloud.com/raikouno/picking-up-the-pieces"
     },
     {
       "id": "ixiv-xiii-r-33-portal-waves",
       "edition": "ixiv",
-      "startPage": 356,
-      "endPage": 364,
+      "startPage": 354,
+      "endPage": 362,
       "title": "Portal Waves",
       "url": "https://soundcloud.com/raikouno/portal-waves"
     },
     {
       "id": "ixiv-xiii-r-40-g2u",
       "edition": "ixiv",
-      "startPage": 365,
-      "endPage": 373,
+      "startPage": 363,
+      "endPage": 371,
       "title": "G2U",
       "url": "https://soundcloud.com/raikouno/g2u"
     },
     {
       "id": "ixiv-xiv-2-i-know-your-face",
       "edition": "ixiv",
-      "startPage": 376,
-      "endPage": 378,
+      "startPage": 374,
+      "endPage": 376,
       "title": "I Know Your Face",
       "url": "https://soundcloud.com/raikouno/i-know-your-face"
     },
     {
       "id": "ixiv-xiv-5-rust-concrete",
       "edition": "ixiv",
-      "startPage": 379,
-      "endPage": 388,
+      "startPage": 377,
+      "endPage": 386,
       "title": "Rust & Concrete",
       "url": "https://soundcloud.com/raikouno/rust-concrete"
     },
     {
       "id": "ixiv-xiv-15-i-missed-you-with-your-hand",
       "edition": "ixiv",
-      "startPage": 389,
-      "endPage": 392,
+      "startPage": 387,
+      "endPage": 390,
       "title": "I missed you (with your hand)",
       "url": "https://soundcloud.com/raikouno/i-missed-you-with-your-hand"
     },
     {
       "id": "ixiv-xiv-19-picking-up-the-pieces",
       "edition": "ixiv",
-      "startPage": 393,
-      "endPage": 397,
+      "startPage": 391,
+      "endPage": 395,
       "title": "Picking Up The Pieces",
       "url": "https://soundcloud.com/raikouno/picking-up-the-pieces"
     },
     {
       "id": "ixiv-xiv-24-ghost-fork",
       "edition": "ixiv",
-      "startPage": 398,
-      "endPage": 407,
+      "startPage": 396,
+      "endPage": 405,
       "title": "Ghost Fork",
       "url": "https://soundcloud.com/raikouno/ghost-fork"
     },
     {
       "id": "ixiv-xiv-34-function-2",
       "edition": "ixiv",
-      "startPage": 408,
-      "endPage": 419,
+      "startPage": 406,
+      "endPage": 417,
       "title": "Function 2",
       "url": "https://soundcloud.com/raikouno/function-2"
     },
     {
       "id": "ixiv-xiv-46-picking-up-the-pieces",
       "edition": "ixiv",
-      "startPage": 420,
-      "endPage": 441,
+      "startPage": 418,
+      "endPage": 439,
       "title": "Picking Up The Pieces",
       "url": "https://soundcloud.com/raikouno/picking-up-the-pieces"
     },
     {
       "id": "ixiv-xiv-68-knot-in-both-sides",
       "edition": "ixiv",
-      "startPage": 442,
-      "endPage": 450,
+      "startPage": 440,
+      "endPage": 448,
       "title": "Knot on Both Sides",
       "url": "https://soundcloud.com/raikouno/knot-in-both-sides"
     },
     {
       "id": "ixiv-xiv-77-because-i-was-useful-wav",
       "edition": "ixiv",
-      "startPage": 451,
-      "endPage": 463,
+      "startPage": 449,
+      "endPage": 461,
       "title": "Because I Was Useful",
       "url": "https://soundcloud.com/raikouno/because-i-was-useful-wav"
     },
     {
       "id": "ixiv-xiv-90-losing-you",
       "edition": "ixiv",
-      "startPage": 464,
-      "endPage": 468,
+      "startPage": 462,
+      "endPage": 466,
       "title": "Losing You",
       "url": "https://soundcloud.com/raikouno/losing-you"
     },
     {
       "id": "ixiv-xiv-95-the-tape-ran-out",
       "edition": "ixiv",
-      "startPage": 469,
-      "endPage": 472,
+      "startPage": 467,
+      "endPage": 470,
       "title": "The Tape Ran Out",
       "url": "https://soundcloud.com/raikouno/the-tape-ran-out"
     },
     {
       "id": "ixiv-xiv-99-i-still-love-you",
       "edition": "ixiv",
-      "startPage": 473,
-      "endPage": 482,
+      "startPage": 471,
+      "endPage": 480,
       "title": "I Still Love You",
       "url": "https://soundcloud.com/raikouno/i-still-love-you"
     },
     {
       "id": "ixiv-xiv-109-it-was-gray-until-i-met-you",
       "edition": "ixiv",
-      "startPage": 483,
-      "endPage": 485,
+      "startPage": 481,
+      "endPage": 483,
       "title": "It Was Gray Until I Met You",
       "url": "https://soundcloud.com/raikouno/it-was-gray-until-i-met-you"
     },
     {
       "id": "ixiv-xiv-112-techops-mp3",
       "edition": "ixiv",
-      "startPage": 486,
-      "endPage": 493,
+      "startPage": 484,
+      "endPage": 491,
       "title": "TECHOPS HERO",
       "url": "https://soundcloud.com/raikouno/techops-mp3"
     },
     {
       "id": "ixiv-xiv-120-the-tape-ran-out",
       "edition": "ixiv",
-      "startPage": 494,
-      "endPage": 502,
+      "startPage": 492,
+      "endPage": 500,
       "title": "The Tape Ran Out",
       "url": "https://soundcloud.com/raikouno/the-tape-ran-out"
     },
     {
       "id": "ixiv-xiv-129-g2u",
       "edition": "ixiv",
-      "startPage": 503,
-      "endPage": 507,
+      "startPage": 501,
+      "endPage": 505,
       "title": "G2U",
       "url": "https://soundcloud.com/raikouno/g2u"
     },
@@ -1150,47 +1150,47 @@
       "id": "xiii-r-3-good-afternoon",
       "edition": "xiii-r",
       "startPage": 4,
-      "endPage": 14,
+      "endPage": 12,
       "title": "Good afternoon",
       "url": "https://soundcloud.com/raikouno/good-afternoon"
     },
     {
       "id": "xiii-r-14-milwaukee-walkie-talkie",
       "edition": "xiii-r",
-      "startPage": 21,
-      "endPage": 28,
+      "startPage": 19,
+      "endPage": 26,
       "title": "Milwaukee walkie talkie",
       "url": "https://soundcloud.com/raikouno/milwaukee-walkie-talkie"
     },
     {
       "id": "xiii-r-24-watchman-what-of-the-night",
       "edition": "xiii-r",
-      "startPage": 15,
-      "endPage": 20,
+      "startPage": 13,
+      "endPage": 18,
       "title": "Watchman, What of the Night (Nightwalker?!)",
       "url": "https://soundcloud.com/raikouno/watchman-what-of-the-night"
     },
     {
       "id": "xiii-r-29-picking-up-the-pieces",
       "edition": "xiii-r",
-      "startPage": 32,
-      "endPage": 35,
+      "startPage": 30,
+      "endPage": 33,
       "title": "Picking Up The Pieces",
       "url": "https://soundcloud.com/raikouno/picking-up-the-pieces"
     },
     {
       "id": "xiii-r-33-portal-waves",
       "edition": "xiii-r",
-      "startPage": 39,
-      "endPage": 44,
+      "startPage": 37,
+      "endPage": 42,
       "title": "Portal Waves",
       "url": "https://soundcloud.com/raikouno/portal-waves"
     },
     {
       "id": "xiii-r-40-g2u",
       "edition": "xiii-r",
-      "startPage": 45,
-      "endPage": 53,
+      "startPage": 43,
+      "endPage": 51,
       "title": "G2U",
       "url": "https://soundcloud.com/raikouno/g2u"
     },
@@ -1381,19 +1381,27 @@
     },
     {
       "edition": "ixiv",
+      "number": 333
+    },
+    {
+      "edition": "ixiv",
       "number": 335
     },
     {
       "edition": "ixiv",
-      "number": 337
+      "number": 372
     },
     {
       "edition": "ixiv",
-      "number": 374
+      "number": 373
     },
     {
       "edition": "ixiv",
-      "number": 375
+      "number": 506
+    },
+    {
+      "edition": "ixiv",
+      "number": 507
     },
     {
       "edition": "ixiv",
@@ -1406,14 +1414,6 @@
     {
       "edition": "ixiv",
       "number": 510
-    },
-    {
-      "edition": "ixiv",
-      "number": 511
-    },
-    {
-      "edition": "ixiv",
-      "number": 512
     }
   ]
 }

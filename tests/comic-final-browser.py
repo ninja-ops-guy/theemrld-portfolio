@@ -18,11 +18,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 MANIFEST = json.loads((ROOT / 'src/data/comic-current-editions.json').read_text(encoding='utf-8'))
 LABELS = json.loads((ROOT / 'src/data/comic-display-labels.json').read_text(encoding='utf-8'))
 SERVING = json.loads((ROOT / 'src/data/comic-collection-serving.json').read_text(encoding='utf-8'))
-LEGACY_COUNTS = {'g': 318, 'xiii-r': 54, 'xiv': 133}
-IXIV_RELEASE = 'ixiv-sequence-dedde46057e1'
+LEGACY_COUNTS = {'g': 318, 'xiii-r': 52, 'xiv': 133}
+IXIV_RELEASE = 'ixiv-opening-a0f2b1be2cf4'
 BOOK_COUNTS = dict(LEGACY_COUNTS)
 if MANIFEST['books'].get('ixiv', {}).get('publisherRelease') == IXIV_RELEASE:
-    BOOK_COUNTS['ixiv'] = 512
+    BOOK_COUNTS['ixiv'] = 510
 ORDER = ['ixiv', *LEGACY_COUNTS] if 'ixiv' in BOOK_COUNTS else list(LEGACY_COUNTS)
 COLLECTION = MANIFEST['books']['g']
 COLLECTION_PATH = f"{SERVING['directory']}/{COLLECTION['mediaCommit']}/"
@@ -222,7 +222,9 @@ try:
                     expected_page = legacy['pages'][str(old_page)]
                     page.evaluate('''([edition, migration, legacy, oldPage]) => {
                         localStorage.removeItem(`techops-hero:${edition}:${migration.toRevision}:page`);
-                        localStorage.removeItem(`techops-hero:${edition}:${migration.fromRevision}:page`);
+                        for (const source of [migration, ...(migration.legacy ?? [])]) {
+                            localStorage.removeItem(`techops-hero:${edition}:${source.fromRevision}:page`);
+                        }
                         localStorage.setItem(`techops-hero:${edition}:${legacy.fromRevision}:page`, String(oldPage));
                     }''', [edition, migration, legacy, old_page])
                     page.goto(reader_url(edition), wait_until='domcontentloaded')
