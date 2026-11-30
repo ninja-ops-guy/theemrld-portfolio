@@ -1,7 +1,7 @@
 {
-  "base_media_commit": "659dc4a066bb89ef5e728713d91cfcb08d517175",
-  "manifest_sha256": "d4404e0fb063e3d43556dac614f77cb6a8de7bd306b5d5769ea953f14ee56f1c",
-  "release_id": "ixiv-sequence-dedde46057e1",
+  "base_media_commit": "70e614adf8d26280c325f62296454c418966c472",
+  "manifest_sha256": "501bf38bcb9b3b95cab6eb53878ab173643dbeb8bb41b83bf899515c961130c2",
+  "release_id": "ixiv-opening-a0f2b1be2cf4",
   "schema_version": 1,
-  "source_sha256": "a1111345c7c0d4ec16269d4516de0708afbcda4c254f48009dc78ef23cf0c98d"
+  "source_sha256": "1fd4dc554dfee60e43927f6ec62e0748c8b47277a7e86255ca5512f8b64bfffe"
 }
