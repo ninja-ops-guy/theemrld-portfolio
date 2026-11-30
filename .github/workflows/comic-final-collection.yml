@@ -96,6 +96,7 @@ jobs:
           export MANIFEST="publishing/releases/$release.json"
           case "$release" in
             ixiv-9b2f94974027) expected=40dad3136e6068da9e94188bc089c43bc4571e641e95339417b8d0127e542bc1 ;;
+            ixiv-sequence-dedde46057e1) expected=d4404e0fb063e3d43556dac614f77cb6a8de7bd306b5d5769ea953f14ee56f1c ;;
             ixiv-continuity-4e12f1604711) expected=50a9108ca6055d3cc37609a21b8fe2a0d0d1ca701f3fde3812e59c3df87dde6b ;;
             ixiv-pacing-918d11096784-lf) expected=bf5ae736a0e4fe4b9d9d1e8820247907b496bcbf2b73ddbef4bf196f256fbba4 ;;
             *) echo 'Unregistered combined edition'; exit 1 ;;
