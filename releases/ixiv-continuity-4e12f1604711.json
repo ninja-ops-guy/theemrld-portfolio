@@ -10,11 +10,19 @@
         "manifest_sha256": "50a9108ca6055d3cc37609a21b8fe2a0d0d1ca701f3fde3812e59c3df87dde6b"
       },
       "first_run": "46348263755"
+    },
+    "xiii-continuity-publish-20261129-02": {
+      "binding": {
+        "action": "publish",
+        "expected_head": "ca18038555635718779073d23158f0129384b9c9",
+        "manifest_sha256": "50a9108ca6055d3cc37609a21b8fe2a0d0d1ca701f3fde3812e59c3df87dde6b"
+      },
+      "first_run": "46349368984"
     }
   },
   "phase": "QUALIFIED_NOT_PUBLISHED",
-  "last_request": "xiii-continuity-publish-20261129-01",
-  "last_run": "46348263755",
+  "last_request": "xiii-continuity-publish-20261129-02",
+  "last_run": "46349368984",
   "source": {
     "phase": "SOURCE_AVAILABLE_NOT_YET_VERIFIED",
     "reason": "ZIP metadata matches; source bytes have not yet been verified.",
