@@ -20,7 +20,7 @@
       "first_run": "46526237269"
     }
   },
-  "phase": "MERGED_DEPLOYMENT_REQUESTED",
+  "phase": "PUBLISHED_HASH_VERIFIED",
   "last_request": "xiii-sequence-resume-20261130-01",
   "last_run": "46526237269",
   "source": {
@@ -53,5 +53,13 @@
   "dispatch_intent": {
     "run_id": "46526237269",
     "merge_sha": "828b9ff9389233c789403068386375dbcde1f611"
+  },
+  "deployment_run": 46526452624,
+  "live_receipt": {
+    "status": "PUBLISHED_HASH_VERIFIED",
+    "release_id": "ixiv-sequence-dedde46057e1",
+    "commit": "828b9ff9389233c789403068386375dbcde1f611",
+    "url": "https://kterminal.site/",
+    "physical_mobile_test": false
   }
 }
