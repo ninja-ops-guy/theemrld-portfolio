@@ -20,7 +20,7 @@
       "first_run": "46349368984"
     }
   },
-  "phase": "STAGED_NOT_PUBLISHED",
+  "phase": "QUALIFIED_NOT_PUBLISHED",
   "last_request": "xiii-continuity-publish-20261129-02",
   "last_run": "46349368984",
   "source": {
@@ -32,11 +32,11 @@
   "staged_head": "ca18038555635718779073d23158f0129384b9c9",
   "media_commit": "659dc4a066bb89ef5e728713d91cfcb08d517175",
   "qualification": {
-    "head": "f2b01c747275c1339aa40431a17a0dd2ab468f66",
-    "base": "1be42017341feb4a7dbab1d47d195dae71e8be67",
-    "tree": "ad7dd93231843499eb085ca25aa98e6db07688a0",
-    "reviewed_head": "f2b01c747275c1339aa40431a17a0dd2ab468f66",
-    "run_id": "46348263755",
+    "head": "ca18038555635718779073d23158f0129384b9c9",
+    "base": "8723add6b5c6f839224361a1788c18d9fd4b86c8",
+    "tree": "594f27ac15a0ef7738aead665a1a3a4b5b607cff",
+    "reviewed_head": "ca18038555635718779073d23158f0129384b9c9",
+    "run_id": "46349368984",
     "manifest_sha256": "50a9108ca6055d3cc37609a21b8fe2a0d0d1ca701f3fde3812e59c3df87dde6b"
   },
   "last_outcome": {
