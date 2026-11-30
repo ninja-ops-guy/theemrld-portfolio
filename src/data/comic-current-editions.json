@@ -721,10 +721,10 @@
       "title": "The Last Launch",
       "pageCount": 54,
       "revision": "xiii-r-sequence-20261130",
-      "releaseTag": "techops-xiii-r-continuity-cbd4c2420e43",
-      "pdfFilename": "TechOps-Hero-XIII-Continuity-Revised.pdf",
-      "pdfSha256": "cbd4c2420e43d8987fd7a448540406f124ff1bbfddfbd937e77d9bd6d27f4f35",
-      "pdfBytes": 27145364,
+      "releaseTag": "techops-xiii-r-sequence-8f1117f659ad",
+      "pdfFilename": "TechOps-Hero-XIII-Sequence-Revised.pdf",
+      "pdfSha256": "8f1117f659ad818ae7de6bea4c956fb206a0466e6fa409bbacf9c73df61f0c35",
+      "pdfBytes": 33940948,
       "imagePath": "techops-comic/volume-xiii-revised/",
       "width": 2160,
       "height": 3240,
@@ -833,11 +833,11 @@
           }
         ]
       },
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/171b9346f90a54abcdf12b6e13098531d036fb40/techops-comic/volume-xiii-revised/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiii-r-continuity-cbd4c2420e43/TechOps-Hero-XIII-Continuity-Revised.pdf",
-      "mediaCommit": "171b9346f90a54abcdf12b6e13098531d036fb40",
-      "publisherRelease": "xiii-r-continuity-cbd4c2420e43",
-      "contentRevision": "xiii-r-continuity-cbd4c2420e43"
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/27eabcac40f9b444bbad4c3037096465c051c479/techops-comic/volume-xiii-revised/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiii-r-sequence-8f1117f659ad/TechOps-Hero-XIII-Sequence-Revised.pdf",
+      "mediaCommit": "27eabcac40f9b444bbad4c3037096465c051c479",
+      "publisherRelease": "xiii-r-sequence-8f1117f659ad",
+      "contentRevision": "xiii-r-sequence-8f1117f659ad"
     },
     "xiv": {
       "id": "xiv",
