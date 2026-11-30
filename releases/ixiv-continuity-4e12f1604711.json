@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "release_id": "ixiv-continuity-4e12f1604711",
+  "manifest_sha256": "50a9108ca6055d3cc37609a21b8fe2a0d0d1ca701f3fde3812e59c3df87dde6b",
+  "requests": {
+    "xiii-continuity-publish-20261129-01": {
+      "binding": {
+        "action": "publish",
+        "expected_head": "f2b01c747275c1339aa40431a17a0dd2ab468f66",
+        "manifest_sha256": "50a9108ca6055d3cc37609a21b8fe2a0d0d1ca701f3fde3812e59c3df87dde6b"
+      },
+      "first_run": "46348263755"
+    }
+  },
+  "phase": "REGISTERED",
+  "last_request": "xiii-continuity-publish-20261129-01",
+  "last_run": "46348263755",
+  "source": {
+    "phase": "SOURCE_AVAILABLE_NOT_YET_VERIFIED",
+    "reason": "ZIP metadata matches; source bytes have not yet been verified.",
+    "source_url": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-ixiv-continuity-4e12f1604711",
+    "hash_verified": false
+  }
+}
