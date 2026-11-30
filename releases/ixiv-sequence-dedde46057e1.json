@@ -31,5 +31,17 @@
     "run_id": "46524496285",
     "manifest_sha256": "d4404e0fb063e3d43556dac614f77cb6a8de7bd306b5d5769ea953f14ee56f1c"
   },
-  "merge_sha": "828b9ff9389233c789403068386375dbcde1f611"
+  "merge_sha": "828b9ff9389233c789403068386375dbcde1f611",
+  "last_outcome": {
+    "run": "https://github.com/ninja-ops-guy/theemrld-portfolio/actions/runs/46524496285",
+    "jobs": {
+      "resolve": "success",
+      "prepare": "skipped",
+      "stage": "success",
+      "staged": "success",
+      "qualify": "success",
+      "checkpoint": "success",
+      "publish": "failure"
+    }
+  }
 }
