@@ -20,7 +20,7 @@
       "first_run": "46526237269"
     }
   },
-  "phase": "MAIN_UPDATED_AWAITING_PR",
+  "phase": "MERGED_DEPLOYMENT_REQUESTED",
   "last_request": "xiii-sequence-resume-20261130-01",
   "last_run": "46526237269",
   "source": {
@@ -49,5 +49,9 @@
       "checkpoint": "success",
       "publish": "failure"
     }
+  },
+  "dispatch_intent": {
+    "run_id": "46526237269",
+    "merge_sha": "828b9ff9389233c789403068386375dbcde1f611"
   }
 }
