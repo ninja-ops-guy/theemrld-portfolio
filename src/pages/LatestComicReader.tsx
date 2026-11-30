@@ -6,12 +6,14 @@ import bookmarkMigrations from '../data/comic-bookmark-migrations.json';
 import displayLabels from '../data/comic-display-labels.json';
 import collection from '../data/comic-collection-serving.json';
 import ComicMusicBar from '../components/ComicMusicBar';
+import ComicReaderMotion from '../components/ComicReaderMotion';
+import { getComicReaderMotion } from '../data/comic-reader-motion.mjs';
 import './TechOpsComic.css';
 import './LatestComicReader.css';
 
 type Hotspot = { page: number; rect: number[] };
 type Section = { start: number; end: number; label: string; title: string; kind: string };
-type Book = { id: string; label: string; title: string; pageCount: number; revision: string; pdfUrl: string; imageBase: string; mediaCommit?: string; publisherRelease?: string; width: number; height: number; pageDimensions?: Record<string, [number, number]>; sections: Section[]; scenes: {page:number; title:string}[]; links: Record<string, Hotspot[]> };
+type Book = { id: string; label: string; title: string; pageCount: number; revision: string; contentRevision?: string; pdfUrl: string; imageBase: string; mediaCommit?: string; publisherRelease?: string; width: number; height: number; pageDimensions?: Record<string, [number, number]>; sections: Section[]; scenes: {page:number; title:string}[]; links: Record<string, Hotspot[]> };
 // Editorial revision IDs remain stable for bookmarks, hashes and soundtrack bindings.
 // Reader-facing names are independent of those internal production identifiers.
 const books = Object.fromEntries(Object.entries(source.books).map(([id, book]) => [id, {
@@ -88,6 +90,7 @@ function ComicReader() {
   const id = editionOrder.includes(requested) ? requested : defaultEdition;
   const book = books[id];
   const page = validPage(params.get('page'), book.pageCount);
+  const pageMotion = getComicReaderMotion(id, book.contentRevision, page);
   const nativePage = book.pageDimensions?.[String(page)];
   const [pageWidth, pageHeight] = nativePage ?? [book.width, book.height];
   const fromWorld = params.get('from') === 'world';
@@ -152,7 +155,7 @@ function ComicReader() {
     stage.current?.scrollTo(0,0);
     if (!page || showIntro) return;
     const onKey=(e:KeyboardEvent)=>{
-      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.target instanceof HTMLElement && e.target.closest('input,select,textarea,button,[contenteditable=true]')))return;
+      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.target instanceof HTMLElement && e.target.closest('input,select,textarea,button,video,[contenteditable=true]')))return;
       if(e.key==='ArrowLeft' && page>1){e.preventDefault();go(page-1);}
       if(e.key==='ArrowRight' && page<book.pageCount){e.preventDefault();go(page+1);}
     };
@@ -245,6 +248,7 @@ function ComicReader() {
           {book.links[String(page)]?.map((link,i)=><button key={i} className="comic-hotspot" aria-label={`Read page ${link.page}: ${describe(link.page)}`} onClick={()=>go(link.page)} style={{left:`${link.rect[0]}%`,top:`${link.rect[1]}%`,width:`${link.rect[2]-link.rect[0]}%`,height:`${link.rect[3]-link.rect[1]}%`}}/>)}
         </div>}
       </div>
+      {failure!==key && pageMotion && <ComicReaderMotion key={key} clip={pageMotion} base={base} />}
       <nav className="comic-controls" aria-label="Reader navigation">
         <button className="comic-turn" aria-label="Previous page" disabled={page===1} onClick={()=>go(page-1)}><ChevronLeft/></button>
         <label>Page <select aria-label="Jump to page" value={page} onChange={e=>go(Number(e.target.value))}>{Array.from({length:book.pageCount},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}</select> / {book.pageCount}</label>
