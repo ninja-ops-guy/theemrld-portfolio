@@ -30,5 +30,17 @@
     "reviewed_head": "f2b01c747275c1339aa40431a17a0dd2ab468f66",
     "run_id": "46348263755",
     "manifest_sha256": "50a9108ca6055d3cc37609a21b8fe2a0d0d1ca701f3fde3812e59c3df87dde6b"
+  },
+  "last_outcome": {
+    "run": "https://github.com/ninja-ops-guy/theemrld-portfolio/actions/runs/46348263755",
+    "jobs": {
+      "resolve": "success",
+      "prepare": "skipped",
+      "stage": "success",
+      "staged": "success",
+      "qualify": "success",
+      "checkpoint": "success",
+      "publish": "failure"
+    }
   }
 }
