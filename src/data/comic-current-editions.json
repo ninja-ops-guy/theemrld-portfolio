@@ -721,10 +721,10 @@
       "title": "The Last Launch",
       "pageCount": 52,
       "revision": "xiii-r-opening-20261130",
-      "releaseTag": "techops-xiii-r-sequence-8f1117f659ad",
-      "pdfFilename": "TechOps-Hero-XIII-Sequence-Revised.pdf",
-      "pdfSha256": "8f1117f659ad818ae7de6bea4c956fb206a0466e6fa409bbacf9c73df61f0c35",
-      "pdfBytes": 33940948,
+      "releaseTag": "techops-xiii-r-opening-6214ec50bd03",
+      "pdfFilename": "TechOps-Hero-XIII-Opening-Revised.pdf",
+      "pdfSha256": "6214ec50bd036bddbc1fdac1b17dd1abd19845163c5cb796250b78b289ca4aa4",
+      "pdfBytes": 34926626,
       "imagePath": "techops-comic/volume-xiii-revised/",
       "width": 2160,
       "height": 3240,
@@ -833,11 +833,11 @@
           }
         ]
       },
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/27eabcac40f9b444bbad4c3037096465c051c479/techops-comic/volume-xiii-revised/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiii-r-sequence-8f1117f659ad/TechOps-Hero-XIII-Sequence-Revised.pdf",
-      "mediaCommit": "27eabcac40f9b444bbad4c3037096465c051c479",
-      "publisherRelease": "xiii-r-sequence-8f1117f659ad",
-      "contentRevision": "xiii-r-sequence-8f1117f659ad"
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/a1171607d2d778da6957b45acd4acade21ce6e40/techops-comic/volume-xiii-revised/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiii-r-opening-6214ec50bd03/TechOps-Hero-XIII-Opening-Revised.pdf",
+      "mediaCommit": "a1171607d2d778da6957b45acd4acade21ce6e40",
+      "publisherRelease": "xiii-r-opening-6214ec50bd03",
+      "contentRevision": "xiii-r-opening-6214ec50bd03"
     },
     "xiv": {
       "id": "xiv",
