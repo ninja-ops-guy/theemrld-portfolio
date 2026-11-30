@@ -4524,15 +4524,15 @@
         ]
       },
       "imagePath": "techops-comic/volumes-i-xiv/",
-      "mediaCommit": "70e614adf8d26280c325f62296454c418966c472",
-      "releaseTag": "techops-ixiv-sequence-dedde46057e1",
-      "publisherRelease": "ixiv-sequence-dedde46057e1",
-      "contentRevision": "ixiv-sequence-dedde46057e1",
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/70e614adf8d26280c325f62296454c418966c472/techops-comic/volumes-i-xiv/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-sequence-dedde46057e1/TechOps-Hero-I-XIV-Sequence-Revised.pdf",
-      "pdfFilename": "TechOps-Hero-I-XIV-Sequence-Revised.pdf",
-      "pdfSha256": "dedde46057e17cc230d71e456ae7ffb126b7e4fa5ff5ea734ca40f78b1b2d133",
-      "pdfBytes": 407343122
+      "mediaCommit": "e2f3b5b188ad74e8ea5d93c24a19ad0c88f48a00",
+      "releaseTag": "techops-ixiv-opening-a0f2b1be2cf4",
+      "publisherRelease": "ixiv-opening-a0f2b1be2cf4",
+      "contentRevision": "ixiv-opening-a0f2b1be2cf4",
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/e2f3b5b188ad74e8ea5d93c24a19ad0c88f48a00/techops-comic/volumes-i-xiv/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-opening-a0f2b1be2cf4/TechOps-Hero-I-XIV-Opening-Revised.pdf",
+      "pdfFilename": "TechOps-Hero-I-XIV-Opening-Revised.pdf",
+      "pdfSha256": "a0f2b1be2cf4f8d0c8af07c7a6783a3becba702166c30337d2a49789f7ab0cbc",
+      "pdfBytes": 408895156
     }
   }
 }
