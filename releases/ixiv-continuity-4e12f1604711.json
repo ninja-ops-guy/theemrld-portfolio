@@ -12,7 +12,7 @@
       "first_run": "46348263755"
     }
   },
-  "phase": "REGISTERED",
+  "phase": "STAGED_NOT_PUBLISHED",
   "last_request": "xiii-continuity-publish-20261129-01",
   "last_run": "46348263755",
   "source": {
@@ -20,5 +20,7 @@
     "reason": "ZIP metadata matches; source bytes have not yet been verified.",
     "source_url": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-ixiv-continuity-4e12f1604711",
     "hash_verified": false
-  }
+  },
+  "staged_head": "f2b01c747275c1339aa40431a17a0dd2ab468f66",
+  "media_commit": "659dc4a066bb89ef5e728713d91cfcb08d517175"
 }
