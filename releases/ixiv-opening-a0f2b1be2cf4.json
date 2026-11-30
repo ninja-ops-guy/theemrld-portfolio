@@ -12,7 +12,7 @@
       "first_run": "46536208801"
     }
   },
-  "phase": "REGISTERED",
+  "phase": "STAGED_NOT_PUBLISHED",
   "last_request": "xiii-opening-publish-20261130-01",
   "last_run": "46536208801",
   "source": {
@@ -20,5 +20,7 @@
     "reason": "ZIP metadata matches; source bytes have not yet been verified.",
     "source_url": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-ixiv-opening-a0f2b1be2cf4",
     "hash_verified": false
-  }
+  },
+  "staged_head": "c01120b3ef75c161e3e8614722e58bfc66264e19",
+  "media_commit": "e2f3b5b188ad74e8ea5d93c24a19ad0c88f48a00"
 }
