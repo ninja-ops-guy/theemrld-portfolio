@@ -12,7 +12,7 @@
       "first_run": "46536208801"
     }
   },
-  "phase": "MAIN_UPDATED_AWAITING_PR",
+  "phase": "MERGED_DEPLOYMENT_REQUESTED",
   "last_request": "xiii-opening-publish-20261130-01",
   "last_run": "46536208801",
   "source": {
@@ -31,5 +31,9 @@
     "run_id": "46536208801",
     "manifest_sha256": "501bf38bcb9b3b95cab6eb53878ab173643dbeb8bb41b83bf899515c961130c2"
   },
-  "merge_sha": "c01120b3ef75c161e3e8614722e58bfc66264e19"
+  "merge_sha": "c01120b3ef75c161e3e8614722e58bfc66264e19",
+  "dispatch_intent": {
+    "run_id": "46536208801",
+    "merge_sha": "c01120b3ef75c161e3e8614722e58bfc66264e19"
+  }
 }
