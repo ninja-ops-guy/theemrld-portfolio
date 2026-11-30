@@ -51,8 +51,8 @@ export async function finalizePublication(distRoot = path.join(ROOT, 'dist')) {
   const labels = JSON.parse(await readFile(path.join(ROOT, 'src/data/comic-display-labels.json'), 'utf8'));
   const expected = { g: 316, 'xiii-r': 49, xiv: 133 };
   const pacing = manifest.books.g?.revision === 'g-pacing-5508929170ca'
-    && manifest.books['xiii-r']?.revision === 'xiii-r-pacing-871ae2eed74f'
-    && manifest.books.ixiv?.revision === 'ixiv-pacing-918d11096784';
+    && ['xiii-r-pacing-871ae2eed74f', 'xiii-r-sequence-20261130'].includes(manifest.books['xiii-r']?.revision)
+    && ['ixiv-pacing-918d11096784', 'ixiv-sequence-20261130'].includes(manifest.books.ixiv?.revision);
   if (pacing) { expected.g = 318; expected['xiii-r'] = 54; }
   if (Object.hasOwn(manifest.books, 'ixiv')) {
     expected.ixiv = pacing ? 512 : 514;

@@ -19,7 +19,7 @@ MANIFEST = json.loads((ROOT / 'src/data/comic-current-editions.json').read_text(
 LABELS = json.loads((ROOT / 'src/data/comic-display-labels.json').read_text(encoding='utf-8'))
 SERVING = json.loads((ROOT / 'src/data/comic-collection-serving.json').read_text(encoding='utf-8'))
 LEGACY_COUNTS = {'g': 318, 'xiii-r': 54, 'xiv': 133}
-IXIV_RELEASE = 'ixiv-continuity-4e12f1604711'
+IXIV_RELEASE = 'ixiv-sequence-dedde46057e1'
 BOOK_COUNTS = dict(LEGACY_COUNTS)
 if MANIFEST['books'].get('ixiv', {}).get('publisherRelease') == IXIV_RELEASE:
     BOOK_COUNTS['ixiv'] = 512
@@ -214,6 +214,22 @@ try:
                 expect(page.get_by_label('Jump to page', exact=True)).to_have_value(str(expected_page))
                 page_image(page)
             checked(f'{name}: prior-edition bookmarks resume at the same story beats')
+
+            for edition in ['xiii-r', 'ixiv']:
+                migration = migrations[edition]
+                for legacy in migration.get('legacy', []):
+                    old_page = 24 if edition == 'xiii-r' else 343
+                    expected_page = legacy['pages'][str(old_page)]
+                    page.evaluate('''([edition, migration, legacy, oldPage]) => {
+                        localStorage.removeItem(`techops-hero:${edition}:${migration.toRevision}:page`);
+                        localStorage.removeItem(`techops-hero:${edition}:${migration.fromRevision}:page`);
+                        localStorage.setItem(`techops-hero:${edition}:${legacy.fromRevision}:page`, String(oldPage));
+                    }''', [edition, migration, legacy, old_page])
+                    page.goto(reader_url(edition), wait_until='domcontentloaded')
+                    page.get_by_role('button', name=f'Resume · p. {expected_page}', exact=False).click()
+                    expect(page.get_by_label('Jump to page', exact=True)).to_have_value(str(expected_page))
+                    page_image(page)
+            checked(f'{name}: older bookmarks migrate through both editorial reorderings')
 
             collection_requests = []
             def record_artwork(request):

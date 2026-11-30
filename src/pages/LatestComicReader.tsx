@@ -18,7 +18,7 @@ const books = Object.fromEntries(Object.entries(source.books).map(([id, book]) =
   ...book, ...displayLabels[id as keyof typeof displayLabels],
 }])) as Record<string, Book>;
 const legacyEditions = ['g', 'xiii-r', 'xiv'];
-const ixivReady = ['ixiv-9b2f94974027', 'ixiv-continuity-4e12f1604711'].includes(books.ixiv?.publisherRelease ?? '');
+const ixivReady = ['ixiv-9b2f94974027', 'ixiv-sequence-dedde46057e1'].includes(books.ixiv?.publisherRelease ?? '');
 const editionOrder = ixivReady ? ['ixiv', ...legacyEditions] : legacyEditions;
 const defaultEdition = ixivReady ? 'ixiv' : 'g';
 const base = import.meta.env.BASE_URL + 'techops-comic/';
@@ -40,12 +40,15 @@ function bookmark(book: Book) {
     const key = `techops-hero:${book.id}:${book.revision}:page`;
     const saved = validPage(localStorage.getItem(key), book.pageCount);
     if (saved) return saved;
-    const migrations = bookmarkMigrations as Record<string, {fromRevision: string; toRevision: string; pages: Record<string, number>}>;
+    const migrations = bookmarkMigrations as Record<string, {fromRevision: string; toRevision: string; pages: Record<string, number>; legacy?: {fromRevision: string; pages: Record<string, number>}[]}>;
     const migration = migrations[book.id];
     if (!migration || migration.toRevision !== book.revision) return 0;
-    const old = localStorage.getItem(`techops-hero:${book.id}:${migration.fromRevision}:page`);
-    const mapped = old ? migration.pages[old] : 0;
-    return mapped || 0;
+    for (const source of [migration, ...(migration.legacy ?? [])]) {
+      const old = localStorage.getItem(`techops-hero:${book.id}:${source.fromRevision}:page`);
+      const mapped = old ? source.pages[old] : 0;
+      if (mapped && validPage(String(mapped), book.pageCount)) return mapped;
+    }
+    return 0;
   } catch { return 0; }
 }
 

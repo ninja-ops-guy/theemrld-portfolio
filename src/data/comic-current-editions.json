@@ -720,7 +720,7 @@
       "label": "Volume XIII · Revised",
       "title": "The Last Launch",
       "pageCount": 54,
-      "revision": "xiii-r-pacing-871ae2eed74f",
+      "revision": "xiii-r-sequence-20261130",
       "releaseTag": "techops-xiii-r-continuity-cbd4c2420e43",
       "pdfFilename": "TechOps-Hero-XIII-Continuity-Revised.pdf",
       "pdfSha256": "cbd4c2420e43d8987fd7a448540406f124ff1bbfddfbd937e77d9bd6d27f4f35",
@@ -945,7 +945,7 @@
       "label": "Volumes I–XIV",
       "title": "TechOps Hero: Volumes I–XIV",
       "pageCount": 512,
-      "revision": "ixiv-pacing-918d11096784",
+      "revision": "ixiv-sequence-20261130",
       "width": 1800,
       "height": 2700,
       "sections": [
@@ -1253,11 +1253,11 @@
           "title": "31 / The route they left"
         },
         {
-          "page": 343,
+          "page": 335,
           "title": "The empty stool"
         },
         {
-          "page": 345,
+          "page": 337,
           "title": "Three Thursdays"
         },
         {
@@ -3818,30 +3818,6 @@
           1800,
           2700
         ],
-        "335": [
-          1800,
-          2700
-        ],
-        "336": [
-          1800,
-          2700
-        ],
-        "337": [
-          1800,
-          2700
-        ],
-        "338": [
-          1800,
-          2700
-        ],
-        "339": [
-          1800,
-          2700
-        ],
-        "340": [
-          1800,
-          2700
-        ],
         "341": [
           1800,
           2700
@@ -3871,6 +3847,30 @@
           2700
         ],
         "348": [
+          1800,
+          2700
+        ],
+        "335": [
+          1800,
+          2700
+        ],
+        "336": [
+          1800,
+          2700
+        ],
+        "337": [
+          1800,
+          2700
+        ],
+        "338": [
+          1800,
+          2700
+        ],
+        "339": [
+          1800,
+          2700
+        ],
+        "340": [
           1800,
           2700
         ],
