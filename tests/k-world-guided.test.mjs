@@ -29,7 +29,7 @@ test('The published score preserves Iona’s cues and matches the memory artwork
   assert.equal(score.minimumPlayMs, 30000);
   assert.deepEqual(score.quietPages.filter(q=>q.edition!=='ixiv'), [{ edition: 'g', number: 136 }]);
   assert.deepEqual(score.quietPages.filter(q=>q.edition==='ixiv').map(q=>q.number),
-    GUIDED_EDITIONS.ixiv ? [138,321,322,323,343,345,374,375,508,509,510,511,512] : []);
+    GUIDED_EDITIONS.ixiv ? [138,321,322,323,333,335,372,373,506,507,508,509,510] : []);
   assert.equal(resolveGuidedCue(score, at(137, 'g')).id, 'iona-building-blast');
   for (const page of [136, 174, 205, 214, 219]) {
     assert.equal(resolveGuidedCue(score, at(page, 'g')), null);

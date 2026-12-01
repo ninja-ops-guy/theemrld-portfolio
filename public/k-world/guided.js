@@ -1,8 +1,8 @@
 /** Edition-bound soundtrack definitions. This module never starts audio. */
 export const GUIDED_EDITIONS = Object.freeze({
-  ixiv: Object.freeze({ label: "Volumes I-XIV", revision: "ixiv-pacing-918d11096784", pageCount: 512 }),
+  ixiv: Object.freeze({ label: "Volumes I-XIV", revision: "ixiv-opening-20261130", pageCount: 510 }),
   "g": Object.freeze({ label: "Revision G · Volumes I–XII", revision: "g-pacing-5508929170ca", pageCount: 318 }),
-  "xiii-r": Object.freeze({ label: "Volume XIII · Revised", revision: "xiii-r-pacing-871ae2eed74f", pageCount: 54 }),
+  "xiii-r": Object.freeze({ label: "Volume XIII · Revised", revision: "xiii-r-opening-20261130", pageCount: 52 }),
   "xiv": Object.freeze({ label: "Volume XIV", revision: "corrected-97f16edf9df0", pageCount: 133 }),
   f: Object.freeze({ label: 'Revision F · Volumes I–XII', revision: 'continuity-hq-46943e14', pageCount: 316 }),
   xiii: Object.freeze({ label: 'Volume XIII', revision: 'reviewed-1c74863c', pageCount: 40 }),

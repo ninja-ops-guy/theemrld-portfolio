@@ -20,7 +20,7 @@ const books = Object.fromEntries(Object.entries(source.books).map(([id, book]) =
   ...book, ...displayLabels[id as keyof typeof displayLabels],
 }])) as Record<string, Book>;
 const legacyEditions = ['g', 'xiii-r', 'xiv'];
-const ixivReady = ['ixiv-9b2f94974027', 'ixiv-continuity-4e12f1604711'].includes(books.ixiv?.publisherRelease ?? '');
+const ixivReady = ['ixiv-9b2f94974027', 'ixiv-opening-a0f2b1be2cf4'].includes(books.ixiv?.publisherRelease ?? '');
 const editionOrder = ixivReady ? ['ixiv', ...legacyEditions] : legacyEditions;
 const defaultEdition = ixivReady ? 'ixiv' : 'g';
 const base = import.meta.env.BASE_URL + 'techops-comic/';
@@ -42,12 +42,15 @@ function bookmark(book: Book) {
     const key = `techops-hero:${book.id}:${book.revision}:page`;
     const saved = validPage(localStorage.getItem(key), book.pageCount);
     if (saved) return saved;
-    const migrations = bookmarkMigrations as Record<string, {fromRevision: string; toRevision: string; pages: Record<string, number>}>;
+    const migrations = bookmarkMigrations as Record<string, {fromRevision: string; toRevision: string; pages: Record<string, number>; legacy?: {fromRevision: string; pages: Record<string, number>}[]}>;
     const migration = migrations[book.id];
     if (!migration || migration.toRevision !== book.revision) return 0;
-    const old = localStorage.getItem(`techops-hero:${book.id}:${migration.fromRevision}:page`);
-    const mapped = old ? migration.pages[old] : 0;
-    return mapped || 0;
+    for (const source of [migration, ...(migration.legacy ?? [])]) {
+      const old = localStorage.getItem(`techops-hero:${book.id}:${source.fromRevision}:page`);
+      const mapped = old ? source.pages[old] : 0;
+      if (mapped && validPage(String(mapped), book.pageCount)) return mapped;
+    }
+    return 0;
   } catch { return 0; }
 }
 
@@ -156,7 +159,7 @@ function ComicReader() {
     stage.current?.scrollTo(0,0);
     if (!page || showIntro) return;
     const onKey=(e:KeyboardEvent)=>{
-      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.target instanceof HTMLElement && e.target.closest('input,select,textarea,button,video,[contenteditable=true]')))return;
+      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.target instanceof HTMLElement && e.target.closest('input,select,textarea,button,[contenteditable=true]')))return;
       if(e.key==='ArrowLeft' && page>1){e.preventDefault();go(page-1);}
       if(e.key==='ArrowRight' && page<book.pageCount){e.preventDefault();go(page+1);}
     };
@@ -204,7 +207,7 @@ function ComicReader() {
     <header className="comic-mast">
       <Link to={fromWorld?'/k/terminal':'/terminal'}><ArrowLeft size={16}/> K Terminal</Link>
       <span className="comic-imprint">THE EMRLD <i>/</i> COMICS</span>
-      <a href={`${import.meta.env.BASE_URL}techops-comic/approved-animations/`}>Motion studies</a><a href={`${import.meta.env.BASE_URL}privacy.html`}>Privacy</a>
+      <a href={`${import.meta.env.BASE_URL}privacy.html`}>Privacy</a>
       <nav className="comic-downloads" aria-label="PDF downloads"><a className="comic-download" href={book.pdfUrl} target="_blank" rel="noopener noreferrer"><BookOpen size={16}/> {book.label} · Complete {book.pageCount}-page PDF</a></nav>
     </header>
     <ComicMusicBar edition={id} page={failure===key || (volumeIntro && showIntro)?0:page} revision={book.revision}/>

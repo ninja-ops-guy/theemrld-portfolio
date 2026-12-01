@@ -3,9 +3,9 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {getComicReaderMotion as get,motionCandidates,validPlacement} from '../src/data/comic-reader-motion.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
-const revision='ixiv-continuity-4e12f1604711';
+const revision='ixiv-opening-a0f2b1be2cf4';
 assert.deepEqual(Object.keys(motionCandidates).map(Number),[24,88,107,138,140]);
-for(const page of Array.from({length:512},(_,i)=>i+1)){
+for(const page of Array.from({length:510},(_,i)=>i+1)){
   assert.equal(get('ixiv',revision,page),undefined,'unreviewed artwork stays static');
   assert.equal(get('g',revision,page),undefined);
   assert.equal(get('ixiv','other',page),undefined);

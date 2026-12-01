@@ -44,7 +44,6 @@
 
 .comic-current .comic-sheet[data-native-page]{aspect-ratio:var(--native-page-ratio)}
 .comic-current .comic-stage:not(.is-enlarged) .comic-sheet[data-native-page]{width:min(100cqw,calc(100cqh * var(--native-page-ratio)))}
-
 /* Motion is confined to the verified artwork rectangle; no reader layout changes. */
 .comic-current .comic-panel-motion-layer{position:absolute;overflow:hidden;pointer-events:none}
 .comic-current .comic-panel-motion-video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}

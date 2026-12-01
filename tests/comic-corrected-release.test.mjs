@@ -7,7 +7,7 @@ const hashes={g:'c18407af88e9ba6dbb5ed4707fc998bd19e12d31c59b2f92b87f58d8a0bfa50
 function assertExactReleasePdfUrl(book, tag, filename) {
   assert.equal(book.pdfUrl, `https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/${tag}/${filename}`);
 }
-test('corrected masters retain exact identities and counts',()=>{for(const [id,count] of Object.entries({g:318,'xiii-r':54,xiv:133})){const b=manifest.books[id];assert.equal(b.pageCount,count);if (b.publisherRelease) {
+test('corrected masters retain exact identities and counts',()=>{for(const [id,count] of Object.entries({g:318,'xiii-r':52,xiv:133})){const b=manifest.books[id];assert.equal(b.pageCount,count);if (b.publisherRelease) {
   assert.match(b.publisherRelease, /^[a-z0-9][a-z0-9-]{0,79}$/);
   const approved=JSON.parse(readFileSync(new URL(`../publishing/releases/${b.publisherRelease}.json`,import.meta.url)));
   assert.equal(approved.schema_version,2); assert.notEqual(approved.lifecycle,'retired');
@@ -19,8 +19,8 @@ test('corrected masters retain exact identities and counts',()=>{for(const [id,c
 } else assert.equal(b.pdfSha256,hashes[id]);assert.match(b.imageBase,new RegExp(`/[a-f0-9]{40}/techops-comic/`));assert.match(b.pdfUrl,/^https:\/\/github\.com\/ninja-ops-guy\/theemrld-portfolio\/releases\/download\//);}});
 test('Volume XIII pacing release preserves the grandfather correction and exact source pins',()=>{
   const book=manifest.books['xiii-r'];
-  const m=JSON.parse(readFileSync(new URL('../publishing/releases/xiii-r-continuity-cbd4c2420e43.json',import.meta.url)));
-  assert.equal(book.pageCount,54);
+  const m=JSON.parse(readFileSync(new URL('../publishing/releases/xiii-r-opening-6214ec50bd03.json',import.meta.url)));
+  assert.equal(book.pageCount,52);
   assert.equal(book.publisherRelease,m.id);
   assert.equal(book.pdfSha256,m.pdf.sha256);
   assertExactReleasePdfUrl(book,m.source.tag,m.pdf.filename);
@@ -50,7 +50,7 @@ test('combined I-XIV soundtrack and PDF pins stay within the approved release',(
   const b=manifest.books.ixiv;
   if(!b){assert.equal(GUIDED_EDITIONS.ixiv,undefined);return;}
   const m=JSON.parse(readFileSync(new URL('../publishing/releases/'+b.publisherRelease+'.json',import.meta.url)));
-  assert.equal(m.page_count,512);
+  assert.equal(m.page_count,510);
   assert.equal(b.pdfSha256,m.pdf.sha256);
   assert.equal(b.pdfBytes,m.pdf.bytes);
   assert.ok(m.delivery?.tag || m.source?.tag);
@@ -60,9 +60,9 @@ test('combined I-XIV soundtrack and PDF pins stay within the approved release',(
   } else if(m.delivery) assert.notEqual(m.delivery.tag,m.source.tag);
   assertExactReleasePdfUrl(b,m.delivery?.tag ?? m.source.tag,m.pdf.filename);
   const score=validateGuidedScore(JSON.parse(readFileSync(new URL('../public/k-world/guided-cues.json',import.meta.url))));
-  assert.equal(score.cues.filter(c=>c.edition==='ixiv').length,82);
+  assert.equal(score.cues.filter(c=>c.edition==='ixiv').length,83);
   assert.ok(score.cues.some(c=>c.edition==='ixiv'&&resolveGuidedCue(score,{edition:'ixiv',page:c.startPage,revision:b.revision})===c));
-  for(let p=508;p<=512;p++) {
+  for(let p=506;p<=510;p++) {
     assert.equal(resolveGuidedCue(score,{edition:'ixiv',page:p,revision:b.revision}),null);
     assert.ok(score.quietPages.some(entry=>entry.edition==='ixiv'&&entry.number===p));
   }

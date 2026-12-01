@@ -1,7 +1,7 @@
 /** Candidate inventory is not a placement approval. Coordinates are native page pixels.
  * Keep the printed page static until source framing, lettering protection and visual
  * comparisons are verified against this exact edition. No inferred geometry. */
-const revision = 'ixiv-continuity-4e12f1604711';
+const revision = 'ixiv-opening-a0f2b1be2cf4';
 export const motionCandidates = Object.freeze({
   24: { title: 'Sector 4 impact', file: 'reader-motion/sector-4-crash.mp4', hold: 'Measure exact crash artwork rectangle; preserve page 25.' },
   88: { title: 'Volume II animation', file: 'reader-motion/volume-ii.mp4', hold: '112-second multi-scene film; not a single-panel replacement.' },
