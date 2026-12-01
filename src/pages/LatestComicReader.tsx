@@ -98,6 +98,7 @@ function ComicReader() {
   const saved = bookmark(book);
   const [zoomedPage, setZoomedPage] = useState('');
   const [failure, setFailure] = useState('');
+  const [loadedArt, setLoadedArt] = useState('');
   const [readingImageFailure, setReadingImageFailure] = useState('');
   const [originalFailure, setOriginalFailure] = useState('');
   const [retry, setRetry] = useState(0);
@@ -161,7 +162,10 @@ function ComicReader() {
     };
     window.addEventListener('keydown',onKey);return ()=>window.removeEventListener('keydown',onKey);
   },[book,page,go,showIntro]);
+  const artSrc = (showReadingImage ? readingImage : original) + (retry ? `?retry=${retry}` : '');
+  const artKey = `${key}:${artSrc}`;
   const onPageLoad = () => {
+    setLoadedArt(artKey);
     try {
       localStorage.setItem(`techops-hero:${book.id}:${book.revision}:page`, String(page));
     } catch { /* Optional in private browsing. */ }
@@ -171,6 +175,7 @@ function ComicReader() {
     prefetch.src = readingImageUrl(book, page + 1, section);
   };
   const onPageError = () => {
+    setLoadedArt('');
     if (showReadingImage) setReadingImageFailure(key);
     else if (hasReadingImage) setOriginalFailure(key);
     else setFailure(key);
@@ -242,13 +247,13 @@ function ComicReader() {
         onTouchEnd={e=>{const start=swipe.current;swipe.current=null;if(!start||e.touches.length||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x;const dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)<55||Math.abs(dx)<1.6*Math.abs(dy))return;go(Math.min(book.pageCount,Math.max(1,page+(dx<0?1:-1))));}}>
         {failure===key?<div className="comic-current-error" role="alert"><p>This page could not load.</p><button onClick={retryPage}>Retry page</button> <a href={book.pdfUrl}>Open the complete PDF</a></div>:<div className="comic-sheet" data-native-page={nativePage ? 'true' : undefined} style={nativePage ? {'--native-page-ratio':pageWidth/pageHeight} as CSSProperties : undefined}>
           <img key={`${key}-${retry}`} className="comic-page-image"
-            src={(showReadingImage ? readingImage : original) + (retry ? `?retry=${retry}` : '')}
+            src={artSrc}
             alt={`Page ${page} of ${book.pageCount}. ${describe(page)}`} width={pageWidth} height={pageHeight}
             onLoad={onPageLoad} onError={onPageError} fetchPriority="high"/>
+          {pageMotion && loadedArt===artKey && !showIntro && <ComicReaderMotion key={artKey} clip={pageMotion} base={base} imageSrc={artSrc} pageWidth={pageWidth} pageHeight={pageHeight} />}
           {book.links[String(page)]?.map((link,i)=><button key={i} className="comic-hotspot" aria-label={`Read page ${link.page}: ${describe(link.page)}`} onClick={()=>go(link.page)} style={{left:`${link.rect[0]}%`,top:`${link.rect[1]}%`,width:`${link.rect[2]-link.rect[0]}%`,height:`${link.rect[3]-link.rect[1]}%`}}/>)}
         </div>}
       </div>
-      {failure!==key && pageMotion && <ComicReaderMotion key={key} clip={pageMotion} base={base} />}
       <nav className="comic-controls" aria-label="Reader navigation">
         <button className="comic-turn" aria-label="Previous page" disabled={page===1} onClick={()=>go(page-1)}><ChevronLeft/></button>
         <label>Page <select aria-label="Jump to page" value={page} onChange={e=>go(Number(e.target.value))}>{Array.from({length:book.pageCount},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}</select> / {book.pageCount}</label>
