@@ -12,3 +12,13 @@ Identical Git blob IDs in both 512-page and 510-page media commits for all six r
 - 140: 6a82f82f54cf11515f421455b471120002d2bd7b
 
 Actual current rasters 25, 107, 138, 140 were visually inspected. Page 25 remains static. 107 is a portrait artwork rectangle above a separate caption. 138 is a boot panel with later dialogue and button inset that must not be changed. 140 is the lower collapse artwork only; both captions and upper portrait must remain intact. Page 24 binary retrieval returned no bytes. Earlier 312- and 316-page proofs have the matching four-panel crash sequence (printed folio 20, PDF p22); the original five-second video matches the second panel but the crash sound effect disappears after the initial frame. Earlier proof geometry is useful for review only; not evidence of current raster identity. No placement is activated before exact-edition artwork and video alignment is verified. Full Volume II is multi-scene and held. No regenerated videos. Browser and iPhone acceptance remain open.
+
+## December 1 follow-up
+
+Hosted preflight, build and full collection acceptance succeeded for the previous draft head (runs 46571323738, 46571323857 and 46571323802). The acceptance artifact receipt reports no physical device testing; it does not exercise gated placements. The current p24 fetch remains empty.
+
+- p107: MP4 coded size 480×720; visually estimated printed artwork 1656×2228. Not a direct aspect match.
+- p138: MP4 coded size 480×840; visually estimated printed artwork 1656×1272. Not a direct aspect match.
+- p140: MP4 coded size 480×270; visually estimated printed artwork 1656×1192. Not a direct aspect match.
+
+The branch-only, self-contained [alignment review](reader-motion-alignment-review.html) embeds the original retrieved 510-page rasters and historical viewing copies. Actual page bytes for 107, 138 and 140 independently matched their Git blob identities. It provides both contain-fit and full-page registration diagnostics, with unmodified side-by-side static references. Rectangles are provisional visual estimates, not pixel measurements. The production placement gate remains closed. No visual runtime result is claimed for this diagnostic.
