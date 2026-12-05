@@ -33,9 +33,9 @@ export default function Hero() {
 
   return (
     <section id="hero" className="relative flex flex-col items-center justify-center overflow-hidden" style={{ minHeight: '100dvh', zIndex: 1 }}>
-      <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-[1180px]">
+      <div className="relative z-10 flex flex-col items-center text-center px-6 w-full max-w-[1180px]">
         <p ref={labelRef} className="font-label" style={{ marginBottom: '22px', opacity: 0 }}>MIKE OLIVARES</p>
-        <h1 ref={headlineRef} className="font-headline uppercase" style={{ fontSize: 'clamp(2.7rem, 8vw, 7rem)', letterSpacing: '-0.04em', lineHeight: 0.9, color: '#E8EDF3', textShadow: '0 0 60px rgba(5, 10, 20, 0.8)', opacity: 0 }}>INFRASTRUCTURE &amp; AI RELIABILITY</h1>
+        <h1 ref={headlineRef} className="font-headline uppercase" style={{ fontSize: 'clamp(1.85rem, 8vw, 7rem)', letterSpacing: '-0.04em', lineHeight: 0.9, color: '#E8EDF3', textShadow: '0 0 60px rgba(5, 10, 20, 0.8)', opacity: 0 }}>INFRASTRUCTURE &amp; AI RELIABILITY</h1>
         <p ref={sublineRef} className="font-body" style={{ fontSize: 'clamp(16px, 2vw, 20px)', color: '#A8B5C4', maxWidth: '820px', marginTop: '30px', lineHeight: 1.65, opacity: 0 }}>
           I support manufacturing networks and Windows systems. When a fix works, I turn it into a tool or a procedure another technician can use. I bring the same discipline to RESIDUAL, the system I built to check work proposed by AI agents.
         </p>
