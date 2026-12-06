@@ -251,9 +251,9 @@ def main():
     console_errors, page_errors = [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+        check_botbs_reader(browser, BASE)
         check_play_commands(browser, BASE, OUT, record)
         check_terminal_seek(browser)
-        check_botbs_reader(browser, BASE)
         context = browser.new_context(viewport={"width": 1440, "height": 1000})
         page = context.new_page()
         page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
