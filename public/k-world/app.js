@@ -214,7 +214,10 @@ function command(raw){const tokens=raw.trim().match(/"[^"]*"|'[^']*'|\S+/g)?.map
  case 'atlas':openDialog('atlas');break;
  case 'art':{const n=Number(args[0]);if(!Number.isInteger(n)||n<1||n>ART.length)throw Error(`art 1–${ART.length}`);showArt(n-1);break;}
  case 'residual':window.open('https://ninja-ops-guy.github.io/residual-agent-harness/','_blank','noopener,noreferrer');break;
- case 'botbs':openBotbsReader();break;
+ case 'botbs':
+  if(window.parent===window)window.history.replaceState({...window.history.state,returnToKWorldTerminal:true},'');
+  openBotbsReader();
+  break;
  case 'comic':openComic();break;
  case 'techopshero':window.open('https://ninja-ops-guy.github.io/techops-hero/','_blank','noopener,noreferrer');break;
  case 'refresh':refreshLibrary();break;
@@ -335,12 +338,13 @@ function drawViz(envelope){if(!preferences.viz)return;const c=$('visualizer'),ct
 function animateBand(){if(!preferences.band)return;const t=music.state.position/1000,playing=music.state.status==='playing',step=Math.floor(t/.18),roles=[[0,1,0,21],[2,2,8,2],[3,3,14,3],[10,16,19,23]];[...document.querySelectorAll('.sprite')].forEach((el,i)=>{const cell=roles[i][playing?(step+i)%4:0],x=cell%6,y=Math.floor(cell/6);el.style.backgroundPosition=`${x*20}% ${y*100/3}%`;el.style.transform=playing&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?`translateY(${-Math.abs(Math.sin(t*9+i))*5}px) rotate(${Math.sin(t*7+i)*2}deg)`:'none';});}
 function start(){if(!startPromise)startPromise=startWorld();return startPromise;}
 async function startWorld(){try{renderer=new Renderer($('scene'));setView(preferences.ascii,false);assets=new Assets(renderer);const assetTotal=ART.length+1;$('load-progress').max=assetTotal;const progressTimer=setInterval(()=>{const settled=assets.loaded.length+assets.errors.length;$('load-progress').value=settled;$('load-state').textContent=`Verifying your artwork… ${settled} / ${assetTotal}`;},100);await assets.load();clearInterval(progressTimer);$('load-progress').value=assetTotal;
+ const returningToTerminal=window.history.state?.returnToKWorldTerminal===true;
  const requested=pendingNavigation||location.hash.slice(1)||params.get('scene')||params.get('entry')||'gallery',entry=requested==='terminal'?'gallery':requested;navigate(resolveWorld(entry),requested==='terminal'?{position:[7.8,1.7,13.5],yaw:0}:{});if(hostWorldVisible&&!frameId)frameId=requestAnimationFrame(animate);$('visualizer-panel').hidden=!preferences.viz;$('k-band').hidden=!preferences.band;
  $('load-state').textContent=`${assets.loaded.length} archive and sprite assets loaded${assets.errors.length?` · ${assets.errors.length} fallbacks`:''}.`;
  if(assets.errors.length)toast('Artwork missing: '+assets.errors.join(', ')+'. Named fallbacks are visible; nothing fails silently.');
  // Populate the visible library from the scheduled release manifest before the visitor enters.
  void loadPublishedReleases();
- if(qa||music.state.current){$('loading').hidden=true;if(requested==='terminal'&&hostWorldVisible)openDialog('terminal');}
+ if(qa||music.state.current||returningToTerminal){$('loading').hidden=true;if((requested==='terminal'||returningToTerminal)&&hostWorldVisible)openDialog('terminal');}
  else{$('load-state').textContent='Archive ready. Your art, music and worlds.';const enter=document.createElement('button'),quiet=document.createElement('button');enter.textContent='ENTER WORLD / SOUND ON';quiet.textContent='EXPLORE QUIETLY';const finish=(sound)=>{$('loading').hidden=true;if(sound)void startLatestMusic();else pauseMusic();if(requested==='terminal')openDialog('terminal');};on(enter,'click',()=>finish(true));on(quiet,'click',()=>finish(false));$('loading').append(enter,quiet);}
  if(qa)window.__K_WORLD_QA__={
  navigate:(id,pose)=>navigate(id,pose||{}),
