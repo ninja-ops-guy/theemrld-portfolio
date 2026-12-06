@@ -10,15 +10,23 @@
         "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81"
       },
       "first_run": "47675777486"
+    },
+    "ixiv-chapter-one-3d5b57a3fa4b-publish": {
+      "binding": {
+        "action": "publish",
+        "expected_head": "d8f76412f26f7289035e46704be5a6d8e4ef4e23",
+        "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81"
+      },
+      "first_run": "47702253249"
     }
   },
   "phase": "UPLOAD_SLOT_READY",
-  "last_request": "ixiv-chapter-one-3d5b57a3fa4b-prepare",
-  "last_run": "47675777486",
+  "last_request": "ixiv-chapter-one-3d5b57a3fa4b-publish",
+  "last_run": "47702253249",
   "source": {
-    "phase": "AWAITING_SOURCE_UPLOAD",
-    "reason": "The registered source release does not exist.",
-    "source_url": null,
+    "phase": "SOURCE_AVAILABLE_NOT_YET_VERIFIED",
+    "reason": "ZIP metadata matches; source bytes have not yet been verified.",
+    "source_url": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-ixiv-chapter-one-3d5b57a3fa4b",
     "hash_verified": false
   },
   "last_outcome": {
