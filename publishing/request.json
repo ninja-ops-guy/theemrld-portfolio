@@ -1,7 +1,7 @@
 {
-  "release_id": "g-page63-cable-883b5aa4c2d9",
+  "release_id": "ixiv-chapter-one-3d5b57a3fa4b",
   "action": "prepare",
-  "request_id": "g-page63-cable-883b5aa4c2d9-prepare",
-  "expected_head": "d7c1ec5b87d89bafb3eb520c09c477d0e571bdc5",
-  "manifest_sha256": "a8e840d2ba466535c6c18f3e1b5c36ac948e1d0905865c8cad2346e473c1ac71"
+  "request_id": "ixiv-chapter-one-3d5b57a3fa4b-prepare",
+  "expected_head": "d8f76412f26f7289035e46704be5a6d8e4ef4e23",
+  "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81"
 }
