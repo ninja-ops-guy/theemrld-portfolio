@@ -52,3 +52,83 @@
 .comic-side-story .comic-edition-link {display:block;width:fit-content;margin:.7rem 0 0}
 .comic-side-soundtrack,.comic-side-recommend {padding:.4rem clamp(1rem,5vw,5rem);background:var(--ink);color:var(--gold)}
 .comic-side-soundtrack a,.comic-side-recommend button {display:inline-flex;min-height:44px;align-items:center;gap:.5rem;text-decoration:underline}
+
+.comic-side-reader .comic-side-soundtrack {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 0;
+  border-bottom: 1px solid var(--line);
+}
+.comic-side-credit { color: var(--paper); font-size: .8rem; }
+.comic-side-return { min-height: 44px; text-decoration: underline; }
+.comic-side-reader .comic-controls :is(button, select),
+.comic-side-reader .comic-reader-head button { min-width: 44px; min-height: 44px; }
+.comic-side-reader .comic-reader-head h1 { margin: 0; }
+.comic-side-reader .comic-sheet img { object-fit: contain; }
+@media (max-width: 760px) {
+  .comic-side-reader .comic-mast { flex-wrap: nowrap; }
+  .comic-side-reader .comic-mast .comic-imprint { display: none; }
+  .comic-side-reader .comic-mast .comic-download { font-size: .72rem; }
+  .comic-side-reader .comic-side-soundtrack { padding-inline: .75rem; }
+  .comic-side-reader .comic-reader-head h1 { line-height: 1.2; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .comic-side-reader .comic-stage { min-height: 65dvh; }
+}
+.comic-side-soundtrack { position: relative; z-index: 2; }
+.comic-side-music { display: flex; align-items: center; gap: .85rem; }
+.comic-side-music button { min-height: 44px; text-decoration: underline; }
+.comic-side-music iframe {
+  position: absolute;
+  top: 100%;
+  right: .5rem;
+  width: min(27rem, calc(100% - 1rem));
+  height: 156px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+}
+.comic-side-credit summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.comic-side-credit summary:focus-visible { outline: 3px solid var(--gold); }
+.comic-side-credit > div {
+  position: absolute;
+  top: 100%;
+  left: .5rem;
+  width: min(24rem, calc(100% - 1rem));
+  padding: 1rem;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  z-index: 1;
+}
+.comic-side-credit p { margin: .5rem 0 0; }
+
+/* A native select popup stays available. Explicit styling keeps its closed
+   control legible on WebKit platforms that paint a light system button. */
+.comic-side-reader .comic-controls select {
+  -webkit-appearance: none;
+  appearance: none;
+  color-scheme: dark;
+  color: #f6f0df;
+  background-color: #1c1d22;
+  background-image: linear-gradient(45deg, transparent 50%, #f6f0df 50%),
+                    linear-gradient(135deg, #f6f0df 50%, transparent 50%);
+  background-position: right 11px center, right 6px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-inline: 8px 24px;
+}
+@media (forced-colors: active) {
+  .comic-side-reader .comic-controls select {
+    -webkit-appearance: auto;
+    appearance: auto;
+    background-image: none;
+  }
+}

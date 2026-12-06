@@ -1,6 +1,7 @@
-import catalogue from './comic-side-stories.json';
+type CatalogueEntry = (typeof import('./comic-side-stories.json'))[number];
+declare const __COMIC_SIDE_STORIES__: Array<CatalogueEntry & { pageDescriptions: string[] }>;
 
-export const sideStories = catalogue.map(story => {
+export const sideStories = __COMIC_SIDE_STORIES__.map(story => {
   const imageBase = import.meta.env.BASE_URL + story.directory;
   const scenes = story.pageTitles.map((title, index) => ({ page: index + 1, title }));
   return {

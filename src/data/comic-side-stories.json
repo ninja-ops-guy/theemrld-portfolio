@@ -3,7 +3,7 @@
     "id": "good-dogs",
     "label": "Good Dogs",
     "title": "The Way Back",
-    "description": "Katrin hears a whine from the freight terminal during an evening walk with Manchez. Kali has the cargo manifest. According to his records, there’s nothing alive inside.",
+    "description": "An evening walk leads Katrin and Manchez to a freight terminal. A whine comes from inside a shipment the manifest lists as empty.",
     "revision": "088fa7e0b4ae",
     "directory": "comics/good-dogs-the-way-back/088fa7e0b4ae/",
     "pdf": "Good-Dogs-The-Way-Back.pdf",
@@ -49,6 +49,11 @@
     "soundtrack": {
       "label": "Good Boys EP",
       "url": "https://soundcloud.com/raikouno/sets/good-boys"
-    }
+    },
+    "credit": "Defied Stars / Mike Olivares",
+    "editionLabel": "Review edition",
+    "publication": "held",
+    "mediaManifestSha256": "ddbd7c548ff8e6204a39732889bbd4404b5ddccba6ffe5d10a867ff094c90b69",
+    "descriptionsSha256": "b62f76da59f6e8a0888203423a3b97c7c4d8ee955eebb9f51b4948f1c98cd969"
   }
 ]
