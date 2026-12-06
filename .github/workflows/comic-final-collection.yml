@@ -97,6 +97,7 @@ jobs:
           case "$release" in
             ixiv-9b2f94974027) expected=40dad3136e6068da9e94188bc089c43bc4571e641e95339417b8d0127e542bc1 ;;
             ixiv-sequence-dedde46057e1) expected=d4404e0fb063e3d43556dac614f77cb6a8de7bd306b5d5769ea953f14ee56f1c ;;
+            ixiv-chapter-one-3d5b57a3fa4b) expected=e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81 ;;
             ixiv-opening-a0f2b1be2cf4) expected=501bf38bcb9b3b95cab6eb53878ab173643dbeb8bb41b83bf899515c961130c2 ;;
             ixiv-continuity-4e12f1604711) expected=50a9108ca6055d3cc37609a21b8fe2a0d0d1ca701f3fde3812e59c3df87dde6b ;;
             ixiv-pacing-918d11096784-lf) expected=bf5ae736a0e4fe4b9d9d1e8820247907b496bcbf2b73ddbef4bf196f256fbba4 ;;

@@ -11,7 +11,7 @@ test('reader-facing labels contain only registered books', async () => {
   const manifest = JSON.parse(await read('src/data/comic-current-editions.json'));
   const expected = ['g', 'xiii-r', 'xiv'];
   if (manifest.books.ixiv) {
-    assert.equal(manifest.books.ixiv.pageCount, 510);
+    assert.equal(manifest.books.ixiv.pageCount, 511);
     assert.equal(labels.ixiv?.label, 'Volumes I–XIV');
     expected.push('ixiv');
   }

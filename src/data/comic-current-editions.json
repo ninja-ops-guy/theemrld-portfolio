@@ -4,7 +4,7 @@
   "releaseTag": "techops-corrected-20261110-c18407af-97f16edf",
   "releaseUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-corrected-20261110-c18407af-97f16edf",
   "mediaCommit": "aa8c132035a46e73fb47ee14e05e371909799d64",
-  "imageCount": 1013,
+  "imageCount": 1014,
   "originalPdfsUnchanged": false,
   "books": {
     "g": {
@@ -944,8 +944,8 @@
       "id": "ixiv",
       "label": "Volumes I–XIV",
       "title": "TechOps Hero: Volumes I–XIV",
-      "pageCount": 510,
-      "revision": "ixiv-opening-20261130",
+      "pageCount": 511,
+      "revision": "ixiv-chapter-one-20261206",
       "width": 1800,
       "height": 2700,
       "sections": [
@@ -958,126 +958,126 @@
         },
         {
           "start": 5,
-          "end": 53,
-          "label": "Vol. I",
+          "end": 54,
+          "label": "Chapter One",
           "title": "Engineering the Human Connection",
           "kind": "volume"
         },
         {
-          "start": 54,
-          "end": 88,
+          "start": 55,
+          "end": 89,
           "label": "Vol. II",
           "title": "The Vessel",
           "kind": "volume"
         },
         {
-          "start": 89,
-          "end": 143,
+          "start": 90,
+          "end": 144,
           "label": "Iona interlude",
           "title": "Iona",
           "kind": "volume"
         },
         {
-          "start": 144,
-          "end": 166,
+          "start": 145,
+          "end": 167,
           "label": "Vol. III",
           "title": "The Return Signal",
           "kind": "volume"
         },
         {
-          "start": 167,
-          "end": 176,
+          "start": 168,
+          "end": 177,
           "label": "Vol. IV",
           "title": "The False Bearing",
           "kind": "volume"
         },
         {
-          "start": 177,
-          "end": 220,
+          "start": 178,
+          "end": 221,
           "label": "Vol. V",
           "title": "The House That Didn’t Ask",
           "kind": "volume"
         },
         {
-          "start": 221,
-          "end": 221,
+          "start": 222,
+          "end": 222,
           "label": "Guide",
           "title": "Later collection index",
           "kind": "guide"
         },
         {
-          "start": 222,
-          "end": 234,
+          "start": 223,
+          "end": 235,
           "label": "Vol. VI",
           "title": "The Stolen Teaching",
           "kind": "volume"
         },
         {
-          "start": 235,
-          "end": 247,
+          "start": 236,
+          "end": 248,
           "label": "Vol. VII",
           "title": "The Wanting Mind",
           "kind": "volume"
         },
         {
-          "start": 248,
-          "end": 260,
+          "start": 249,
+          "end": 261,
           "label": "Vol. VIII",
           "title": "The Better Prison",
           "kind": "volume"
         },
         {
-          "start": 261,
-          "end": 273,
+          "start": 262,
+          "end": 274,
           "label": "Vol. IX",
           "title": "The Name Before",
           "kind": "volume"
         },
         {
-          "start": 274,
-          "end": 289,
+          "start": 275,
+          "end": 290,
           "label": "Vol. X",
           "title": "Evan's K",
           "kind": "volume"
         },
         {
-          "start": 290,
-          "end": 291,
+          "start": 291,
+          "end": 292,
           "label": "Guide",
           "title": "XI-XII continuation cover and reader note",
           "kind": "guide"
         },
         {
-          "start": 292,
-          "end": 304,
+          "start": 293,
+          "end": 305,
           "label": "Vol. XI",
           "title": "The Room He Returns To",
           "kind": "volume"
         },
         {
-          "start": 305,
-          "end": 320,
+          "start": 306,
+          "end": 321,
           "label": "Vol. XII",
           "title": "What He Stays For",
           "kind": "volume"
         },
         {
-          "start": 321,
-          "end": 372,
+          "start": 322,
+          "end": 373,
           "label": "Vol. XIII",
           "title": "The Last Launch",
           "kind": "volume"
         },
         {
-          "start": 373,
-          "end": 505,
+          "start": 374,
+          "end": 506,
           "label": "Vol. XIV",
           "title": "The System Is Healthy",
           "kind": "volume"
         },
         {
-          "start": 506,
-          "end": 510,
+          "start": 507,
+          "end": 511,
           "label": "Vol. XIV coda",
           "title": "Claudia at the door",
           "kind": "coda"
@@ -1102,766 +1102,838 @@
         },
         {
           "page": 5,
-          "title": "Volume I / Engineering the Human Connection"
+          "title": "Chapter One • Engineering the Human Connection"
+        },
+        {
+          "page": 7,
+          "title": "Contents"
+        },
+        {
+          "page": 8,
+          "title": "A rhythm in Cell 118"
+        },
+        {
+          "page": 9,
+          "title": "The first encounter"
+        },
+        {
+          "page": 12,
+          "title": "The violinist"
+        },
+        {
+          "page": 13,
+          "title": "Friday at AeroTech"
+        },
+        {
+          "page": 14,
+          "title": "The yard"
+        },
+        {
+          "page": 16,
+          "title": "Blind bearings"
+        },
+        {
+          "page": 18,
+          "title": "MORNINGSTAR"
+        },
+        {
+          "page": 22,
+          "title": "The cutoff"
         },
         {
           "page": 23,
-          "title": "The Way In / restored arrival"
+          "title": "The way in"
         },
         {
           "page": 24,
           "title": "Sector 4 crash"
         },
         {
-          "page": 25,
-          "title": "Found by the Dogs / Cell 118 then Cell 1984"
-        },
-        {
           "page": 26,
           "title": "Through the vents"
         },
         {
-          "page": 36,
-          "title": "Waldo / Before the knock"
+          "page": 28,
+          "title": "Cell 1984"
+        },
+        {
+          "page": 29,
+          "title": "An open hand"
+        },
+        {
+          "page": 31,
+          "title": "Warden NULL"
+        },
+        {
+          "page": 34,
+          "title": "Between the stars"
+        },
+        {
+          "page": 37,
+          "title": "Before the knock"
+        },
+        {
+          "page": 38,
+          "title": "Ground contact"
+        },
+        {
+          "page": 41,
+          "title": "A record with gaps"
+        },
+        {
+          "page": 46,
+          "title": "A name that stays"
+        },
+        {
+          "page": 47,
+          "title": "Watchdog"
+        },
+        {
+          "page": 49,
+          "title": "Three hard answers"
+        },
+        {
+          "page": 51,
+          "title": "The feed goes quiet"
+        },
+        {
+          "page": 53,
+          "title": "Return to the queue"
         },
         {
           "page": 54,
+          "title": "The shipping label"
+        },
+        {
+          "page": 55,
           "title": "Volume II / The Vessel"
         },
         {
-          "page": 89,
+          "page": 90,
           "title": "Iona / The World He Left Running / After Volume II"
         },
         {
-          "page": 144,
+          "page": 145,
           "title": "Volume III / The Return Signal"
         },
         {
-          "page": 151,
+          "page": 152,
           "title": "Iona / The archive choice"
         },
         {
-          "page": 167,
+          "page": 168,
           "title": "Volume IV / The False Bearing"
         },
         {
-          "page": 177,
+          "page": 178,
           "title": "Volume V / The House That Didn’t Ask"
         },
         {
-          "page": 221,
+          "page": 222,
           "title": "Later collection index"
         },
         {
-          "page": 222,
+          "page": 223,
           "title": "Volume VI / The Stolen Teaching"
         },
         {
-          "page": 235,
+          "page": 236,
           "title": "Volume VII / The Wanting Mind"
         },
         {
-          "page": 248,
+          "page": 249,
           "title": "Volume VIII / The Better Prison"
         },
         {
-          "page": 261,
+          "page": 262,
           "title": "Volume IX / The Name Before"
         },
         {
-          "page": 274,
+          "page": 275,
           "title": "Volume X / Evan's K"
         },
         {
-          "page": 290,
+          "page": 291,
           "title": "XI-XII continuation cover and reader note"
         },
         {
-          "page": 292,
+          "page": 293,
           "title": "Volume XI / The Room He Returns To / continuation"
         },
         {
-          "page": 293,
+          "page": 294,
           "title": "Chapter 21"
         },
         {
-          "page": 296,
+          "page": 297,
           "title": "Chapter 22"
         },
         {
-          "page": 299,
+          "page": 300,
           "title": "Chapter 23"
         },
         {
-          "page": 302,
+          "page": 303,
           "title": "Chapter 24"
         },
         {
-          "page": 305,
+          "page": 306,
           "title": "Volume XII / What He Stays For"
         },
         {
-          "page": 306,
+          "page": 307,
           "title": "Chapter 25"
         },
         {
-          "page": 309,
+          "page": 310,
           "title": "Chapter 26"
         },
         {
-          "page": 312,
+          "page": 313,
           "title": "Chapter 27"
         },
         {
-          "page": 315,
+          "page": 316,
           "title": "Chapter 28"
         },
         {
-          "page": 316,
-          "title": "Her copy"
-        },
-        {
-          "page": 317,
-          "title": "The return route"
-        },
-        {
-          "page": 321,
+          "page": 322,
           "title": "Volume XIII / The Last Launch"
         },
         {
-          "page": 322,
+          "page": 323,
           "title": "Volume XIII contents"
         },
         {
-          "page": 323,
+          "page": 324,
           "title": "Before the count"
         },
         {
-          "page": 323,
+          "page": 324,
           "title": "29 / The count after"
         },
         {
-          "page": 326,
+          "page": 327,
           "title": "The count after"
         },
         {
-          "page": 327,
+          "page": 328,
           "title": "30 / What the station held"
         },
         {
-          "page": 331,
+          "page": 332,
           "title": "31 / The route they left"
         },
         {
-          "page": 333,
+          "page": 334,
           "title": "The empty stool"
         },
         {
-          "page": 335,
+          "page": 336,
           "title": "Three Thursdays"
         },
         {
-          "page": 347,
+          "page": 348,
           "title": "The two lines"
         },
         {
-          "page": 348,
+          "page": 349,
           "title": "Give them room"
         },
         {
-          "page": 349,
+          "page": 350,
           "title": "After the last report"
         },
         {
-          "page": 350,
+          "page": 351,
           "title": "32 / What survived the file"
         },
         {
-          "page": 354,
+          "page": 355,
           "title": "No one on the other end"
         },
         {
-          "page": 354,
+          "page": 355,
           "title": "33 / A table for four"
         },
         {
-          "page": 355,
+          "page": 356,
           "title": "Down"
         },
         {
-          "page": 356,
+          "page": 357,
           "title": "Someone to receive them"
         },
         {
-          "page": 364,
+          "page": 365,
           "title": "34 / The names we carry"
         },
         {
-          "page": 372,
+          "page": 373,
           "title": "Volume XIII / To be continued"
         },
         {
-          "page": 373,
+          "page": 374,
           "title": "Cover"
         },
         {
-          "page": 374,
+          "page": 375,
           "title": "Chapter 35 / No Incident Report for This"
         },
         {
-          "page": 374,
+          "page": 375,
           "title": "Page 01 / CH35-P01"
         },
         {
-          "page": 375,
+          "page": 376,
           "title": "Page 02 / CH35-P02"
         },
         {
-          "page": 376,
+          "page": 377,
           "title": "Page 03 / CH35-P03"
         },
         {
-          "page": 377,
+          "page": 378,
           "title": "Page 04 / CH35-P04"
         },
         {
-          "page": 378,
+          "page": 379,
           "title": "Page 05 / CH35-P05"
         },
         {
-          "page": 379,
+          "page": 380,
           "title": "Page 06 / CH35-P06"
         },
         {
-          "page": 380,
+          "page": 381,
           "title": "Page 07 / CH35-P07"
         },
         {
-          "page": 381,
+          "page": 382,
           "title": "Page 08 / CH35-P08"
         },
         {
-          "page": 382,
+          "page": 383,
           "title": "Page 09 / CH35-P09"
         },
         {
-          "page": 383,
+          "page": 384,
           "title": "Page 10 / CH35-P10"
         },
         {
-          "page": 384,
+          "page": 385,
           "title": "Page 11 / CH35-P11"
         },
         {
-          "page": 385,
+          "page": 386,
           "title": "Page 12 / CH35-P12"
         },
         {
-          "page": 386,
+          "page": 387,
           "title": "Page 13 / CH35-P13"
         },
         {
-          "page": 387,
+          "page": 388,
           "title": "Page 14 / CH35-P14"
         },
         {
-          "page": 388,
+          "page": 389,
           "title": "Page 15 / CH35-P15"
         },
         {
-          "page": 389,
+          "page": 390,
           "title": "Page 16 / CH35-P16"
         },
         {
-          "page": 390,
+          "page": 391,
           "title": "Page 17 / CH35-P17"
         },
         {
-          "page": 391,
+          "page": 392,
           "title": "Page 18 / CH35-P18"
         },
         {
-          "page": 392,
+          "page": 393,
           "title": "Page 19 / CH35-P19"
         },
         {
-          "page": 393,
+          "page": 394,
           "title": "Page 20 / CH35-P20"
         },
         {
-          "page": 394,
+          "page": 395,
           "title": "Page 21 / CH35-P21"
         },
         {
-          "page": 395,
+          "page": 396,
           "title": "Page 22 / CH35-P22"
         },
         {
-          "page": 396,
+          "page": 397,
           "title": "Chapter 36 / Recover by Policy"
         },
         {
-          "page": 396,
+          "page": 397,
           "title": "Page 01 / CH36-P01"
         },
         {
-          "page": 397,
+          "page": 398,
           "title": "Page 02 / CH36-P02"
         },
         {
-          "page": 398,
+          "page": 399,
           "title": "Page 03 / CH36-P03"
         },
         {
-          "page": 399,
+          "page": 400,
           "title": "Page 04 / CH36-P04"
         },
         {
-          "page": 400,
+          "page": 401,
           "title": "Page 05 / CH36-P05"
         },
         {
-          "page": 401,
+          "page": 402,
           "title": "Page 06 / CH36-P06"
         },
         {
-          "page": 402,
+          "page": 403,
           "title": "Page 07 / CH36-P07"
         },
         {
-          "page": 403,
+          "page": 404,
           "title": "Page 08 / CH36-P08"
         },
         {
-          "page": 404,
+          "page": 405,
           "title": "Page 09 / CH36-P09"
         },
         {
-          "page": 405,
+          "page": 406,
           "title": "Page 10 / CH36-P10"
         },
         {
-          "page": 406,
+          "page": 407,
           "title": "Page 11 / CH36-P11"
         },
         {
-          "page": 407,
+          "page": 408,
           "title": "Page 12 / CH36-P12"
         },
         {
-          "page": 408,
+          "page": 409,
           "title": "Page 13 / CH36-P13"
         },
         {
-          "page": 409,
+          "page": 410,
           "title": "Page 14 / CH36-P14"
         },
         {
-          "page": 410,
+          "page": 411,
           "title": "Page 15 / CH36-P15"
         },
         {
-          "page": 411,
+          "page": 412,
           "title": "Page 16 / CH36-P16"
         },
         {
-          "page": 412,
+          "page": 413,
           "title": "Page 17 / CH36-P17"
         },
         {
-          "page": 413,
+          "page": 414,
           "title": "Page 18 / CH36-P18"
         },
         {
-          "page": 414,
+          "page": 415,
           "title": "Page 19 / CH36-P19"
         },
         {
-          "page": 415,
+          "page": 416,
           "title": "Page 20 / CH36-P20"
         },
         {
-          "page": 416,
+          "page": 417,
           "title": "Page 21 / CH36-P21"
         },
         {
-          "page": 417,
+          "page": 418,
           "title": "Page 22 / CH36-P22"
         },
         {
-          "page": 418,
+          "page": 419,
           "title": "Chapter 37 / The Approval Chain"
         },
         {
-          "page": 418,
+          "page": 419,
           "title": "Page 01 / CH37-P01"
         },
         {
-          "page": 419,
+          "page": 420,
           "title": "Page 02 / CH37-P02"
         },
         {
-          "page": 420,
+          "page": 421,
           "title": "Page 03 / CH37-P03"
         },
         {
-          "page": 421,
+          "page": 422,
           "title": "Page 04 / CH37-P04"
         },
         {
-          "page": 422,
+          "page": 423,
           "title": "Page 05 / CH37-P05"
         },
         {
-          "page": 423,
+          "page": 424,
           "title": "Page 06 / CH37-P06"
         },
         {
-          "page": 424,
+          "page": 425,
           "title": "Page 07 / CH37-P07"
         },
         {
-          "page": 425,
+          "page": 426,
           "title": "Page 08 / CH37-P08"
         },
         {
-          "page": 426,
+          "page": 427,
           "title": "Page 09 / CH37-P09"
         },
         {
-          "page": 427,
+          "page": 428,
           "title": "Page 10 / CH37-P10"
         },
         {
-          "page": 428,
+          "page": 429,
           "title": "Page 11 / CH37-P11"
         },
         {
-          "page": 429,
+          "page": 430,
           "title": "Page 12 / CH37-P12"
         },
         {
-          "page": 430,
+          "page": 431,
           "title": "Page 13 / CH37-P13"
         },
         {
-          "page": 431,
+          "page": 432,
           "title": "Page 14 / CH37-P14"
         },
         {
-          "page": 432,
+          "page": 433,
           "title": "Page 15 / CH37-P15"
         },
         {
-          "page": 433,
+          "page": 434,
           "title": "Page 16 / CH37-P16"
         },
         {
-          "page": 434,
+          "page": 435,
           "title": "Page 17 / CH37-P17"
         },
         {
-          "page": 435,
+          "page": 436,
           "title": "Page 18 / CH37-P18"
         },
         {
-          "page": 436,
+          "page": 437,
           "title": "Page 19 / CH37-P19"
         },
         {
-          "page": 437,
+          "page": 438,
           "title": "Page 20 / CH37-P20"
         },
         {
-          "page": 438,
+          "page": 439,
           "title": "Page 21 / CH37-P21"
         },
         {
-          "page": 439,
+          "page": 440,
           "title": "Page 22 / CH37-P22"
         },
         {
-          "page": 440,
+          "page": 441,
           "title": "Chapter 38 / A Clean Life"
         },
         {
-          "page": 440,
+          "page": 441,
           "title": "Page 01 / CH38-P01"
         },
         {
-          "page": 441,
+          "page": 442,
           "title": "Page 02 / CH38-P02"
         },
         {
-          "page": 442,
+          "page": 443,
           "title": "Page 03 / CH38-P03"
         },
         {
-          "page": 443,
+          "page": 444,
           "title": "Page 04 / CH38-P04"
         },
         {
-          "page": 444,
+          "page": 445,
           "title": "Page 05 / CH38-P05"
         },
         {
-          "page": 445,
+          "page": 446,
           "title": "Page 06 / CH38-P06"
         },
         {
-          "page": 446,
+          "page": 447,
           "title": "Page 07 / CH38-P07"
         },
         {
-          "page": 447,
+          "page": 448,
           "title": "Page 08 / CH38-P08"
         },
         {
-          "page": 448,
+          "page": 449,
           "title": "Page 09 / CH38-P09"
         },
         {
-          "page": 449,
+          "page": 450,
           "title": "Page 10 / CH38-P10"
         },
         {
-          "page": 450,
+          "page": 451,
           "title": "Page 11 / CH38-P11"
         },
         {
-          "page": 451,
+          "page": 452,
           "title": "Page 12 / CH38-P12"
         },
         {
-          "page": 452,
+          "page": 453,
           "title": "Page 13 / CH38-P13"
         },
         {
-          "page": 453,
+          "page": 454,
           "title": "Page 14 / CH38-P14"
         },
         {
-          "page": 454,
+          "page": 455,
           "title": "Page 15 / CH38-P15"
         },
         {
-          "page": 455,
+          "page": 456,
           "title": "Page 16 / CH38-P16"
         },
         {
-          "page": 456,
+          "page": 457,
           "title": "Page 17 / CH38-P17"
         },
         {
-          "page": 457,
+          "page": 458,
           "title": "Page 18 / CH38-P18"
         },
         {
-          "page": 458,
+          "page": 459,
           "title": "Page 19 / CH38-P19"
         },
         {
-          "page": 459,
+          "page": 460,
           "title": "Page 20 / CH38-P20"
         },
         {
-          "page": 460,
+          "page": 461,
           "title": "Page 21 / CH38-P21"
         },
         {
-          "page": 461,
+          "page": 462,
           "title": "Page 22 / CH38-P22"
         },
         {
-          "page": 462,
+          "page": 463,
           "title": "Chapter 39 / What You Can Prove"
         },
         {
-          "page": 462,
+          "page": 463,
           "title": "Page 01 / CH39-P01"
         },
         {
-          "page": 463,
+          "page": 464,
           "title": "Page 02 / CH39-P02"
         },
         {
-          "page": 464,
+          "page": 465,
           "title": "Page 03 / CH39-P03"
         },
         {
-          "page": 465,
+          "page": 466,
           "title": "Page 04 / CH39-P04"
         },
         {
-          "page": 466,
+          "page": 467,
           "title": "Page 05 / CH39-P05"
         },
         {
-          "page": 467,
+          "page": 468,
           "title": "Page 06 / CH39-P06"
         },
         {
-          "page": 468,
+          "page": 469,
           "title": "Page 07 / CH39-P07"
         },
         {
-          "page": 469,
+          "page": 470,
           "title": "Page 08 / CH39-P08"
         },
         {
-          "page": 470,
+          "page": 471,
           "title": "Page 09 / CH39-P09"
         },
         {
-          "page": 471,
+          "page": 472,
           "title": "Page 10 / CH39-P10"
         },
         {
-          "page": 472,
+          "page": 473,
           "title": "Page 11 / CH39-P11"
         },
         {
-          "page": 473,
+          "page": 474,
           "title": "Page 12 / CH39-P12"
         },
         {
-          "page": 474,
+          "page": 475,
           "title": "Page 13 / CH39-P13"
         },
         {
-          "page": 475,
+          "page": 476,
           "title": "Page 14 / CH39-P14"
         },
         {
-          "page": 476,
+          "page": 477,
           "title": "Page 15 / CH39-P15"
         },
         {
-          "page": 477,
+          "page": 478,
           "title": "Page 16 / CH39-P16"
         },
         {
-          "page": 478,
+          "page": 479,
           "title": "Page 17 / CH39-P17"
         },
         {
-          "page": 479,
+          "page": 480,
           "title": "Page 18 / CH39-P18"
         },
         {
-          "page": 480,
+          "page": 481,
           "title": "Page 19 / CH39-P19"
         },
         {
-          "page": 481,
+          "page": 482,
           "title": "Page 20 / CH39-P20"
         },
         {
-          "page": 482,
+          "page": 483,
           "title": "Page 21 / CH39-P21"
         },
         {
-          "page": 483,
+          "page": 484,
           "title": "Page 22 / CH39-P22"
         },
         {
-          "page": 484,
+          "page": 485,
           "title": "Chapter 40 / The System Is Healthy"
         },
         {
-          "page": 484,
+          "page": 485,
           "title": "Page 01 / CH40-P01"
         },
         {
-          "page": 485,
+          "page": 486,
           "title": "Page 02 / CH40-P02"
         },
         {
-          "page": 486,
+          "page": 487,
           "title": "Page 03 / CH40-P03"
         },
         {
-          "page": 487,
+          "page": 488,
           "title": "Page 04 / CH40-P04"
         },
         {
-          "page": 488,
+          "page": 489,
           "title": "Page 05 / CH40-P05"
         },
         {
-          "page": 489,
+          "page": 490,
           "title": "Page 06 / CH40-P06"
         },
         {
-          "page": 490,
+          "page": 491,
           "title": "Page 07 / CH40-P07"
         },
         {
-          "page": 491,
+          "page": 492,
           "title": "Page 08 / CH40-P08"
         },
         {
-          "page": 492,
+          "page": 493,
           "title": "Page 09 / CH40-P09"
         },
         {
-          "page": 493,
+          "page": 494,
           "title": "Page 10 / CH40-P10"
         },
         {
-          "page": 494,
+          "page": 495,
           "title": "Page 11 / CH40-P11"
         },
         {
-          "page": 495,
+          "page": 496,
           "title": "Page 12 / CH40-P12"
         },
         {
-          "page": 496,
+          "page": 497,
           "title": "Page 13 / CH40-P13"
         },
         {
-          "page": 497,
+          "page": 498,
           "title": "Page 14 / CH40-P14"
         },
         {
-          "page": 498,
+          "page": 499,
           "title": "Page 15 / CH40-P15"
         },
         {
-          "page": 499,
+          "page": 500,
           "title": "Page 16 / CH40-P16"
         },
         {
-          "page": 500,
+          "page": 501,
           "title": "Page 17 / CH40-P17"
         },
         {
-          "page": 501,
+          "page": 502,
           "title": "Page 18 / CH40-P18"
         },
         {
-          "page": 502,
+          "page": 503,
           "title": "Page 19 / CH40-P19"
         },
         {
-          "page": 503,
+          "page": 504,
           "title": "Page 20 / CH40-P20"
         },
         {
-          "page": 504,
+          "page": 505,
           "title": "Page 21 / CH40-P21"
         },
         {
-          "page": 505,
+          "page": 506,
           "title": "Page 22 / CH40-P22"
         },
         {
-          "page": 506,
+          "page": 507,
           "title": "Volume XIV coda / Claudia at the door"
         },
         {
-          "page": 510,
+          "page": 511,
           "title": "To be continued"
         }
       ],
@@ -1877,7 +1949,7 @@
             ]
           },
           {
-            "page": 54,
+            "page": 55,
             "rect": [
               6.666666666666667,
               17.77777777777778,
@@ -1886,7 +1958,7 @@
             ]
           },
           {
-            "page": 89,
+            "page": 90,
             "rect": [
               6.666666666666667,
               22.5,
@@ -1895,7 +1967,7 @@
             ]
           },
           {
-            "page": 144,
+            "page": 145,
             "rect": [
               6.666666666666667,
               27.22222222222222,
@@ -1904,7 +1976,7 @@
             ]
           },
           {
-            "page": 167,
+            "page": 168,
             "rect": [
               6.666666666666667,
               31.944444444444443,
@@ -1913,7 +1985,7 @@
             ]
           },
           {
-            "page": 177,
+            "page": 178,
             "rect": [
               6.666666666666667,
               36.666666666666664,
@@ -1922,7 +1994,7 @@
             ]
           },
           {
-            "page": 222,
+            "page": 223,
             "rect": [
               6.666666666666667,
               41.388888888888886,
@@ -1931,7 +2003,7 @@
             ]
           },
           {
-            "page": 235,
+            "page": 236,
             "rect": [
               6.666666666666667,
               46.111111111111114,
@@ -1940,7 +2012,7 @@
             ]
           },
           {
-            "page": 248,
+            "page": 249,
             "rect": [
               6.666666666666667,
               50.833333333333336,
@@ -1949,7 +2021,7 @@
             ]
           },
           {
-            "page": 261,
+            "page": 262,
             "rect": [
               6.666666666666667,
               55.55555555555556,
@@ -1958,7 +2030,7 @@
             ]
           },
           {
-            "page": 274,
+            "page": 275,
             "rect": [
               6.666666666666667,
               60.27777777777778,
@@ -1967,7 +2039,7 @@
             ]
           },
           {
-            "page": 292,
+            "page": 293,
             "rect": [
               6.666666666666667,
               65.0,
@@ -1976,12 +2048,39 @@
             ]
           },
           {
-            "page": 305,
+            "page": 306,
             "rect": [
               6.666666666666667,
               69.72222222222223,
               93.33333333333333,
               73.75
+            ]
+          },
+          {
+            "page": 322,
+            "rect": [
+              6.666666666666667,
+              74.44444444444444,
+              93.33333333333333,
+              78.47222222222223
+            ]
+          },
+          {
+            "page": 374,
+            "rect": [
+              6.666666666666667,
+              79.16666666666667,
+              93.33333333333333,
+              83.19444444444444
+            ]
+          },
+          {
+            "page": 507,
+            "rect": [
+              6.666666666666667,
+              83.88888888888889,
+              93.33333333333333,
+              87.91666666666667
             ]
           }
         ],
@@ -1996,7 +2095,7 @@
             ]
           },
           {
-            "page": 54,
+            "page": 55,
             "rect": [
               5.324074074074074,
               22.685185185185187,
@@ -2005,7 +2104,7 @@
             ]
           },
           {
-            "page": 89,
+            "page": 90,
             "rect": [
               5.324074074074074,
               27.469135802469136,
@@ -2014,7 +2113,7 @@
             ]
           },
           {
-            "page": 144,
+            "page": 145,
             "rect": [
               5.324074074074074,
               32.25308641975309,
@@ -2023,7 +2122,7 @@
             ]
           },
           {
-            "page": 167,
+            "page": 168,
             "rect": [
               5.324074074074074,
               37.03703703703704,
@@ -2032,7 +2131,7 @@
             ]
           },
           {
-            "page": 177,
+            "page": 178,
             "rect": [
               5.324074074074074,
               41.82098765432099,
@@ -2041,7 +2140,7 @@
             ]
           },
           {
-            "page": 222,
+            "page": 223,
             "rect": [
               5.324074074074074,
               46.60493827160494,
@@ -2050,7 +2149,7 @@
             ]
           },
           {
-            "page": 235,
+            "page": 236,
             "rect": [
               5.324074074074074,
               51.388888888888886,
@@ -2059,7 +2158,7 @@
             ]
           },
           {
-            "page": 248,
+            "page": 249,
             "rect": [
               5.324074074074074,
               56.17283950617284,
@@ -2068,7 +2167,7 @@
             ]
           },
           {
-            "page": 261,
+            "page": 262,
             "rect": [
               5.324074074074074,
               60.95679012345679,
@@ -2077,7 +2176,7 @@
             ]
           },
           {
-            "page": 274,
+            "page": 275,
             "rect": [
               5.324074074074074,
               65.74074074074075,
@@ -2086,7 +2185,7 @@
             ]
           },
           {
-            "page": 292,
+            "page": 293,
             "rect": [
               5.324074074074074,
               70.5246913580247,
@@ -2095,7 +2194,7 @@
             ]
           },
           {
-            "page": 305,
+            "page": 306,
             "rect": [
               5.324074074074074,
               75.30864197530865,
@@ -2115,7 +2214,7 @@
             ]
           },
           {
-            "page": 54,
+            "page": 55,
             "rect": [
               50.925925925925924,
               18.82716049382716,
@@ -2124,7 +2223,7 @@
             ]
           },
           {
-            "page": 89,
+            "page": 90,
             "rect": [
               6.481481481481482,
               27.314814814814813,
@@ -2133,7 +2232,7 @@
             ]
           },
           {
-            "page": 144,
+            "page": 145,
             "rect": [
               50.925925925925924,
               27.314814814814813,
@@ -2142,7 +2241,7 @@
             ]
           },
           {
-            "page": 167,
+            "page": 168,
             "rect": [
               6.481481481481482,
               35.80246913580247,
@@ -2151,7 +2250,7 @@
             ]
           },
           {
-            "page": 177,
+            "page": 178,
             "rect": [
               50.925925925925924,
               35.80246913580247,
@@ -2173,151 +2272,223 @@
           {
             "page": 8,
             "rect": [
-              5.787037037037037,
-              21.604938271604937,
-              93.75,
-              24.691358024691358
+              4.166666666666667,
+              24.461206896551722,
+              48.166666666666664,
+              28.771551724137932
             ]
           },
           {
-            "page": 11,
+            "page": 9,
             "rect": [
-              5.787037037037037,
-              25.771604938271604,
-              93.75,
-              28.858024691358025
+              4.166666666666667,
+              29.63362068965517,
+              48.166666666666664,
+              33.94396551724138
+            ]
+          },
+          {
+            "page": 12,
+            "rect": [
+              4.166666666666667,
+              34.80603448275862,
+              48.166666666666664,
+              39.116379310344826
+            ]
+          },
+          {
+            "page": 13,
+            "rect": [
+              4.166666666666667,
+              39.97844827586207,
+              48.166666666666664,
+              44.28879310344828
+            ]
+          },
+          {
+            "page": 14,
+            "rect": [
+              4.166666666666667,
+              45.150862068965516,
+              48.166666666666664,
+              49.46120689655172
             ]
           },
           {
             "page": 16,
             "rect": [
-              5.787037037037037,
-              29.938271604938272,
-              93.75,
-              33.02469135802469
+              4.166666666666667,
+              50.32327586206897,
+              48.166666666666664,
+              54.633620689655174
             ]
           },
           {
-            "page": 20,
+            "page": 18,
             "rect": [
-              5.787037037037037,
-              34.10493827160494,
-              93.75,
-              37.19135802469136
+              4.166666666666667,
+              55.49568965517241,
+              48.166666666666664,
+              59.80603448275862
             ]
           },
           {
-            "page": 21,
+            "page": 22,
             "rect": [
-              5.787037037037037,
-              38.27160493827161,
-              93.75,
-              41.358024691358025
+              4.166666666666667,
+              60.668103448275865,
+              48.166666666666664,
+              64.97844827586206
             ]
           },
           {
             "page": 23,
             "rect": [
-              5.787037037037037,
-              42.43827160493827,
-              93.75,
-              45.52469135802469
+              4.166666666666667,
+              65.84051724137932,
+              48.166666666666664,
+              70.15086206896552
             ]
           },
           {
-            "page": 27,
+            "page": 24,
             "rect": [
-              5.787037037037037,
-              46.60493827160494,
-              93.75,
-              49.69135802469136
+              4.166666666666667,
+              71.01293103448276,
+              48.166666666666664,
+              75.32327586206897
             ]
           },
           {
-            "page": 30,
+            "page": 26,
             "rect": [
-              5.787037037037037,
-              50.77160493827161,
-              93.75,
-              53.858024691358025
+              4.166666666666667,
+              76.1853448275862,
+              48.166666666666664,
+              80.49568965517241
             ]
           },
           {
-            "page": 33,
+            "page": 28,
             "rect": [
-              5.787037037037037,
-              54.93827160493827,
-              93.75,
-              58.02469135802469
+              4.166666666666667,
+              81.35775862068965,
+              48.166666666666664,
+              85.66810344827586
+            ]
+          },
+          {
+            "page": 29,
+            "rect": [
+              50.833333333333336,
+              24.461206896551722,
+              94.83333333333333,
+              28.771551724137932
+            ]
+          },
+          {
+            "page": 31,
+            "rect": [
+              50.833333333333336,
+              29.63362068965517,
+              94.83333333333333,
+              33.94396551724138
+            ]
+          },
+          {
+            "page": 34,
+            "rect": [
+              50.833333333333336,
+              34.80603448275862,
+              94.83333333333333,
+              39.116379310344826
             ]
           },
           {
             "page": 37,
             "rect": [
-              5.787037037037037,
-              59.10493827160494,
-              93.75,
-              62.19135802469136
+              50.833333333333336,
+              39.97844827586207,
+              94.83333333333333,
+              44.28879310344828
             ]
           },
           {
-            "page": 40,
+            "page": 38,
             "rect": [
-              5.787037037037037,
-              63.27160493827161,
-              93.75,
-              66.35802469135803
+              50.833333333333336,
+              45.150862068965516,
+              94.83333333333333,
+              49.46120689655172
             ]
           },
           {
-            "page": 45,
+            "page": 41,
             "rect": [
-              5.787037037037037,
-              67.43827160493827,
-              93.75,
-              70.5246913580247
+              50.833333333333336,
+              50.32327586206897,
+              94.83333333333333,
+              54.633620689655174
             ]
           },
           {
             "page": 46,
             "rect": [
-              5.787037037037037,
-              71.60493827160494,
-              93.75,
-              74.69135802469135
+              50.833333333333336,
+              55.49568965517241,
+              94.83333333333333,
+              59.80603448275862
             ]
           },
           {
-            "page": 48,
+            "page": 47,
             "rect": [
-              5.787037037037037,
-              75.77160493827161,
-              93.75,
-              78.85802469135803
+              50.833333333333336,
+              60.668103448275865,
+              94.83333333333333,
+              64.97844827586206
             ]
           },
           {
-            "page": 50,
+            "page": 49,
             "rect": [
-              5.787037037037037,
-              79.93827160493827,
-              93.75,
-              83.0246913580247
+              50.833333333333336,
+              65.84051724137932,
+              94.83333333333333,
+              70.15086206896552
             ]
           },
           {
-            "page": 52,
+            "page": 51,
             "rect": [
-              5.787037037037037,
-              84.10493827160494,
-              93.75,
-              87.19135802469135
+              50.833333333333336,
+              71.01293103448276,
+              94.83333333333333,
+              75.32327586206897
+            ]
+          },
+          {
+            "page": 53,
+            "rect": [
+              50.833333333333336,
+              76.1853448275862,
+              94.83333333333333,
+              80.49568965517241
+            ]
+          },
+          {
+            "page": 54,
+            "rect": [
+              50.833333333333336,
+              81.35775862068965,
+              94.83333333333333,
+              85.66810344827586
             ]
           }
         ],
-        "88": [
+        "89": [
           {
-            "page": 89,
+            "page": 90,
             "rect": [
               18.51851851851852,
               95.67901234567901,
@@ -2326,9 +2497,9 @@
             ]
           }
         ],
-        "143": [
+        "144": [
           {
-            "page": 144,
+            "page": 145,
             "rect": [
               2.5462962962962963,
               96.91358024691358,
@@ -2337,9 +2508,9 @@
             ]
           }
         ],
-        "216": [
+        "217": [
           {
-            "page": 222,
+            "page": 223,
             "rect": [
               5.324074074074074,
               87.5,
@@ -2348,9 +2519,9 @@
             ]
           }
         ],
-        "221": [
+        "222": [
           {
-            "page": 222,
+            "page": 223,
             "rect": [
               6.481481481481482,
               19.753086419753085,
@@ -2359,7 +2530,7 @@
             ]
           },
           {
-            "page": 235,
+            "page": 236,
             "rect": [
               50.925925925925924,
               19.753086419753085,
@@ -2368,7 +2539,7 @@
             ]
           },
           {
-            "page": 248,
+            "page": 249,
             "rect": [
               6.481481481481482,
               28.549382716049383,
@@ -2377,7 +2548,7 @@
             ]
           },
           {
-            "page": 261,
+            "page": 262,
             "rect": [
               50.925925925925924,
               28.549382716049383,
@@ -2386,7 +2557,7 @@
             ]
           },
           {
-            "page": 274,
+            "page": 275,
             "rect": [
               6.481481481481482,
               37.34567901234568,
@@ -2404,9 +2575,9 @@
             ]
           }
         ],
-        "291": [
+        "292": [
           {
-            "page": 292,
+            "page": 293,
             "rect": [
               5.787037037037037,
               21.91358024691358,
@@ -2415,7 +2586,7 @@
             ]
           },
           {
-            "page": 305,
+            "page": 306,
             "rect": [
               5.787037037037037,
               39.660493827160494,
@@ -2424,9 +2595,9 @@
             ]
           }
         ],
-        "322": [
+        "323": [
           {
-            "page": 324,
+            "page": 325,
             "rect": [
               4.62962962962963,
               17.28395061728395,
@@ -2435,7 +2606,7 @@
             ]
           },
           {
-            "page": 327,
+            "page": 328,
             "rect": [
               4.62962962962963,
               28.08641975308642,
@@ -2444,7 +2615,7 @@
             ]
           },
           {
-            "page": 331,
+            "page": 332,
             "rect": [
               4.62962962962963,
               38.888888888888886,
@@ -2453,7 +2624,7 @@
             ]
           },
           {
-            "page": 350,
+            "page": 351,
             "rect": [
               4.62962962962963,
               49.69135802469136,
@@ -2462,7 +2633,7 @@
             ]
           },
           {
-            "page": 357,
+            "page": 358,
             "rect": [
               4.62962962962963,
               60.49382716049383,
@@ -2471,7 +2642,7 @@
             ]
           },
           {
-            "page": 364,
+            "page": 365,
             "rect": [
               4.62962962962963,
               71.29629629629629,
@@ -2500,203 +2671,203 @@
         ],
         "5": [
           1800,
-          2700
+          2784
         ],
         "6": [
           1800,
-          2700
+          2784
         ],
         "7": [
           1800,
-          2700
+          2784
         ],
         "8": [
           1800,
-          2700
+          2784
         ],
         "9": [
           1800,
-          2700
+          2784
         ],
         "10": [
           1800,
-          2700
+          2784
         ],
         "11": [
           1800,
-          2700
+          2784
         ],
         "12": [
           1800,
-          2700
+          2784
         ],
         "13": [
           1800,
-          2700
+          2784
         ],
         "14": [
           1800,
-          2700
+          2784
         ],
         "15": [
           1800,
-          2700
+          2784
         ],
         "16": [
           1800,
-          2700
+          2784
         ],
         "17": [
           1800,
-          2700
+          2784
         ],
         "18": [
           1800,
-          2700
+          2784
         ],
         "19": [
           1800,
-          2700
+          2784
         ],
         "20": [
           1800,
-          2700
+          2784
         ],
         "21": [
           1800,
-          2700
+          2784
         ],
         "22": [
           1800,
-          2700
+          2784
         ],
         "23": [
           1800,
-          2700
+          2784
         ],
         "24": [
           1800,
-          2700
+          2784
         ],
         "25": [
           1800,
-          2700
+          2784
         ],
         "26": [
           1800,
-          2700
+          2784
         ],
         "27": [
           1800,
-          2700
+          2784
         ],
         "28": [
           1800,
-          2700
+          2784
         ],
         "29": [
           1800,
-          2700
+          2784
         ],
         "30": [
           1800,
-          2700
+          2784
         ],
         "31": [
           1800,
-          2700
+          2784
         ],
         "32": [
           1800,
-          2700
+          2784
         ],
         "33": [
           1800,
-          2700
+          2784
         ],
         "34": [
           1800,
-          2700
+          2784
         ],
         "35": [
           1800,
-          2700
+          2784
         ],
         "36": [
           1800,
-          2700
+          2784
         ],
         "37": [
           1800,
-          2700
+          2784
         ],
         "38": [
           1800,
-          2700
+          2784
         ],
         "39": [
           1800,
-          2700
+          2784
         ],
         "40": [
           1800,
-          2700
+          2784
         ],
         "41": [
           1800,
-          2700
+          2784
         ],
         "42": [
           1800,
-          2700
+          2784
         ],
         "43": [
           1800,
-          2700
+          2784
         ],
         "44": [
           1800,
-          2700
+          2784
         ],
         "45": [
           1800,
-          2700
+          2784
         ],
         "46": [
           1800,
-          2700
+          2784
         ],
         "47": [
           1800,
-          2700
+          2784
         ],
         "48": [
           1800,
-          2700
+          2784
         ],
         "49": [
           1800,
-          2700
+          2784
         ],
         "50": [
           1800,
-          2700
+          2784
         ],
         "51": [
           1800,
-          2700
+          2784
         ],
         "52": [
           1800,
-          2700
+          2784
         ],
         "53": [
           1800,
-          2700
+          2784
         ],
         "54": [
           1800,
-          2700
+          2784
         ],
         "55": [
           1800,
@@ -3972,7 +4143,7 @@
         ],
         "373": [
           1800,
-          2775
+          2700
         ],
         "374": [
           1800,
@@ -4504,7 +4675,7 @@
         ],
         "506": [
           1800,
-          2700
+          2775
         ],
         "507": [
           1800,
@@ -4521,18 +4692,22 @@
         "510": [
           1800,
           2700
+        ],
+        "511": [
+          1800,
+          2700
         ]
       },
       "imagePath": "techops-comic/volumes-i-xiv/",
       "mediaCommit": "e2f3b5b188ad74e8ea5d93c24a19ad0c88f48a00",
-      "releaseTag": "techops-ixiv-opening-a0f2b1be2cf4",
-      "publisherRelease": "ixiv-opening-a0f2b1be2cf4",
-      "contentRevision": "ixiv-opening-a0f2b1be2cf4",
+      "releaseTag": "techops-ixiv-chapter-one-3d5b57a3fa4b",
+      "publisherRelease": "ixiv-chapter-one-3d5b57a3fa4b",
+      "contentRevision": "ixiv-chapter-one-3d5b57a3fa4b",
       "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/e2f3b5b188ad74e8ea5d93c24a19ad0c88f48a00/techops-comic/volumes-i-xiv/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-opening-a0f2b1be2cf4/TechOps-Hero-I-XIV-Opening-Revised.pdf",
-      "pdfFilename": "TechOps-Hero-I-XIV-Opening-Revised.pdf",
-      "pdfSha256": "a0f2b1be2cf4f8d0c8af07c7a6783a3becba702166c30337d2a49789f7ab0cbc",
-      "pdfBytes": 408895156
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-chapter-one-3d5b57a3fa4b/TechOps-Hero-I-XIV-Chapter-One.pdf",
+      "pdfFilename": "TechOps-Hero-I-XIV-Chapter-One.pdf",
+      "pdfSha256": "3d5b57a3fa4b86fb389c98bc72a2c79507ef73c2a3719b6c4f2e09d1c00640d5",
+      "pdfBytes": 416064889
     }
   }
 }

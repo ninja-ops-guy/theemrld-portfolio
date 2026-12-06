@@ -50,7 +50,7 @@ test('combined I-XIV soundtrack and PDF pins stay within the approved release',(
   const b=manifest.books.ixiv;
   if(!b){assert.equal(GUIDED_EDITIONS.ixiv,undefined);return;}
   const m=JSON.parse(readFileSync(new URL('../publishing/releases/'+b.publisherRelease+'.json',import.meta.url)));
-  assert.equal(m.page_count,510);
+  assert.equal(m.page_count,511);
   assert.equal(b.pdfSha256,m.pdf.sha256);
   assert.equal(b.pdfBytes,m.pdf.bytes);
   assert.ok(m.delivery?.tag || m.source?.tag);
@@ -60,9 +60,9 @@ test('combined I-XIV soundtrack and PDF pins stay within the approved release',(
   } else if(m.delivery) assert.notEqual(m.delivery.tag,m.source.tag);
   assertExactReleasePdfUrl(b,m.delivery?.tag ?? m.source.tag,m.pdf.filename);
   const score=validateGuidedScore(JSON.parse(readFileSync(new URL('../public/k-world/guided-cues.json',import.meta.url))));
-  assert.equal(score.cues.filter(c=>c.edition==='ixiv').length,83);
+  assert.equal(score.cues.filter(c=>c.edition==='ixiv').length,84);
   assert.ok(score.cues.some(c=>c.edition==='ixiv'&&resolveGuidedCue(score,{edition:'ixiv',page:c.startPage,revision:b.revision})===c));
-  for(let p=506;p<=510;p++) {
+  for(let p=507;p<=511;p++) {
     assert.equal(resolveGuidedCue(score,{edition:'ixiv',page:p,revision:b.revision}),null);
     assert.ok(score.quietPages.some(entry=>entry.edition==='ixiv'&&entry.number===p));
   }
