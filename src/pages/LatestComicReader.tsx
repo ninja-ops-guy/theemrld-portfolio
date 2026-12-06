@@ -5,6 +5,7 @@ import source from '../data/comic-current-editions.json';
 import bookmarkMigrations from '../data/comic-bookmark-migrations.json';
 import displayLabels from '../data/comic-display-labels.json';
 import collection from '../data/comic-collection-serving.json';
+import { sideStories, findSideStory } from '../data/comicSideStories';
 import ComicMusicBar from '../components/ComicMusicBar';
 import './TechOpsComic.css';
 import './LatestComicReader.css';
@@ -88,14 +89,15 @@ export default function LatestComicReader() {
 function ComicReader() {
   const [params, setParams] = useSearchParams();
   const requested = params.get('edition') ?? defaultEdition;
-  const id = editionOrder.includes(requested) ? requested : defaultEdition;
-  const book = books[id];
-  const page = validPage(params.get('page'), book.pageCount);
+  const sideStory = findSideStory(requested);
+  const id = sideStory?.id ?? (editionOrder.includes(requested) ? requested : defaultEdition);
+  const book: Book = sideStory ?? books[id];
+  const saved = bookmark(book);
+  const page = validPage(params.get('page'), book.pageCount) || (sideStory ? saved || 1 : 0);
   const nativePage = book.pageDimensions?.[String(page)];
   const [pageWidth, pageHeight] = nativePage ?? [book.width, book.height];
   const fromWorld = params.get('from') === 'world';
   const section = book.sections.find(s => page>=s.start && page<=s.end) ?? book.sections[0];
-  const saved = bookmark(book);
   const [zoomedPage, setZoomedPage] = useState('');
   const [failure, setFailure] = useState('');
   const [readingImageFailure, setReadingImageFailure] = useState('');
@@ -181,7 +183,8 @@ function ComicReader() {
     setOriginalFailure('');
     setRetry(attempt => attempt + 1);
   };
-  const next=id === 'ixiv' ? undefined : legacyEditions[legacyEditions.indexOf(id)+1];
+  const next = legacyEditions.includes(id) ? legacyEditions[legacyEditions.indexOf(id) + 1] : undefined;
+  const goodDogs = findSideStory('good-dogs');
   return <main className={'comic-shell comic-current '+(page?'comic-reading':'')}>
     {showIntro && <dialog ref={dialog} className="comic-reel" aria-label={volumeIntro ? 'Volume XIII opening animation' : 'Tech Ops Hero introduction'} onCancel={()=>setIntro(false)}>
       {volumeIntro ? <video
@@ -202,7 +205,9 @@ function ComicReader() {
       <a href={`${import.meta.env.BASE_URL}privacy.html`}>Privacy</a>
       <nav className="comic-downloads" aria-label="PDF downloads"><a className="comic-download" href={book.pdfUrl} target="_blank" rel="noopener noreferrer"><BookOpen size={16}/> {book.label} · Complete {book.pageCount}-page PDF</a></nav>
     </header>
-    <ComicMusicBar edition={id} page={failure===key || (volumeIntro && showIntro)?0:page} revision={book.revision}/>
+    {sideStory ? <nav className="comic-side-soundtrack" aria-label="Companion music">
+      <a href={sideStory.soundtrack.url} target="_blank" rel="noopener noreferrer">Listen to the {sideStory.soundtrack.label} ↗</a>
+    </nav> : <ComicMusicBar edition={id} page={failure===key || (volumeIntro && showIntro)?0:page} revision={book.revision}/>}
     {!page ? <>
       <section className="comic-hero" style={{'--dock':`url("${base}dock.webp")`} as CSSProperties}>
         <div className="comic-hero-art" aria-hidden="true"/>
@@ -225,6 +230,21 @@ function ComicReader() {
             <div className="comic-vol-meta">{item.label}<span>{item.pageCount} PAGES</span></div><div className="comic-vol-title">{item.title}<ArrowRight size={18}/></div>
           </button><a className="comic-edition-link" href={item.pdfUrl} target="_blank" rel="noopener noreferrer">Complete PDF · {item.pageCount} pages</a></article>;
         })}</div>
+        {sideStories.length > 0 && <section aria-labelledby="side-stories-heading">
+          <h2 className="comic-current-chapters" id="side-stories-heading">Side stories</h2>
+          {sideStories.map(story => {
+            const resume = bookmark(story);
+            return <article className="comic-side-story" key={story.id}>
+              <img src={imageUrl(story, 1)} alt="" width={story.width} height={story.height} loading="lazy"/>
+              <div><h3>{story.label} — {story.title}</h3><p>{story.description}</p>
+                <button className="comic-primary" onClick={()=>go(resume || 1, story.id)}>
+                  {resume > 1 ? `Resume at page ${resume}` : `Read ${story.label}`} <ArrowRight size={16}/>
+                </button>
+                <a className="comic-edition-link" href={story.pdfUrl} target="_blank" rel="noopener noreferrer">Complete PDF · {story.pageCount} pages</a>
+              </div>
+            </article>;
+          })}
+        </section>}
         {volumes.length > 0 && <>
           <h2 className="comic-current-chapters">Choose a volume</h2>
           <div className="comic-current-toc">{volumes.map(volume => <button key={volume.start} onClick={() => go(volume.start)}>
@@ -235,7 +255,7 @@ function ComicReader() {
         <div className="comic-current-toc">{book.scenes.map((scene,i)=><button key={`${scene.page}-${i}`} onClick={()=>go(scene.page)}><span>{scene.title}</span><small>p. {scene.page}</small></button>)}</div>
       </section>
     </> : <>
-      <div className="comic-reader-head"><button onClick={()=>go(0)}><BookOpen size={17}/> Library</button><h1>Tech Ops Hero <span>/</span> <small>{section.label} · {section.title}</small></h1><button aria-pressed={zoom} onClick={() => setZoomedPage(zoom ? '' : key)}>{zoom?<Minimize2 size={16}/>:<Maximize2 size={16}/>} {zoom?'Fit page':'Enlarge'}</button></div>
+      <div className="comic-reader-head"><button onClick={()=>go(0, sideStory ? defaultEdition : id)}><BookOpen size={17}/> Library</button><h1>{sideStory ? sideStory.label + ' — ' + sideStory.title : 'Tech Ops Hero'} <span>/</span> <small>{sideStory ? section.title : section.label + ' · ' + section.title}</small></h1><button aria-pressed={zoom} onClick={() => setZoomedPage(zoom ? '' : key)}>{zoom?<Minimize2 size={16}/>:<Maximize2 size={16}/>} {zoom?'Fit page':'Enlarge'}</button></div>
       <div className={'comic-stage'+(zoom?' is-enlarged':'')} ref={stage}
         onTouchStart={e=>{swipe.current=!zoom && e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;}}
         onTouchCancel={()=>{swipe.current=null;}}
@@ -257,9 +277,11 @@ function ComicReader() {
           <option value="" disabled>Jump to volume</option>
           {volumes.map(volume => <option key={volume.start} value={volume.start}>{volume.label} · {volume.title}</option>)}
         </select>}
-        <label className="comic-current-edition">Book <select aria-label="Choose book" value={id} onChange={e=>go(1,e.target.value)}>{editionOrder.map(eid=><option key={eid} value={eid}>{books[eid].label}</option>)}</select></label>
+        {!sideStory && <label className="comic-current-edition">Book <select aria-label="Choose book" value={id} onChange={e=>go(1,e.target.value)}>{editionOrder.map(eid=><option key={eid} value={eid}>{books[eid].label}</option>)}</select></label>}
         <span className="sr-only" aria-live="polite">Page {page} of {book.pageCount}. {describe(page)}</span>
       </nav>
+      {goodDogs && section.kind === 'volume' && section.label === 'Vol. I' && page === section.end &&
+        <div className="comic-side-recommend"><button onClick={()=>go(1, goodDogs.id)}>Katrin and Manchez’s side story · {goodDogs.label} — {goodDogs.title} <ArrowRight size={15}/></button></div>}
       {page===book.pageCount && next && <div className="comic-current-continue"><button className="comic-primary" onClick={()=>go(1,next)}>Continue with {books[next].label}<ArrowRight size={18}/></button></div>}
     </>}
   </main>;

@@ -44,3 +44,11 @@
 
 .comic-current .comic-sheet[data-native-page]{aspect-ratio:var(--native-page-ratio)}
 .comic-current .comic-stage:not(.is-enlarged) .comic-sheet[data-native-page]{width:min(100cqw,calc(100cqh * var(--native-page-ratio)))}
+
+.comic-side-story {display:flex;align-items:center;gap:clamp(1rem,3vw,3rem);padding:1.5rem 0;border-block:1px solid var(--line)}
+.comic-side-story img {width:clamp(90px,18vw,200px);height:auto;flex:none}
+.comic-side-story h3 {margin:0;font:600 clamp(1.35rem,3vw,2rem)/1.2 Georgia,serif}
+.comic-side-story p {max-width:52ch;margin:.6rem 0 1rem}
+.comic-side-story .comic-edition-link {display:block;width:fit-content;margin:.7rem 0 0}
+.comic-side-soundtrack,.comic-side-recommend {padding:.4rem clamp(1rem,5vw,5rem);background:var(--ink);color:var(--gold)}
+.comic-side-soundtrack a,.comic-side-recommend button {display:inline-flex;min-height:44px;align-items:center;gap:.5rem;text-decoration:underline}
