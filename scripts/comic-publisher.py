@@ -162,7 +162,22 @@ def validate_v2(m: dict) -> dict:
                  and all(isinstance(g, list) and g for g in groups), 'Pagination inventory mismatch')
             originals = [n for group in groups for n in group if type(n) is int]
             additions = [n for group in groups for n in group if type(n) is not int]
-            need(sorted(originals) == list(range(1, 515)) and sorted(additions) == ['her', 'route']
+            expected_additions = ['her', 'route']
+            if m['id'].startswith('ixiv-chapter-one-'):
+                # The approved chapter adds a cold open and a second alcove page.
+                # Its Friday exchange combines pages 12–13. Other source groups
+                # retain their existing order after the chapter boundary.
+                before = [[n] for n in range(1, 8)]
+                chapter = ([['chapter-cold-open']] + [[n] for n in range(8, 12)]
+                           + [[12, 13], [21], [22]] + [[n] for n in range(14, 21)]
+                           + [[n] for n in range(23, 30)] + [['chapter-alcove']]
+                           + [[n] for n in range(30, 54)])
+                baseline_path = Path(__file__).resolve().parents[1] / 'publishing/releases/ixiv-opening-a0f2b1be2cf4.json'
+                baseline = json.loads(baseline_path.read_text(encoding='utf-8'))['pagination']['pages']
+                need(m['page_count'] == 511 and groups == before + chapter + baseline[53:],
+                     'Chapter One source pages, new scenes, or later-volume pagination changed')
+                expected_additions += ['chapter-alcove', 'chapter-cold-open']
+            need(sorted(originals) == list(range(1, 515)) and sorted(additions) == sorted(expected_additions)
                  and groups[-1] == [514], 'Pagination must preserve every original page and the final coda')
         else:
             need(m['page_count'] == 514, 'I–XIV page-count changes require an explicit pagination migration')
