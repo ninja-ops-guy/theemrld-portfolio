@@ -4,6 +4,7 @@ import * as SeekSlider from '@radix-ui/react-slider';
 import KBandStage from './KBandStage';
 import { K_ZONE_LABELS, K_ZONE_PLAYLISTS, type KAudioZone } from '../data/kAudioZones';
 import { useKMusic } from './AsciiCityWorld';
+import { openBotbsReader } from '../../public/k-world/botbs-reader.js';
 import { songQuery, resolveSong } from '../../public/k-world/song-search.js';
 import { attachPlayAutocomplete, type PlayAutocomplete } from '../../public/k-world/play-autocomplete.js';
 import '../../public/k-world/play-autocomplete.css';
@@ -723,11 +724,23 @@ export default function KTerminal({
     if (bootPhase !== 'done') return;
     const hashQuery = window.location.hash.includes('?') ? window.location.hash.split('?')[1] : '';
     const params = new URLSearchParams(hashQuery || window.location.search);
-    if (params.get('cmd') === 'techopshero') {
+    if (params.get('cmd') === 'botbs') {
+      // Leave a normal terminal entry in history so Back can return here.
+      const returnUrl = new URL(window.location.href);
+      params.delete('cmd');
+      if (hashQuery) {
+        const remaining = params.toString();
+        returnUrl.hash = '/terminal' + (remaining ? '?' + remaining : '');
+      } else {
+        returnUrl.searchParams.delete('cmd');
+      }
+      window.history.replaceState(window.history.state, '', returnUrl);
+      openBotbsReader();
+    } else if (params.get('cmd') === 'techopshero') {
       setGameOpen(true);
       window.history.replaceState({}, '', window.location.pathname + '#/terminal');
     }
-  }, [bootPhase]);
+  }, [bootPhase, terminalParams]);
 
   const addLine = useCallback((text: string, className?: string) => {
     setLines((prev) => [...prev, { text: terminalHtml(text), className }]);
@@ -868,6 +881,7 @@ export default function KTerminal({
   <span class="tc-command">clearplaylist</span>     - Remove all tracks
   <span class="tc-command">artist</span>            - Open @${artistHandle} profile
   <span class="tc-command">techopshero</span>       - Launch TechOps Hero inside K Terminal
+  <span class="tc-command">botbs</span>             - Open the private Borders of the Black Sky reader
   <span class="tc-command">comic</span>             - Read the TechOps Hero comic
   <span class="tc-command">city</span>              - Exit terminal back to current city position
   <span class="tc-command">gallery</span>           - Return to gallery apse
@@ -1187,6 +1201,10 @@ Sequential Playback: ON (no overlap)`);
         else navigate('/gallery?spawn=console');
         break;
       }
+
+      case 'botbs':
+        openBotbsReader();
+        break;
 
       case 'comic':
         navigate('/comic');

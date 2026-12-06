@@ -112,6 +112,42 @@ def check_terminal_seek(browser):
     finally:
         page.close()
 
+def check_botbs_reader(browser, base):
+    reader = 'https://botbs-private-reader.nman111.chatgpt.site/'
+    context = browser.new_context()
+    # Exercise navigation without requesting private reader content or signing in.
+    context.route(reader, lambda route: route.fulfill(content_type='text/html', body='<title>Reader destination</title>'))
+    try:
+        for entry in ['#/terminal', 'k-world/index.html?qa=1#terminal']:
+            page = context.new_page()
+            page.goto(base + entry, wait_until='domcontentloaded')
+            prompt = page.get_by_role('combobox', name='K Terminal command')
+            expect(prompt).to_be_visible(timeout=90000)
+            prompt.fill('help')
+            prompt.press('Enter')
+            output = page.locator('.kt-terminal' if entry.startswith('#') else '#console-output')
+            expect(output).to_contain_text('Borders of the Black Sky')
+            prompt.fill('BOTBS')
+            prompt.press('Enter')
+            expect(page).to_have_url(reader)
+            page.go_back(wait_until='domcontentloaded')
+            expect(prompt).to_be_visible(timeout=90000)
+            page.close()
+
+        for entry, back in [('#/terminal?cmd=botbs', '#/terminal'),
+                            ('#/terminal?from=gallery&cmd=botbs', '#/terminal?from=gallery')]:
+            page = context.new_page()
+            page.goto(base + entry, wait_until='domcontentloaded')
+            expect(page).to_have_url(reader, timeout=90000)
+            page.go_back(wait_until='domcontentloaded')
+            expect(page).to_have_url(base + back)
+            expect(page.get_by_role('combobox', name='K Terminal command')).to_be_visible(timeout=90000)
+            page.close()
+        record('BOTBS-TERMINAL-ENTRY-AND-RETURN', True)
+    finally:
+        context.close()
+
+
 def check_play_commands(browser, base, out, record):
     titles = ['Velvet Signal', 'Velvet Signal Remix', '3 Satellites']
     feed = {'verifiedAt': '2026-11-11T12:00:00Z', 'tracks': [
@@ -215,6 +251,7 @@ def main():
     console_errors, page_errors = [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+        check_botbs_reader(browser, BASE)
         check_play_commands(browser, BASE, OUT, record)
         check_terminal_seek(browser)
         context = browser.new_context(viewport={"width": 1440, "height": 1000})
