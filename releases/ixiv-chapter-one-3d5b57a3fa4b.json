@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "release_id": "ixiv-chapter-one-3d5b57a3fa4b",
+  "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81",
+  "requests": {
+    "ixiv-chapter-one-3d5b57a3fa4b-prepare": {
+      "binding": {
+        "action": "prepare",
+        "expected_head": "d8f76412f26f7289035e46704be5a6d8e4ef4e23",
+        "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81"
+      },
+      "first_run": "47675777486"
+    }
+  },
+  "phase": "REGISTERED",
+  "last_request": "ixiv-chapter-one-3d5b57a3fa4b-prepare",
+  "last_run": "47675777486",
+  "source": {
+    "phase": "AWAITING_SOURCE_UPLOAD",
+    "reason": "The registered source release does not exist.",
+    "source_url": null,
+    "hash_verified": false
+  }
+}
