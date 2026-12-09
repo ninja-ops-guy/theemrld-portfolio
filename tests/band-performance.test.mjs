@@ -12,9 +12,13 @@ const { BAND_CLIPS } = await import(moduleUrl(await readFile(new URL('../src/dat
 const ids = value => value.map(member => member.id);
 const clip = { atlas: 'assets/reviewed-performance.webp', columns: 12, rows: 5, firstCell: 24, frameCount: 12, beatsPerLoop: 2 };
 
-test('unknown songs preserve the ensemble without making up instruments', () => {
-  assert.deepEqual(ids(resolvePerformance()), ['k-guitar', 'iona-drums', 'felicia-dance', 'waldo-dance', 'katrin-backswing', 'manchez-drum-dance']);
-  assert.equal(ids(resolvePerformance({ instruments: ['synth'] })).includes('waldo-mixing'), false);
+test('unmapped songs use the default violin and mixing-board stage roles', () => {
+  const defaults = ['k-guitar', 'iona-drums', 'felicia-violin', 'waldo-mixing', 'katrin-backswing', 'manchez-drum-dance'];
+  assert.deepEqual(ids(resolvePerformance()), defaults);
+  assert.deepEqual(ids(resolvePerformance({}, readArrangement(null))), defaults);
+  assert.deepEqual(ids(resolvePerformance({}, readArrangement('{malformed'))), defaults);
+  assert.deepEqual(ids(resolvePerformance({}, readArrangement('{"mike":"off"}'))), defaults);
+  assert.deepEqual(ids(resolvePerformance({ instruments: ['synth'] })), defaults.map(id => id === 'felicia-violin' ? 'felicia-synth' : id));
 });
 test('Iona switches at 150 BPM and uses the standard drum clip if the fast clip is unavailable', () => {
   const standard = ids(resolvePerformance({}, undefined, 149.9));
@@ -44,10 +48,10 @@ test('Felicia has separate violin, piano and synth performances', () => {
     assert.equal(resolvePerformance({ instruments: [instrument] }).find(member => member.actor === 'FELICIA').id, `felicia-${instrument}`);
   }
 });
-test('multiple Felicia instruments require a curated lead or a song override', () => {
-  assert.ok(ids(resolvePerformance({ instruments: ['violin', 'piano'] })).includes('felicia-dance'));
+test('multiple Felicia instruments use violin unless a curated lead or song override applies', () => {
+  assert.ok(ids(resolvePerformance({ instruments: ['violin', 'piano'] })).includes('felicia-violin'));
   assert.ok(ids(resolvePerformance({ instruments: ['violin', 'piano'], feliciaLead: 'piano' })).includes('felicia-piano'));
-  assert.ok(ids(resolvePerformance({ instruments: ['violin', 'piano'], feliciaLead: 'synth' })).includes('felicia-dance'));
+  assert.ok(ids(resolvePerformance({ instruments: ['violin', 'piano'], feliciaLead: 'synth' })).includes('felicia-violin'));
   assert.ok(ids(resolvePerformance({ instruments: ['violin', 'piano'] }, { waldo: 'dance', felicia: 'violin', mike: 'off' })).includes('felicia-violin'));
 });
 test('explicit dance and offstage selections override automatic assignments', () => {

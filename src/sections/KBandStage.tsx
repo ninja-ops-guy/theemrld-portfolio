@@ -242,7 +242,7 @@ function BandStageForTrack({ isPlaying, positionMs, positionSampledAt, positionE
       </div>
       {HAS_INSTRUMENT_CLIPS && <details className="kt-band-sync">
         <summary>Band arrangement</summary>
-        <p>{TRACK_PERFORMANCES[trackId] ? 'Auto follows this song’s arrangement.' : 'Choose the parts for this song; its automatic arrangement is not set yet.'} Choices stay on this device.</p>
+        <p>Auto defaults to Felicia on violin and Waldo at the mixing board unless a curated arrangement specifies a Felicia part. Your choices for this song stay on this device.</p>
         <label>Waldo <select aria-label="Waldo" value={arrangement.waldo} onChange={e => chooseArrangement({ ...arrangement, waldo: e.target.value as Arrangement['waldo'] })}>
           <option value="auto">Auto</option><option value="dance">Dance</option>
           <option value="mixing" disabled={!isPlayableClip(BAND_CLIPS['waldo-mixing'])}>Mixing board</option>

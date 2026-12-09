@@ -41,8 +41,8 @@ test('the idle stage shows Iona, Katrin, and the instrument choices', async () =
   try {
     const html = renderToStaticMarkup(React.createElement(Stage, { isPlaying: false, positionMs: 0 }));
     assert.match(html, /data-members="5"/);
-    assert.match(html, /data-performance="felicia-dance"/);
-    assert.match(html, /data-performance="waldo-dance"/);
+    assert.match(html, /data-performance="felicia-violin"/);
+    assert.match(html, /data-performance="waldo-mixing"/);
     assert.match(html, /Band arrangement/);
     assert.doesNotMatch(html, /<strong>MIKE|<option[^>]+disabled|undefined|NaN/);
     assert.match(html, /\/test-base\/assets\/techops-band-ensemble-v1.webp/);
@@ -104,7 +104,7 @@ test('published electronic profile automatically switches Waldo without inventin
   const { default: Stage } = await import(await loadModule('../src/sections/KBandStage.tsx'));
   const html = renderToStaticMarkup(React.createElement(Stage, { isPlaying: false, positionMs: 0, trackId: 'https://soundcloud.com/raikouno/ghost-town' }));
   assert.match(html, /data-performance="waldo-mixing"/);
-  assert.match(html, /data-performance="felicia-dance"/);
+  assert.match(html, /data-performance="felicia-violin"/);
   assert.doesNotMatch(html, /data-performance="mike-bass"/);
 });
 test('measured song defaults replace old preview values and preserve manual timing', async () => {

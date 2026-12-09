@@ -77,11 +77,11 @@ export function resolvePerformance(profile: TrackPerformance = {}, choice: Arran
   const instruments = new Set(profile.instruments || []);
   const keys = ['violin', 'piano', 'synth'] as const;
   const presentKeys = keys.filter(key => instruments.has(key));
-  // Multiple Felicia instruments need a curated lead or an explicit selection.
+  // Visual defaults are not audio credits. Keep an established per-track lead or a listener choice.
   const lead = profile.feliciaLead && instruments.has(profile.feliciaLead)
-    ? profile.feliciaLead : presentKeys.length === 1 ? presentKeys[0] : 'dance';
+    ? profile.feliciaLead : presentKeys.length === 1 ? presentKeys[0] : 'violin';
   const felicia = choice.felicia === 'auto' ? lead : choice.felicia;
-  const waldo = choice.waldo === 'auto' ? (instruments.has('electronic') ? 'mixing' : 'dance') : choice.waldo;
+  const waldo = choice.waldo === 'auto' ? 'mixing' : choice.waldo;
   const bass = choice.mike === 'bass' || (choice.mike === 'auto' && instruments.has('bass'));
   const drums = bpm >= FAST_DRUMS_MIN_BPM && bpm <= 240 ? 'iona-drums-fast' : 'iona-drums';
   return [PERFORMERS['k-guitar'], PERFORMERS[drums], PERFORMERS[`felicia-${felicia}`],
