@@ -1,6 +1,13 @@
 {
-  "verifiedAt": "2026-12-08T16:28:05Z",
+  "verifiedAt": "2026-12-09T14:30:47Z",
   "tracks": [
+    {
+      "id": "i-defy-you-stars",
+      "title": "I Defy You, Stars(thanks for 1000 followers)",
+      "url": "https://soundcloud.com/raikouno/i-defy-you-stars",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-09T13:54:50Z"
+    },
     {
       "id": "oil-rig",
       "title": "When the Sun Seldom Rises",
