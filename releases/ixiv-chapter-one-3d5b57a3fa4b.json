@@ -36,7 +36,7 @@
       "first_run": "48210705584"
     }
   },
-  "phase": "STAGED_NOT_PUBLISHED",
+  "phase": "QUALIFIED_NOT_PUBLISHED",
   "last_request": "ixiv-chapter-one-3d5b57a3fa4b-publish-3f233759-20261208",
   "last_run": "48210705584",
   "source": {
@@ -58,5 +58,13 @@
     }
   },
   "staged_head": "3f233759a19240408e36dea7341c379ae4ee916b",
-  "media_commit": "75ffc33b7ba62c8a2f292ab110eb1383a934828e"
+  "media_commit": "75ffc33b7ba62c8a2f292ab110eb1383a934828e",
+  "qualification": {
+    "head": "3f233759a19240408e36dea7341c379ae4ee916b",
+    "base": "bcbed0869573922e92e5a700f296ec8f284425bb",
+    "tree": "420271d4f906ab24002018e44a48bd34112e9c34",
+    "reviewed_head": "3f233759a19240408e36dea7341c379ae4ee916b",
+    "run_id": "48210705584",
+    "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81"
+  }
 }
