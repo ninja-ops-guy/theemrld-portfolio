@@ -1,7 +1,7 @@
 {
   "release_id": "ixiv-chapter-one-3d5b57a3fa4b",
   "action": "publish",
-  "request_id": "ixiv-chapter-one-3d5b57a3fa4b-publish-00cc2dbf-20261208",
-  "expected_head": "00cc2dbf06245d603527bc5292ac614f74e09aa9",
+  "request_id": "ixiv-chapter-one-3d5b57a3fa4b-publish-3f233759-20261208",
+  "expected_head": "3f233759a19240408e36dea7341c379ae4ee916b",
   "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81"
 }
