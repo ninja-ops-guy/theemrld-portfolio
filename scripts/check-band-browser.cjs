@@ -39,7 +39,8 @@ fs.mkdirSync(output, { recursive: true });
     };
     await expectDrummer('manchez-drum-dance');
     const katrinPose = () => katrin.evaluate(node => node.style.backgroundPosition);
-    checks.push('Electronic song selects Waldo mixing board');
+    await page.locator('[data-performance="felicia-violin"]').waitFor();
+    checks.push('Clean arrangement starts with violin and mixing board');
     await page.getByText('Band arrangement', { exact: true }).click();
     await page.getByLabel('Felicia', { exact: true }).selectOption('violin');
     await page.getByLabel('Mike', { exact: true }).selectOption('bass');
@@ -134,6 +135,13 @@ fs.mkdirSync(output, { recursive: true });
     await expectDrummer('iona-drums');
     checks.push('Two-step moves in unison, call and response staggers the lineup, and both return to instruments');
     await page.getByRole('button', { name: 'Switch song' }).click();
+    await page.locator('[data-performance="felicia-violin"]').waitFor();
+    await page.locator('[data-performance="waldo-mixing"]').waitFor();
+    if (!(await page.getByLabel('Felicia', { exact: true }).isVisible())) {
+      await page.getByText('Band arrangement', { exact: true }).click();
+    }
+    await page.getByLabel('Felicia', { exact: true }).selectOption('dance');
+    await page.getByLabel('Waldo', { exact: true }).selectOption('dance');
     await page.locator('[data-performance="felicia-dance"][data-dance="scissor-kick"]').waitFor();
     await page.locator('[data-performance="waldo-dance"][data-dance="low-sweep"]').waitFor();
     assert.equal(await page.locator('[data-performance="mike-bass"]').count(), 0);
