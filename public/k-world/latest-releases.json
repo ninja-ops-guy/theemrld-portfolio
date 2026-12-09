@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-05T01:25:48Z",
+  "verifiedAt": "2026-12-08T16:28:05Z",
   "tracks": [
     {
       "id": "oil-rig",
@@ -21,6 +21,13 @@
       "url": "https://soundcloud.com/raikouno/two-cups-ii",
       "provider": "soundcloud",
       "createdAt": "2026-12-01T23:32:47Z"
+    },
+    {
+      "id": "the-chorus-kiss-me-goodbye",
+      "title": "The Chorus (Kiss me Goodbye)",
+      "url": "https://soundcloud.com/raikouno/the-chorus-kiss-me-goodbye",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-25T03:03:51Z"
     },
     {
       "id": "no-stal-juh",
