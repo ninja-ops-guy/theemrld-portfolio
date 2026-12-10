@@ -6,12 +6,14 @@ import bookmarkMigrations from '../data/comic-bookmark-migrations.json';
 import displayLabels from '../data/comic-display-labels.json';
 import collection from '../data/comic-collection-serving.json';
 import ComicMusicBar from '../components/ComicMusicBar';
+import ComicReaderMotion from '../components/ComicReaderMotion';
+import { getComicReaderMotion } from '../data/comic-reader-motion.mjs';
 import './TechOpsComic.css';
 import './LatestComicReader.css';
 
 type Hotspot = { page: number; rect: number[] };
 type Section = { start: number; end: number; label: string; title: string; kind: string };
-type Book = { id: string; label: string; title: string; pageCount: number; revision: string; pdfUrl: string; imageBase: string; mediaCommit?: string; publisherRelease?: string; width: number; height: number; pageDimensions?: Record<string, [number, number]>; sections: Section[]; scenes: {page:number; title:string}[]; links: Record<string, Hotspot[]> };
+type Book = { id: string; label: string; title: string; pageCount: number; revision: string; contentRevision?: string; pdfUrl: string; imageBase: string; mediaCommit?: string; publisherRelease?: string; width: number; height: number; pageDimensions?: Record<string, [number, number]>; sections: Section[]; scenes: {page:number; title:string}[]; links: Record<string, Hotspot[]> };
 // Editorial revision IDs remain stable for bookmarks, hashes and soundtrack bindings.
 // Reader-facing names are independent of those internal production identifiers.
 const books = Object.fromEntries(Object.entries(source.books).map(([id, book]) => [id, {
@@ -91,6 +93,7 @@ function ComicReader() {
   const id = editionOrder.includes(requested) ? requested : defaultEdition;
   const book = books[id];
   const page = validPage(params.get('page'), book.pageCount);
+  const pageMotion = getComicReaderMotion(id, book.contentRevision, page);
   const nativePage = book.pageDimensions?.[String(page)];
   const [pageWidth, pageHeight] = nativePage ?? [book.width, book.height];
   const fromWorld = params.get('from') === 'world';
@@ -98,6 +101,7 @@ function ComicReader() {
   const saved = bookmark(book);
   const [zoomedPage, setZoomedPage] = useState('');
   const [failure, setFailure] = useState('');
+  const [loadedArt, setLoadedArt] = useState('');
   const [readingImageFailure, setReadingImageFailure] = useState('');
   const [originalFailure, setOriginalFailure] = useState('');
   const [retry, setRetry] = useState(0);
@@ -161,7 +165,10 @@ function ComicReader() {
     };
     window.addEventListener('keydown',onKey);return ()=>window.removeEventListener('keydown',onKey);
   },[book,page,go,showIntro]);
+  const artSrc = (showReadingImage ? readingImage : original) + (retry ? `?retry=${retry}` : '');
+  const artKey = `${key}:${artSrc}`;
   const onPageLoad = () => {
+    setLoadedArt(artKey);
     try {
       localStorage.setItem(`techops-hero:${book.id}:${book.revision}:page`, String(page));
     } catch { /* Optional in private browsing. */ }
@@ -171,6 +178,7 @@ function ComicReader() {
     prefetch.src = readingImageUrl(book, page + 1, section);
   };
   const onPageError = () => {
+    setLoadedArt('');
     if (showReadingImage) setReadingImageFailure(key);
     else if (hasReadingImage) setOriginalFailure(key);
     else setFailure(key);
@@ -242,9 +250,10 @@ function ComicReader() {
         onTouchEnd={e=>{const start=swipe.current;swipe.current=null;if(!start||e.touches.length||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x;const dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)<55||Math.abs(dx)<1.6*Math.abs(dy))return;go(Math.min(book.pageCount,Math.max(1,page+(dx<0?1:-1))));}}>
         {failure===key?<div className="comic-current-error" role="alert"><p>This page could not load.</p><button onClick={retryPage}>Retry page</button> <a href={book.pdfUrl}>Open the complete PDF</a></div>:<div className="comic-sheet" data-native-page={nativePage ? 'true' : undefined} style={nativePage ? {'--native-page-ratio':pageWidth/pageHeight} as CSSProperties : undefined}>
           <img key={`${key}-${retry}`} className="comic-page-image"
-            src={(showReadingImage ? readingImage : original) + (retry ? `?retry=${retry}` : '')}
+            src={artSrc}
             alt={`Page ${page} of ${book.pageCount}. ${describe(page)}`} width={pageWidth} height={pageHeight}
             onLoad={onPageLoad} onError={onPageError} fetchPriority="high"/>
+          {pageMotion && loadedArt===artKey && !showIntro && <ComicReaderMotion key={artKey} clip={pageMotion} base={base} imageSrc={artSrc} pageWidth={pageWidth} pageHeight={pageHeight} />}
           {book.links[String(page)]?.map((link,i)=><button key={i} className="comic-hotspot" aria-label={`Read page ${link.page}: ${describe(link.page)}`} onClick={()=>go(link.page)} style={{left:`${link.rect[0]}%`,top:`${link.rect[1]}%`,width:`${link.rect[2]-link.rect[0]}%`,height:`${link.rect[3]-link.rect[1]}%`}}/>)}
         </div>}
       </div>
