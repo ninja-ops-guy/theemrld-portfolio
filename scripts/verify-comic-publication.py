@@ -9,8 +9,12 @@ def verify(receipt, live, commit):
         raise ValueError('Invalid expected source commit')
     legacy = [('g', 316), ('xiii-r', 49), ('xiv', 133)]
     ids_and_counts = [(book['id'], book['pageCount']) for book in receipt['books']]
-    if ids_and_counts not in (legacy, legacy + [('ixiv', 514)], [('g',318),('xiii-r',54),('xiv',133),('ixiv',512)], [('g',318),('xiii-r',52),('xiv',133),('ixiv',510)], [('g',318),('xiii-r',52),('xiv',133),('ixiv',511)]):
+    if ids_and_counts not in (legacy, legacy + [('ixiv', 514)], [('g',318),('xiii-r',54),('xiv',133),('ixiv',512)], [('g',318),('xiii-r',52),('xiv',133),('ixiv',510)], [('g',318),('xiii-r',52),('xiv',133),('ixiv',511)], [('g',318),('xiii-r',52),('xiv',133),('ixiv',552)]):
         raise ValueError('Unexpected catalog in build receipt')
+    if ('ixiv', 552) in ids_and_counts:
+        book = next(book for book in receipt['books'] if book['id'] == 'ixiv')
+        if book.get('publisherRelease') != 'ixiv-chapter-clarity-61a1d4c397a2':
+            raise ValueError('The 552-page catalog requires the exact Clarity release')
     if receipt['books'][0]['label'] != 'Full collection':
         raise ValueError('Legacy collection label changed')
     if receipt['imageCount'] != sum(count for _, count in ids_and_counts):

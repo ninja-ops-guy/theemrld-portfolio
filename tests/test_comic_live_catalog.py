@@ -45,3 +45,14 @@ class CatalogTests(unittest.TestCase):
         self.receipt['imageCount'] = 1013
         with self.assertRaisesRegex(ValueError, 'Unexpected catalog'):
             catalog.verify(self.receipt, self.receipt, self.commit)
+
+    def test_clarity_catalog_requires_exact_release_identity(self):
+        self.receipt['books'][0]['pageCount'] = 318
+        self.receipt['books'][1]['pageCount'] = 52
+        self.receipt['books'].append(dict(id='ixiv', pageCount=552, label='I–XIV',
+                                         publisherRelease='ixiv-chapter-clarity-61a1d4c397a2'))
+        self.receipt['imageCount'] = 1055
+        catalog.verify(self.receipt, copy.deepcopy(self.receipt), self.commit)
+        self.receipt['books'][-1]['publisherRelease'] = 'ixiv-unregistered'
+        with self.assertRaisesRegex(ValueError, 'exact Clarity release'):
+            catalog.verify(self.receipt, self.receipt, self.commit)
