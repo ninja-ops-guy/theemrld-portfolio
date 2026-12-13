@@ -20,6 +20,8 @@ import zipfile
 REPO = 'ninja-ops-guy/theemrld-portfolio'
 BUDGET = 1_000_000_000
 CHUNK = 1024 * 1024
+CLARITY_RELEASE = 'ixiv-chapter-clarity-61a1d4c397a2'
+CLARITY_SOURCE_SHA = '61a1d4c397a2ea7904536da2e303687215cd620739767e5d1379180826e06b1d'
 
 class GateError(ValueError):
     """A release is blocked; no success or publication should be inferred."""
@@ -154,7 +156,36 @@ def validate_v2(m: dict) -> dict:
          and changed == sorted(set(changed)), 'Changed pages must be unique sorted page numbers')
     if m['edition'] == 'ixiv':
         pagination = m.get('pagination')
-        if pagination:
+        if m['id'] == CLARITY_RELEASE:
+            # Explicit successor of the already-published 511-page collection.
+            # The replacement is the frozen 91-page chapter, with the public
+            # credits label changed mechanically; later narrative pages stay
+            # byte-identical and only two printed navigation pages may change.
+            need(isinstance(pagination, dict)
+                 and pagination.get('source_release') == 'ixiv-chapter-one-3d5b57a3fa4b'
+                 and pagination.get('source_page_count') == 511,
+                 'Clarity replacement must start from the published Chapter One edition')
+            need(m['base_media_commit'] == '75ffc33b7ba62c8a2f292ab110eb1383a934828e',
+                 'Clarity replacement base media changed')
+            need(pagination.get('chapter_source') == {
+                'sha256': CLARITY_SOURCE_SHA, 'bytes': 171407926, 'page_count': 91,
+                'replaces': [5, 54],
+                'frontmatter_change': {'page': 2, 'from': 'PRIVATE EDITION', 'to': 'PUBLIC EDITION'},
+            }, 'Clarity chapter source or permitted public-label change differs')
+            expected = ([[n] for n in range(1, 5)]
+                        + [[f'clarity-r2-{n:03d}'] for n in range(1, 92)]
+                        + [[n] for n in range(55, 512)])
+            need(m['page_count'] == 552 and pagination.get('pages') == expected,
+                 'Clarity replacement, later-volume order or final coda changed')
+            baseline_path = Path(__file__).resolve().parents[1] / 'publishing/releases/ixiv-chapter-one-3d5b57a3fa4b.json'
+            baseline = json.loads(baseline_path.read_text(encoding='utf-8'))
+            for old_page in range(55, 512):
+                if old_page in (144, 222):
+                    continue  # Printed navigation numbers: 145 and the later index.
+                new_spec, old_spec = m['images'][old_page + 40], baseline['images'][old_page - 1]
+                need(all(new_spec[k] == old_spec[k] for k in ('sha256', 'bytes', 'width', 'height')),
+                     f'Clarity replacement changes unrelated narrative page {old_page}')
+        elif pagination:
             need(not m.get('finished_only') and pagination.get('source_release') == 'ixiv-9b2f94974027'
                  and pagination.get('source_page_count') == 514, 'Unknown pagination source')
             groups = pagination.get('pages', [])

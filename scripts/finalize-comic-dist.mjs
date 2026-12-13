@@ -55,12 +55,14 @@ export async function finalizePublication(distRoot = path.join(ROOT, 'dist')) {
     && ['ixiv-pacing-918d11096784', 'ixiv-sequence-20261130'].includes(manifest.books.ixiv?.revision);
   if (pacing) { expected.g = 318; expected['xiii-r'] = 54; }
   const chapterOne = manifest.books.ixiv?.revision === 'ixiv-chapter-one-20261206';
+  const clarity = manifest.books.ixiv?.revision === 'ixiv-chapter-clarity-r2-20261213'
+    && manifest.books.ixiv?.publisherRelease === 'ixiv-chapter-clarity-61a1d4c397a2';
   const opening = manifest.books.g?.revision === 'g-pacing-5508929170ca'
     && manifest.books['xiii-r']?.revision === 'xiii-r-opening-20261130'
-    && (chapterOne || manifest.books.ixiv?.revision === 'ixiv-opening-20261130');
+    && (clarity || chapterOne || manifest.books.ixiv?.revision === 'ixiv-opening-20261130');
   if (opening) { expected.g = 318; expected['xiii-r'] = 52; }
   if (Object.hasOwn(manifest.books, 'ixiv')) {
-    expected.ixiv = chapterOne ? 511 : opening ? 510 : pacing ? 512 : 514;
+    expected.ixiv = clarity ? 552 : chapterOne ? 511 : opening ? 510 : pacing ? 512 : 514;
     if (manifest.books.ixiv.imagePath !== 'techops-comic/volumes-i-xiv/' ||
         !labels.ixiv?.label || !labels.ixiv?.title ||
         manifest.imageCount !== Object.values(expected).reduce((sum, n) => sum + n, 0)) {

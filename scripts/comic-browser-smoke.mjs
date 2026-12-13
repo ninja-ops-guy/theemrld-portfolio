@@ -68,7 +68,8 @@ try {
       await mountPrivateImages(context);
       const page=await context.newPage();
       const advisoryRequired=m.edition==='ixiv';
-      const samplePages=advisoryRequired?[1,377,m.page_count]:[1,m.page_count];
+      const clarity=m.id==='ixiv-chapter-clarity-61a1d4c397a2';
+      const samplePages=clarity?[1,5,6,7,28,49,64,95,96,185,263,552]:advisoryRequired?[1,377,m.page_count]:[1,m.page_count];
       const visits=[...new Set(samplePages)].map((n,i)=>({n, target:page, visit:i?'same-session':'first', expectation:advisoryRequired?(i?'already-acknowledged':'fresh'):'legacy'}));
       const freshLast=advisoryRequired?await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,...(privateAssets?{serviceWorkers:'block'}:{})}):null;
       if(freshLast) await mountPrivateImages(freshLast);
@@ -112,8 +113,37 @@ try {
             throw new Error('Edition cutoff is not enforced');
           }
         }
+        if (clarity && n===6) {
+          const destinations=await target.locator('.comic-hotspot').evaluateAll(nodes=>nodes.map(node=>Number(node.getAttribute('aria-label').match(/^Read page (\d+):/)[1])));
+          if(JSON.stringify(destinations)!==JSON.stringify([7,10,15,23,37,41,59,66,73,83,92])) throw new Error('Clarity chapter contents links changed');
+        }
+        if (clarity && n===95 && await target.locator('.comic-hotspot').getAttribute('aria-label')!=='Read page 6: Chapter One · Engineering the Human Connection') throw new Error('Clarity final chapter footer must return to its contents');
         if (!privateAssets) await target.screenshot({path:`browser-receipts/${name}-${n}-${visit}.png`,fullPage:false});
         results.push({profile:name,page:n,visit,advisoryAcknowledged,result:'PASS',...actual});
+      }
+      if(clarity) {
+        for(const [revision,oldPage,expected] of [
+          ['ixiv-chapter-one-20261206',14,38],
+          ['ixiv-chapter-one-20261206',511,552],
+          ['ixiv-opening-20261130',21,38],
+        ]) {
+          const savedContext=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile});
+          try {
+            await savedContext.addInitScript(({revision,oldPage})=>{
+              localStorage.setItem(`techops-hero:ixiv:${revision}:page`,String(oldPage));
+              sessionStorage.setItem('techops:comic-advisory:v1','1');
+            },{revision,oldPage});
+            const savedPage=await savedContext.newPage();
+            await savedPage.goto(base+'/#/comic?edition=ixiv',{waitUntil:'domcontentloaded',timeout:60000});
+            await savedPage.getByRole('button',{name:`Resume · p. ${expected}`,exact:true}).click();
+            if(await savedPage.getByLabel('Jump to page',{exact:true}).inputValue()!==String(expected)) throw new Error('Clarity saved progress migration failed');
+            // A shared unversioned URL retains its literal number even when
+            // this browser has an older bookmark and a migrated destination.
+            await savedPage.goto(base+'/#/comic?edition=ixiv&page=14',{waitUntil:'domcontentloaded'});
+            await savedPage.waitForFunction(()=>document.querySelector('select[aria-label="Jump to page"]')?.value==='14');
+            results.push({profile:name,check:'clarity-bookmark',source_revision:revision,old_page:oldPage,new_page:expected,direct_url_page:14,result:'PASS'});
+          } finally {await savedContext.close();}
+        }
       }
       if(freshLast) await freshLast.close();
       await context.close();

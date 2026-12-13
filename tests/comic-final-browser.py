@@ -19,10 +19,10 @@ MANIFEST = json.loads((ROOT / 'src/data/comic-current-editions.json').read_text(
 LABELS = json.loads((ROOT / 'src/data/comic-display-labels.json').read_text(encoding='utf-8'))
 SERVING = json.loads((ROOT / 'src/data/comic-collection-serving.json').read_text(encoding='utf-8'))
 LEGACY_COUNTS = {'g': 318, 'xiii-r': 52, 'xiv': 133}
-IXIV_RELEASE = 'ixiv-chapter-one-3d5b57a3fa4b'
+IXIV_RELEASE = 'ixiv-chapter-clarity-61a1d4c397a2'
 BOOK_COUNTS = dict(LEGACY_COUNTS)
 if MANIFEST['books'].get('ixiv', {}).get('publisherRelease') == IXIV_RELEASE:
-    BOOK_COUNTS['ixiv'] = 511
+    BOOK_COUNTS['ixiv'] = 552
 ORDER = ['ixiv', *LEGACY_COUNTS] if 'ixiv' in BOOK_COUNTS else list(LEGACY_COUNTS)
 COLLECTION = MANIFEST['books']['g']
 COLLECTION_PATH = f"{SERVING['directory']}/{COLLECTION['mediaCommit']}/"

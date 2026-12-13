@@ -4,7 +4,7 @@
   "releaseTag": "techops-corrected-20261110-c18407af-97f16edf",
   "releaseUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-corrected-20261110-c18407af-97f16edf",
   "mediaCommit": "aa8c132035a46e73fb47ee14e05e371909799d64",
-  "imageCount": 1014,
+  "imageCount": 1055,
   "originalPdfsUnchanged": false,
   "books": {
     "g": {
@@ -944,8 +944,8 @@
       "id": "ixiv",
       "label": "Volumes I–XIV",
       "title": "TechOps Hero: Volumes I–XIV",
-      "pageCount": 511,
-      "revision": "ixiv-chapter-one-20261206",
+      "pageCount": 552,
+      "revision": "ixiv-chapter-clarity-r2-20261213",
       "width": 1800,
       "height": 2700,
       "sections": [
@@ -958,126 +958,126 @@
         },
         {
           "start": 5,
-          "end": 54,
+          "end": 95,
           "label": "Chapter One",
           "title": "Engineering the Human Connection",
           "kind": "volume"
         },
         {
-          "start": 55,
-          "end": 89,
+          "start": 96,
+          "end": 130,
           "label": "Vol. II",
           "title": "The Vessel",
           "kind": "volume"
         },
         {
-          "start": 90,
-          "end": 144,
+          "start": 131,
+          "end": 185,
           "label": "Iona interlude",
           "title": "Iona",
           "kind": "volume"
         },
         {
-          "start": 145,
-          "end": 167,
+          "start": 186,
+          "end": 208,
           "label": "Vol. III",
           "title": "The Return Signal",
           "kind": "volume"
         },
         {
-          "start": 168,
-          "end": 177,
+          "start": 209,
+          "end": 218,
           "label": "Vol. IV",
           "title": "The False Bearing",
           "kind": "volume"
         },
         {
-          "start": 178,
-          "end": 221,
+          "start": 219,
+          "end": 262,
           "label": "Vol. V",
           "title": "The House That Didn’t Ask",
           "kind": "volume"
         },
         {
-          "start": 222,
-          "end": 222,
+          "start": 263,
+          "end": 263,
           "label": "Guide",
           "title": "Later collection index",
           "kind": "guide"
         },
         {
-          "start": 223,
-          "end": 235,
+          "start": 264,
+          "end": 276,
           "label": "Vol. VI",
           "title": "The Stolen Teaching",
           "kind": "volume"
         },
         {
-          "start": 236,
-          "end": 248,
+          "start": 277,
+          "end": 289,
           "label": "Vol. VII",
           "title": "The Wanting Mind",
           "kind": "volume"
         },
         {
-          "start": 249,
-          "end": 261,
+          "start": 290,
+          "end": 302,
           "label": "Vol. VIII",
           "title": "The Better Prison",
           "kind": "volume"
         },
         {
-          "start": 262,
-          "end": 274,
+          "start": 303,
+          "end": 315,
           "label": "Vol. IX",
           "title": "The Name Before",
           "kind": "volume"
         },
         {
-          "start": 275,
-          "end": 290,
+          "start": 316,
+          "end": 331,
           "label": "Vol. X",
           "title": "Evan's K",
           "kind": "volume"
         },
         {
-          "start": 291,
-          "end": 292,
+          "start": 332,
+          "end": 333,
           "label": "Guide",
           "title": "XI-XII continuation cover and reader note",
           "kind": "guide"
         },
         {
-          "start": 293,
-          "end": 305,
+          "start": 334,
+          "end": 346,
           "label": "Vol. XI",
           "title": "The Room He Returns To",
           "kind": "volume"
         },
         {
-          "start": 306,
-          "end": 321,
+          "start": 347,
+          "end": 362,
           "label": "Vol. XII",
           "title": "What He Stays For",
           "kind": "volume"
         },
         {
-          "start": 322,
-          "end": 373,
+          "start": 363,
+          "end": 414,
           "label": "Vol. XIII",
           "title": "The Last Launch",
           "kind": "volume"
         },
         {
-          "start": 374,
-          "end": 506,
+          "start": 415,
+          "end": 547,
           "label": "Vol. XIV",
           "title": "The System Is Healthy",
           "kind": "volume"
         },
         {
-          "start": 507,
-          "end": 511,
+          "start": 548,
+          "end": 552,
           "label": "Vol. XIV coda",
           "title": "Claudia at the door",
           "kind": "coda"
@@ -1102,838 +1102,798 @@
         },
         {
           "page": 5,
-          "title": "Chapter One • Engineering the Human Connection"
+          "title": "TechOps Hero — Chapter One"
+        },
+        {
+          "page": 6,
+          "title": "Credits and contents"
         },
         {
           "page": 7,
-          "title": "Contents"
+          "title": "The first warning"
         },
         {
-          "page": 8,
-          "title": "A rhythm in Cell 118"
+          "page": 10,
+          "title": "An ordinary world"
         },
         {
-          "page": 9,
-          "title": "The first encounter"
-        },
-        {
-          "page": 12,
-          "title": "The violinist"
-        },
-        {
-          "page": 13,
-          "title": "Friday at AeroTech"
-        },
-        {
-          "page": 14,
-          "title": "The yard"
-        },
-        {
-          "page": 16,
-          "title": "Blind bearings"
-        },
-        {
-          "page": 18,
-          "title": "MORNINGSTAR"
-        },
-        {
-          "page": 22,
-          "title": "The cutoff"
+          "page": 15,
+          "title": "Night Walker"
         },
         {
           "page": 23,
-          "title": "The way in"
-        },
-        {
-          "page": 24,
-          "title": "Sector 4 crash"
-        },
-        {
-          "page": 26,
-          "title": "Through the vents"
+          "title": "Behind the signal"
         },
         {
           "page": 28,
-          "title": "Cell 1984"
-        },
-        {
-          "page": 29,
-          "title": "An open hand"
-        },
-        {
-          "page": 31,
-          "title": "Warden NULL"
-        },
-        {
-          "page": 34,
-          "title": "Between the stars"
+          "title": "Through the violin rig"
         },
         {
           "page": 37,
-          "title": "Before the knock"
-        },
-        {
-          "page": 38,
-          "title": "Ground contact"
+          "title": "The prisoners"
         },
         {
           "page": 41,
-          "title": "A record with gaps"
-        },
-        {
-          "page": 46,
-          "title": "A name that stays"
-        },
-        {
-          "page": 47,
-          "title": "Watchdog"
+          "title": "Good dogs"
         },
         {
           "page": 49,
-          "title": "Three hard answers"
+          "title": "Nineteen eighty-four"
         },
         {
-          "page": 51,
-          "title": "The feed goes quiet"
+          "page": 59,
+          "title": "Between the stars"
         },
         {
-          "page": 53,
-          "title": "Return to the queue"
+          "page": 64,
+          "title": "Six months of drifting"
         },
         {
-          "page": 54,
-          "title": "The shipping label"
+          "page": 66,
+          "title": "Ground contact"
         },
         {
-          "page": 55,
+          "page": 73,
+          "title": "The weight of remembering"
+        },
+        {
+          "page": 83,
+          "title": "Watchdog"
+        },
+        {
+          "page": 92,
+          "title": "The human connection"
+        },
+        {
+          "page": 96,
           "title": "Volume II / The Vessel"
         },
         {
-          "page": 90,
+          "page": 131,
           "title": "Iona / The World He Left Running / After Volume II"
         },
         {
-          "page": 145,
+          "page": 186,
           "title": "Volume III / The Return Signal"
         },
         {
-          "page": 152,
+          "page": 193,
           "title": "Iona / The archive choice"
         },
         {
-          "page": 168,
+          "page": 209,
           "title": "Volume IV / The False Bearing"
         },
         {
-          "page": 178,
+          "page": 219,
           "title": "Volume V / The House That Didn’t Ask"
         },
         {
-          "page": 222,
+          "page": 263,
           "title": "Later collection index"
         },
         {
-          "page": 223,
+          "page": 264,
           "title": "Volume VI / The Stolen Teaching"
         },
         {
-          "page": 236,
+          "page": 277,
           "title": "Volume VII / The Wanting Mind"
         },
         {
-          "page": 249,
+          "page": 290,
           "title": "Volume VIII / The Better Prison"
         },
         {
-          "page": 262,
+          "page": 303,
           "title": "Volume IX / The Name Before"
         },
         {
-          "page": 275,
+          "page": 316,
           "title": "Volume X / Evan's K"
         },
         {
-          "page": 291,
+          "page": 332,
           "title": "XI-XII continuation cover and reader note"
         },
         {
-          "page": 293,
+          "page": 334,
           "title": "Volume XI / The Room He Returns To / continuation"
         },
         {
-          "page": 294,
+          "page": 335,
           "title": "Chapter 21"
         },
         {
-          "page": 297,
+          "page": 338,
           "title": "Chapter 22"
         },
         {
-          "page": 300,
+          "page": 341,
           "title": "Chapter 23"
         },
         {
-          "page": 303,
+          "page": 344,
           "title": "Chapter 24"
         },
         {
-          "page": 306,
+          "page": 347,
           "title": "Volume XII / What He Stays For"
         },
         {
-          "page": 307,
+          "page": 348,
           "title": "Chapter 25"
         },
         {
-          "page": 310,
+          "page": 351,
           "title": "Chapter 26"
         },
         {
-          "page": 313,
+          "page": 354,
           "title": "Chapter 27"
         },
         {
-          "page": 316,
+          "page": 357,
           "title": "Chapter 28"
         },
         {
-          "page": 322,
+          "page": 363,
           "title": "Volume XIII / The Last Launch"
         },
         {
-          "page": 323,
+          "page": 364,
           "title": "Volume XIII contents"
         },
         {
-          "page": 324,
+          "page": 365,
           "title": "Before the count"
         },
         {
-          "page": 324,
+          "page": 365,
           "title": "29 / The count after"
         },
         {
-          "page": 327,
+          "page": 368,
           "title": "The count after"
         },
         {
-          "page": 328,
+          "page": 369,
           "title": "30 / What the station held"
         },
         {
-          "page": 332,
+          "page": 373,
           "title": "31 / The route they left"
         },
         {
-          "page": 334,
+          "page": 375,
           "title": "The empty stool"
         },
         {
-          "page": 336,
+          "page": 377,
           "title": "Three Thursdays"
         },
         {
-          "page": 348,
+          "page": 389,
           "title": "The two lines"
         },
         {
-          "page": 349,
+          "page": 390,
           "title": "Give them room"
         },
         {
-          "page": 350,
+          "page": 391,
           "title": "After the last report"
         },
         {
-          "page": 351,
+          "page": 392,
           "title": "32 / What survived the file"
         },
         {
-          "page": 355,
+          "page": 396,
           "title": "No one on the other end"
         },
         {
-          "page": 355,
+          "page": 396,
           "title": "33 / A table for four"
         },
         {
-          "page": 356,
+          "page": 397,
           "title": "Down"
         },
         {
-          "page": 357,
+          "page": 398,
           "title": "Someone to receive them"
         },
         {
-          "page": 365,
+          "page": 406,
           "title": "34 / The names we carry"
         },
         {
-          "page": 373,
+          "page": 414,
           "title": "Volume XIII / To be continued"
         },
         {
-          "page": 374,
+          "page": 415,
           "title": "Cover"
         },
         {
-          "page": 375,
+          "page": 416,
           "title": "Chapter 35 / No Incident Report for This"
         },
         {
-          "page": 375,
+          "page": 416,
           "title": "Page 01 / CH35-P01"
         },
         {
-          "page": 376,
+          "page": 417,
           "title": "Page 02 / CH35-P02"
         },
         {
-          "page": 377,
+          "page": 418,
           "title": "Page 03 / CH35-P03"
         },
         {
-          "page": 378,
+          "page": 419,
           "title": "Page 04 / CH35-P04"
         },
         {
-          "page": 379,
+          "page": 420,
           "title": "Page 05 / CH35-P05"
         },
         {
-          "page": 380,
+          "page": 421,
           "title": "Page 06 / CH35-P06"
         },
         {
-          "page": 381,
+          "page": 422,
           "title": "Page 07 / CH35-P07"
         },
         {
-          "page": 382,
+          "page": 423,
           "title": "Page 08 / CH35-P08"
         },
         {
-          "page": 383,
+          "page": 424,
           "title": "Page 09 / CH35-P09"
         },
         {
-          "page": 384,
+          "page": 425,
           "title": "Page 10 / CH35-P10"
         },
         {
-          "page": 385,
+          "page": 426,
           "title": "Page 11 / CH35-P11"
         },
         {
-          "page": 386,
+          "page": 427,
           "title": "Page 12 / CH35-P12"
         },
         {
-          "page": 387,
+          "page": 428,
           "title": "Page 13 / CH35-P13"
         },
         {
-          "page": 388,
+          "page": 429,
           "title": "Page 14 / CH35-P14"
         },
         {
-          "page": 389,
+          "page": 430,
           "title": "Page 15 / CH35-P15"
         },
         {
-          "page": 390,
+          "page": 431,
           "title": "Page 16 / CH35-P16"
         },
         {
-          "page": 391,
+          "page": 432,
           "title": "Page 17 / CH35-P17"
         },
         {
-          "page": 392,
+          "page": 433,
           "title": "Page 18 / CH35-P18"
         },
         {
-          "page": 393,
+          "page": 434,
           "title": "Page 19 / CH35-P19"
         },
         {
-          "page": 394,
+          "page": 435,
           "title": "Page 20 / CH35-P20"
         },
         {
-          "page": 395,
+          "page": 436,
           "title": "Page 21 / CH35-P21"
         },
         {
-          "page": 396,
+          "page": 437,
           "title": "Page 22 / CH35-P22"
         },
         {
-          "page": 397,
+          "page": 438,
           "title": "Chapter 36 / Recover by Policy"
         },
         {
-          "page": 397,
+          "page": 438,
           "title": "Page 01 / CH36-P01"
         },
         {
-          "page": 398,
+          "page": 439,
           "title": "Page 02 / CH36-P02"
         },
         {
-          "page": 399,
+          "page": 440,
           "title": "Page 03 / CH36-P03"
         },
         {
-          "page": 400,
+          "page": 441,
           "title": "Page 04 / CH36-P04"
         },
         {
-          "page": 401,
+          "page": 442,
           "title": "Page 05 / CH36-P05"
         },
         {
-          "page": 402,
+          "page": 443,
           "title": "Page 06 / CH36-P06"
         },
         {
-          "page": 403,
+          "page": 444,
           "title": "Page 07 / CH36-P07"
         },
         {
-          "page": 404,
+          "page": 445,
           "title": "Page 08 / CH36-P08"
         },
         {
-          "page": 405,
+          "page": 446,
           "title": "Page 09 / CH36-P09"
         },
         {
-          "page": 406,
+          "page": 447,
           "title": "Page 10 / CH36-P10"
         },
         {
-          "page": 407,
+          "page": 448,
           "title": "Page 11 / CH36-P11"
         },
         {
-          "page": 408,
+          "page": 449,
           "title": "Page 12 / CH36-P12"
         },
         {
-          "page": 409,
+          "page": 450,
           "title": "Page 13 / CH36-P13"
         },
         {
-          "page": 410,
+          "page": 451,
           "title": "Page 14 / CH36-P14"
         },
         {
-          "page": 411,
+          "page": 452,
           "title": "Page 15 / CH36-P15"
         },
         {
-          "page": 412,
+          "page": 453,
           "title": "Page 16 / CH36-P16"
         },
         {
-          "page": 413,
+          "page": 454,
           "title": "Page 17 / CH36-P17"
         },
         {
-          "page": 414,
+          "page": 455,
           "title": "Page 18 / CH36-P18"
         },
         {
-          "page": 415,
+          "page": 456,
           "title": "Page 19 / CH36-P19"
         },
         {
-          "page": 416,
+          "page": 457,
           "title": "Page 20 / CH36-P20"
         },
         {
-          "page": 417,
+          "page": 458,
           "title": "Page 21 / CH36-P21"
         },
         {
-          "page": 418,
+          "page": 459,
           "title": "Page 22 / CH36-P22"
         },
         {
-          "page": 419,
+          "page": 460,
           "title": "Chapter 37 / The Approval Chain"
         },
         {
-          "page": 419,
+          "page": 460,
           "title": "Page 01 / CH37-P01"
         },
         {
-          "page": 420,
+          "page": 461,
           "title": "Page 02 / CH37-P02"
         },
         {
-          "page": 421,
+          "page": 462,
           "title": "Page 03 / CH37-P03"
         },
         {
-          "page": 422,
+          "page": 463,
           "title": "Page 04 / CH37-P04"
         },
         {
-          "page": 423,
+          "page": 464,
           "title": "Page 05 / CH37-P05"
         },
         {
-          "page": 424,
+          "page": 465,
           "title": "Page 06 / CH37-P06"
         },
         {
-          "page": 425,
+          "page": 466,
           "title": "Page 07 / CH37-P07"
         },
         {
-          "page": 426,
+          "page": 467,
           "title": "Page 08 / CH37-P08"
         },
         {
-          "page": 427,
+          "page": 468,
           "title": "Page 09 / CH37-P09"
         },
         {
-          "page": 428,
+          "page": 469,
           "title": "Page 10 / CH37-P10"
         },
         {
-          "page": 429,
+          "page": 470,
           "title": "Page 11 / CH37-P11"
         },
         {
-          "page": 430,
+          "page": 471,
           "title": "Page 12 / CH37-P12"
         },
         {
-          "page": 431,
+          "page": 472,
           "title": "Page 13 / CH37-P13"
         },
         {
-          "page": 432,
+          "page": 473,
           "title": "Page 14 / CH37-P14"
         },
         {
-          "page": 433,
+          "page": 474,
           "title": "Page 15 / CH37-P15"
         },
         {
-          "page": 434,
+          "page": 475,
           "title": "Page 16 / CH37-P16"
         },
         {
-          "page": 435,
+          "page": 476,
           "title": "Page 17 / CH37-P17"
         },
         {
-          "page": 436,
+          "page": 477,
           "title": "Page 18 / CH37-P18"
         },
         {
-          "page": 437,
+          "page": 478,
           "title": "Page 19 / CH37-P19"
         },
         {
-          "page": 438,
+          "page": 479,
           "title": "Page 20 / CH37-P20"
         },
         {
-          "page": 439,
+          "page": 480,
           "title": "Page 21 / CH37-P21"
         },
         {
-          "page": 440,
+          "page": 481,
           "title": "Page 22 / CH37-P22"
         },
         {
-          "page": 441,
+          "page": 482,
           "title": "Chapter 38 / A Clean Life"
         },
         {
-          "page": 441,
+          "page": 482,
           "title": "Page 01 / CH38-P01"
         },
         {
-          "page": 442,
+          "page": 483,
           "title": "Page 02 / CH38-P02"
         },
         {
-          "page": 443,
+          "page": 484,
           "title": "Page 03 / CH38-P03"
         },
         {
-          "page": 444,
+          "page": 485,
           "title": "Page 04 / CH38-P04"
         },
         {
-          "page": 445,
+          "page": 486,
           "title": "Page 05 / CH38-P05"
         },
         {
-          "page": 446,
+          "page": 487,
           "title": "Page 06 / CH38-P06"
         },
         {
-          "page": 447,
+          "page": 488,
           "title": "Page 07 / CH38-P07"
         },
         {
-          "page": 448,
+          "page": 489,
           "title": "Page 08 / CH38-P08"
         },
         {
-          "page": 449,
+          "page": 490,
           "title": "Page 09 / CH38-P09"
         },
         {
-          "page": 450,
+          "page": 491,
           "title": "Page 10 / CH38-P10"
         },
         {
-          "page": 451,
+          "page": 492,
           "title": "Page 11 / CH38-P11"
         },
         {
-          "page": 452,
+          "page": 493,
           "title": "Page 12 / CH38-P12"
         },
         {
-          "page": 453,
+          "page": 494,
           "title": "Page 13 / CH38-P13"
         },
         {
-          "page": 454,
+          "page": 495,
           "title": "Page 14 / CH38-P14"
         },
         {
-          "page": 455,
+          "page": 496,
           "title": "Page 15 / CH38-P15"
         },
         {
-          "page": 456,
+          "page": 497,
           "title": "Page 16 / CH38-P16"
         },
         {
-          "page": 457,
+          "page": 498,
           "title": "Page 17 / CH38-P17"
         },
         {
-          "page": 458,
+          "page": 499,
           "title": "Page 18 / CH38-P18"
         },
         {
-          "page": 459,
+          "page": 500,
           "title": "Page 19 / CH38-P19"
         },
         {
-          "page": 460,
+          "page": 501,
           "title": "Page 20 / CH38-P20"
         },
         {
-          "page": 461,
+          "page": 502,
           "title": "Page 21 / CH38-P21"
         },
         {
-          "page": 462,
+          "page": 503,
           "title": "Page 22 / CH38-P22"
         },
         {
-          "page": 463,
+          "page": 504,
           "title": "Chapter 39 / What You Can Prove"
         },
         {
-          "page": 463,
+          "page": 504,
           "title": "Page 01 / CH39-P01"
         },
         {
-          "page": 464,
+          "page": 505,
           "title": "Page 02 / CH39-P02"
         },
         {
-          "page": 465,
+          "page": 506,
           "title": "Page 03 / CH39-P03"
         },
         {
-          "page": 466,
+          "page": 507,
           "title": "Page 04 / CH39-P04"
         },
         {
-          "page": 467,
+          "page": 508,
           "title": "Page 05 / CH39-P05"
         },
         {
-          "page": 468,
+          "page": 509,
           "title": "Page 06 / CH39-P06"
         },
         {
-          "page": 469,
+          "page": 510,
           "title": "Page 07 / CH39-P07"
         },
         {
-          "page": 470,
+          "page": 511,
           "title": "Page 08 / CH39-P08"
         },
         {
-          "page": 471,
+          "page": 512,
           "title": "Page 09 / CH39-P09"
         },
         {
-          "page": 472,
+          "page": 513,
           "title": "Page 10 / CH39-P10"
         },
         {
-          "page": 473,
+          "page": 514,
           "title": "Page 11 / CH39-P11"
         },
         {
-          "page": 474,
+          "page": 515,
           "title": "Page 12 / CH39-P12"
         },
         {
-          "page": 475,
+          "page": 516,
           "title": "Page 13 / CH39-P13"
         },
         {
-          "page": 476,
+          "page": 517,
           "title": "Page 14 / CH39-P14"
         },
         {
-          "page": 477,
+          "page": 518,
           "title": "Page 15 / CH39-P15"
         },
         {
-          "page": 478,
+          "page": 519,
           "title": "Page 16 / CH39-P16"
         },
         {
-          "page": 479,
+          "page": 520,
           "title": "Page 17 / CH39-P17"
         },
         {
-          "page": 480,
+          "page": 521,
           "title": "Page 18 / CH39-P18"
         },
         {
-          "page": 481,
+          "page": 522,
           "title": "Page 19 / CH39-P19"
         },
         {
-          "page": 482,
+          "page": 523,
           "title": "Page 20 / CH39-P20"
         },
         {
-          "page": 483,
+          "page": 524,
           "title": "Page 21 / CH39-P21"
         },
         {
-          "page": 484,
+          "page": 525,
           "title": "Page 22 / CH39-P22"
         },
         {
-          "page": 485,
+          "page": 526,
           "title": "Chapter 40 / The System Is Healthy"
         },
         {
-          "page": 485,
+          "page": 526,
           "title": "Page 01 / CH40-P01"
         },
         {
-          "page": 486,
+          "page": 527,
           "title": "Page 02 / CH40-P02"
         },
         {
-          "page": 487,
+          "page": 528,
           "title": "Page 03 / CH40-P03"
         },
         {
-          "page": 488,
+          "page": 529,
           "title": "Page 04 / CH40-P04"
         },
         {
-          "page": 489,
+          "page": 530,
           "title": "Page 05 / CH40-P05"
         },
         {
-          "page": 490,
+          "page": 531,
           "title": "Page 06 / CH40-P06"
         },
         {
-          "page": 491,
+          "page": 532,
           "title": "Page 07 / CH40-P07"
         },
         {
-          "page": 492,
+          "page": 533,
           "title": "Page 08 / CH40-P08"
         },
         {
-          "page": 493,
+          "page": 534,
           "title": "Page 09 / CH40-P09"
         },
         {
-          "page": 494,
+          "page": 535,
           "title": "Page 10 / CH40-P10"
         },
         {
-          "page": 495,
+          "page": 536,
           "title": "Page 11 / CH40-P11"
         },
         {
-          "page": 496,
+          "page": 537,
           "title": "Page 12 / CH40-P12"
         },
         {
-          "page": 497,
+          "page": 538,
           "title": "Page 13 / CH40-P13"
         },
         {
-          "page": 498,
+          "page": 539,
           "title": "Page 14 / CH40-P14"
         },
         {
-          "page": 499,
+          "page": 540,
           "title": "Page 15 / CH40-P15"
         },
         {
-          "page": 500,
+          "page": 541,
           "title": "Page 16 / CH40-P16"
         },
         {
-          "page": 501,
+          "page": 542,
           "title": "Page 17 / CH40-P17"
         },
         {
-          "page": 502,
+          "page": 543,
           "title": "Page 18 / CH40-P18"
         },
         {
-          "page": 503,
+          "page": 544,
           "title": "Page 19 / CH40-P19"
         },
         {
-          "page": 504,
+          "page": 545,
           "title": "Page 20 / CH40-P20"
         },
         {
-          "page": 505,
+          "page": 546,
           "title": "Page 21 / CH40-P21"
         },
         {
-          "page": 506,
+          "page": 547,
           "title": "Page 22 / CH40-P22"
         },
         {
-          "page": 507,
+          "page": 548,
           "title": "Volume XIV coda / Claudia at the door"
         },
         {
-          "page": 511,
+          "page": 552,
           "title": "To be continued"
         }
       ],
@@ -1949,7 +1909,7 @@
             ]
           },
           {
-            "page": 55,
+            "page": 96,
             "rect": [
               6.666666666666667,
               17.77777777777778,
@@ -1958,7 +1918,7 @@
             ]
           },
           {
-            "page": 90,
+            "page": 131,
             "rect": [
               6.666666666666667,
               22.5,
@@ -1967,7 +1927,7 @@
             ]
           },
           {
-            "page": 145,
+            "page": 186,
             "rect": [
               6.666666666666667,
               27.22222222222222,
@@ -1976,7 +1936,7 @@
             ]
           },
           {
-            "page": 168,
+            "page": 209,
             "rect": [
               6.666666666666667,
               31.944444444444443,
@@ -1985,7 +1945,7 @@
             ]
           },
           {
-            "page": 178,
+            "page": 219,
             "rect": [
               6.666666666666667,
               36.666666666666664,
@@ -1994,7 +1954,7 @@
             ]
           },
           {
-            "page": 223,
+            "page": 264,
             "rect": [
               6.666666666666667,
               41.388888888888886,
@@ -2003,7 +1963,7 @@
             ]
           },
           {
-            "page": 236,
+            "page": 277,
             "rect": [
               6.666666666666667,
               46.111111111111114,
@@ -2012,7 +1972,7 @@
             ]
           },
           {
-            "page": 249,
+            "page": 290,
             "rect": [
               6.666666666666667,
               50.833333333333336,
@@ -2021,7 +1981,7 @@
             ]
           },
           {
-            "page": 262,
+            "page": 303,
             "rect": [
               6.666666666666667,
               55.55555555555556,
@@ -2030,7 +1990,7 @@
             ]
           },
           {
-            "page": 275,
+            "page": 316,
             "rect": [
               6.666666666666667,
               60.27777777777778,
@@ -2039,7 +1999,7 @@
             ]
           },
           {
-            "page": 293,
+            "page": 334,
             "rect": [
               6.666666666666667,
               65.0,
@@ -2048,7 +2008,7 @@
             ]
           },
           {
-            "page": 306,
+            "page": 347,
             "rect": [
               6.666666666666667,
               69.72222222222223,
@@ -2057,7 +2017,7 @@
             ]
           },
           {
-            "page": 322,
+            "page": 363,
             "rect": [
               6.666666666666667,
               74.44444444444444,
@@ -2066,7 +2026,7 @@
             ]
           },
           {
-            "page": 374,
+            "page": 415,
             "rect": [
               6.666666666666667,
               79.16666666666667,
@@ -2075,7 +2035,7 @@
             ]
           },
           {
-            "page": 507,
+            "page": 548,
             "rect": [
               6.666666666666667,
               83.88888888888889,
@@ -2095,7 +2055,7 @@
             ]
           },
           {
-            "page": 55,
+            "page": 96,
             "rect": [
               5.324074074074074,
               22.685185185185187,
@@ -2104,7 +2064,7 @@
             ]
           },
           {
-            "page": 90,
+            "page": 131,
             "rect": [
               5.324074074074074,
               27.469135802469136,
@@ -2113,7 +2073,7 @@
             ]
           },
           {
-            "page": 145,
+            "page": 186,
             "rect": [
               5.324074074074074,
               32.25308641975309,
@@ -2122,7 +2082,7 @@
             ]
           },
           {
-            "page": 168,
+            "page": 209,
             "rect": [
               5.324074074074074,
               37.03703703703704,
@@ -2131,7 +2091,7 @@
             ]
           },
           {
-            "page": 178,
+            "page": 219,
             "rect": [
               5.324074074074074,
               41.82098765432099,
@@ -2140,7 +2100,7 @@
             ]
           },
           {
-            "page": 223,
+            "page": 264,
             "rect": [
               5.324074074074074,
               46.60493827160494,
@@ -2149,7 +2109,7 @@
             ]
           },
           {
-            "page": 236,
+            "page": 277,
             "rect": [
               5.324074074074074,
               51.388888888888886,
@@ -2158,7 +2118,7 @@
             ]
           },
           {
-            "page": 249,
+            "page": 290,
             "rect": [
               5.324074074074074,
               56.17283950617284,
@@ -2167,7 +2127,7 @@
             ]
           },
           {
-            "page": 262,
+            "page": 303,
             "rect": [
               5.324074074074074,
               60.95679012345679,
@@ -2176,7 +2136,7 @@
             ]
           },
           {
-            "page": 275,
+            "page": 316,
             "rect": [
               5.324074074074074,
               65.74074074074075,
@@ -2185,7 +2145,7 @@
             ]
           },
           {
-            "page": 293,
+            "page": 334,
             "rect": [
               5.324074074074074,
               70.5246913580247,
@@ -2194,7 +2154,7 @@
             ]
           },
           {
-            "page": 306,
+            "page": 347,
             "rect": [
               5.324074074074074,
               75.30864197530865,
@@ -2214,7 +2174,7 @@
             ]
           },
           {
-            "page": 55,
+            "page": 96,
             "rect": [
               50.925925925925924,
               18.82716049382716,
@@ -2223,7 +2183,7 @@
             ]
           },
           {
-            "page": 90,
+            "page": 131,
             "rect": [
               6.481481481481482,
               27.314814814814813,
@@ -2232,7 +2192,7 @@
             ]
           },
           {
-            "page": 145,
+            "page": 186,
             "rect": [
               50.925925925925924,
               27.314814814814813,
@@ -2241,7 +2201,7 @@
             ]
           },
           {
-            "page": 168,
+            "page": 209,
             "rect": [
               6.481481481481482,
               35.80246913580247,
@@ -2250,7 +2210,7 @@
             ]
           },
           {
-            "page": 178,
+            "page": 219,
             "rect": [
               50.925925925925924,
               35.80246913580247,
@@ -2268,227 +2228,1100 @@
             ]
           }
         ],
-        "7": [
+        "5": [
           {
-            "page": 8,
+            "page": 6,
             "rect": [
-              4.166666666666667,
-              24.461206896551722,
-              48.166666666666664,
-              28.771551724137932
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "6": [
+          {
+            "page": 7,
+            "rect": [
+              7.0,
+              72.44444444444444,
+              48.0,
+              75.88888888888889
             ]
           },
           {
-            "page": 9,
+            "page": 10,
             "rect": [
-              4.166666666666667,
-              29.63362068965517,
-              48.166666666666664,
-              33.94396551724138
+              7.0,
+              76.22222222222223,
+              48.0,
+              79.66666666666667
             ]
           },
           {
-            "page": 12,
+            "page": 15,
             "rect": [
-              4.166666666666667,
-              34.80603448275862,
-              48.166666666666664,
-              39.116379310344826
-            ]
-          },
-          {
-            "page": 13,
-            "rect": [
-              4.166666666666667,
-              39.97844827586207,
-              48.166666666666664,
-              44.28879310344828
-            ]
-          },
-          {
-            "page": 14,
-            "rect": [
-              4.166666666666667,
-              45.150862068965516,
-              48.166666666666664,
-              49.46120689655172
-            ]
-          },
-          {
-            "page": 16,
-            "rect": [
-              4.166666666666667,
-              50.32327586206897,
-              48.166666666666664,
-              54.633620689655174
-            ]
-          },
-          {
-            "page": 18,
-            "rect": [
-              4.166666666666667,
-              55.49568965517241,
-              48.166666666666664,
-              59.80603448275862
-            ]
-          },
-          {
-            "page": 22,
-            "rect": [
-              4.166666666666667,
-              60.668103448275865,
-              48.166666666666664,
-              64.97844827586206
+              7.0,
+              80.0,
+              48.0,
+              83.44444444444444
             ]
           },
           {
             "page": 23,
             "rect": [
-              4.166666666666667,
-              65.84051724137932,
-              48.166666666666664,
-              70.15086206896552
-            ]
-          },
-          {
-            "page": 24,
-            "rect": [
-              4.166666666666667,
-              71.01293103448276,
-              48.166666666666664,
-              75.32327586206897
-            ]
-          },
-          {
-            "page": 26,
-            "rect": [
-              4.166666666666667,
-              76.1853448275862,
-              48.166666666666664,
-              80.49568965517241
-            ]
-          },
-          {
-            "page": 28,
-            "rect": [
-              4.166666666666667,
-              81.35775862068965,
-              48.166666666666664,
-              85.66810344827586
-            ]
-          },
-          {
-            "page": 29,
-            "rect": [
-              50.833333333333336,
-              24.461206896551722,
-              94.83333333333333,
-              28.771551724137932
-            ]
-          },
-          {
-            "page": 31,
-            "rect": [
-              50.833333333333336,
-              29.63362068965517,
-              94.83333333333333,
-              33.94396551724138
-            ]
-          },
-          {
-            "page": 34,
-            "rect": [
-              50.833333333333336,
-              34.80603448275862,
-              94.83333333333333,
-              39.116379310344826
+              7.0,
+              83.77777777777777,
+              48.0,
+              87.22222222222223
             ]
           },
           {
             "page": 37,
             "rect": [
-              50.833333333333336,
-              39.97844827586207,
-              94.83333333333333,
-              44.28879310344828
-            ]
-          },
-          {
-            "page": 38,
-            "rect": [
-              50.833333333333336,
-              45.150862068965516,
-              94.83333333333333,
-              49.46120689655172
+              7.0,
+              87.55555555555556,
+              48.0,
+              91.0
             ]
           },
           {
             "page": 41,
             "rect": [
-              50.833333333333336,
-              50.32327586206897,
-              94.83333333333333,
-              54.633620689655174
+              7.0,
+              91.33333333333333,
+              48.0,
+              94.77777777777777
             ]
           },
           {
-            "page": 46,
+            "page": 59,
             "rect": [
-              50.833333333333336,
-              55.49568965517241,
-              94.83333333333333,
-              59.80603448275862
+              51.333333333333336,
+              72.44444444444444,
+              92.33333333333333,
+              75.88888888888889
             ]
           },
           {
-            "page": 47,
+            "page": 66,
             "rect": [
-              50.833333333333336,
-              60.668103448275865,
-              94.83333333333333,
-              64.97844827586206
+              51.333333333333336,
+              76.22222222222223,
+              92.33333333333333,
+              79.66666666666667
             ]
           },
           {
-            "page": 49,
+            "page": 73,
             "rect": [
-              50.833333333333336,
-              65.84051724137932,
-              94.83333333333333,
-              70.15086206896552
+              51.333333333333336,
+              80.0,
+              92.33333333333333,
+              83.44444444444444
             ]
           },
           {
-            "page": 51,
+            "page": 83,
             "rect": [
-              50.833333333333336,
-              71.01293103448276,
-              94.83333333333333,
-              75.32327586206897
+              51.333333333333336,
+              83.77777777777777,
+              92.33333333333333,
+              87.22222222222223
             ]
           },
           {
-            "page": 53,
+            "page": 92,
             "rect": [
-              50.833333333333336,
-              76.1853448275862,
-              94.83333333333333,
-              80.49568965517241
+              51.333333333333336,
+              87.55555555555556,
+              92.33333333333333,
+              91.0
             ]
-          },
+          }
+        ],
+        "7": [
           {
-            "page": 54,
+            "page": 6,
             "rect": [
-              50.833333333333336,
-              81.35775862068965,
-              94.83333333333333,
-              85.66810344827586
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "8": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "9": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "10": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "11": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "12": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "13": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "14": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "15": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "16": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "17": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "18": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "19": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "20": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "21": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "22": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "23": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "24": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "25": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "26": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "27": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "28": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "29": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "30": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "31": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "32": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "33": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "34": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "35": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "36": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "37": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "38": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "39": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "40": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "41": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "42": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "43": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "44": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "45": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "46": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "47": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "48": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "49": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "50": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "51": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "52": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "53": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "54": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "55": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "56": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "57": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "58": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "59": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "60": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "61": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "62": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "63": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "64": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "65": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "66": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "67": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "68": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "69": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "70": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "71": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "72": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "73": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "74": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "75": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "76": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "77": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "78": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "79": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "80": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "81": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "82": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "83": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "84": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "85": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "86": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "87": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "88": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
             ]
           }
         ],
         "89": [
           {
-            "page": 90,
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "90": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "91": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "92": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "93": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "94": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "95": [
+          {
+            "page": 6,
+            "rect": [
+              1.0,
+              97.66666666666667,
+              22.5,
+              99.88888888888889
+            ]
+          }
+        ],
+        "130": [
+          {
+            "page": 131,
             "rect": [
               18.51851851851852,
               95.67901234567901,
@@ -2497,9 +3330,9 @@
             ]
           }
         ],
-        "144": [
+        "185": [
           {
-            "page": 145,
+            "page": 186,
             "rect": [
               2.5462962962962963,
               96.91358024691358,
@@ -2508,9 +3341,9 @@
             ]
           }
         ],
-        "217": [
+        "258": [
           {
-            "page": 223,
+            "page": 264,
             "rect": [
               5.324074074074074,
               87.5,
@@ -2519,9 +3352,9 @@
             ]
           }
         ],
-        "222": [
+        "263": [
           {
-            "page": 223,
+            "page": 264,
             "rect": [
               6.481481481481482,
               19.753086419753085,
@@ -2530,7 +3363,7 @@
             ]
           },
           {
-            "page": 236,
+            "page": 277,
             "rect": [
               50.925925925925924,
               19.753086419753085,
@@ -2539,7 +3372,7 @@
             ]
           },
           {
-            "page": 249,
+            "page": 290,
             "rect": [
               6.481481481481482,
               28.549382716049383,
@@ -2548,7 +3381,7 @@
             ]
           },
           {
-            "page": 262,
+            "page": 303,
             "rect": [
               50.925925925925924,
               28.549382716049383,
@@ -2557,7 +3390,7 @@
             ]
           },
           {
-            "page": 275,
+            "page": 316,
             "rect": [
               6.481481481481482,
               37.34567901234568,
@@ -2575,9 +3408,9 @@
             ]
           }
         ],
-        "292": [
+        "333": [
           {
-            "page": 293,
+            "page": 334,
             "rect": [
               5.787037037037037,
               21.91358024691358,
@@ -2586,7 +3419,7 @@
             ]
           },
           {
-            "page": 306,
+            "page": 347,
             "rect": [
               5.787037037037037,
               39.660493827160494,
@@ -2595,9 +3428,9 @@
             ]
           }
         ],
-        "323": [
+        "364": [
           {
-            "page": 325,
+            "page": 366,
             "rect": [
               4.62962962962963,
               17.28395061728395,
@@ -2606,7 +3439,7 @@
             ]
           },
           {
-            "page": 328,
+            "page": 369,
             "rect": [
               4.62962962962963,
               28.08641975308642,
@@ -2615,7 +3448,7 @@
             ]
           },
           {
-            "page": 332,
+            "page": 373,
             "rect": [
               4.62962962962963,
               38.888888888888886,
@@ -2624,7 +3457,7 @@
             ]
           },
           {
-            "page": 351,
+            "page": 392,
             "rect": [
               4.62962962962963,
               49.69135802469136,
@@ -2633,7 +3466,7 @@
             ]
           },
           {
-            "page": 358,
+            "page": 399,
             "rect": [
               4.62962962962963,
               60.49382716049383,
@@ -2642,7 +3475,7 @@
             ]
           },
           {
-            "page": 365,
+            "page": 406,
             "rect": [
               4.62962962962963,
               71.29629629629629,
@@ -2671,203 +3504,203 @@
         ],
         "5": [
           1800,
-          2784
+          2700
         ],
         "6": [
           1800,
-          2784
+          2700
         ],
         "7": [
           1800,
-          2784
+          2700
         ],
         "8": [
           1800,
-          2784
+          2700
         ],
         "9": [
           1800,
-          2784
+          2700
         ],
         "10": [
           1800,
-          2784
+          2700
         ],
         "11": [
           1800,
-          2784
+          2700
         ],
         "12": [
           1800,
-          2784
+          2700
         ],
         "13": [
           1800,
-          2784
+          2700
         ],
         "14": [
           1800,
-          2784
+          2700
         ],
         "15": [
           1800,
-          2784
+          2700
         ],
         "16": [
           1800,
-          2784
+          2700
         ],
         "17": [
           1800,
-          2784
+          2700
         ],
         "18": [
           1800,
-          2784
+          2700
         ],
         "19": [
           1800,
-          2784
+          2700
         ],
         "20": [
           1800,
-          2784
+          2700
         ],
         "21": [
           1800,
-          2784
+          2700
         ],
         "22": [
           1800,
-          2784
+          2700
         ],
         "23": [
           1800,
-          2784
+          2700
         ],
         "24": [
           1800,
-          2784
+          2700
         ],
         "25": [
           1800,
-          2784
+          2700
         ],
         "26": [
           1800,
-          2784
+          2700
         ],
         "27": [
           1800,
-          2784
+          2700
         ],
         "28": [
           1800,
-          2784
+          2700
         ],
         "29": [
           1800,
-          2784
+          2700
         ],
         "30": [
           1800,
-          2784
+          2700
         ],
         "31": [
           1800,
-          2784
+          2700
         ],
         "32": [
           1800,
-          2784
+          2700
         ],
         "33": [
           1800,
-          2784
+          2700
         ],
         "34": [
           1800,
-          2784
+          2700
         ],
         "35": [
           1800,
-          2784
+          2700
         ],
         "36": [
           1800,
-          2784
+          2700
         ],
         "37": [
           1800,
-          2784
+          2700
         ],
         "38": [
           1800,
-          2784
+          2700
         ],
         "39": [
           1800,
-          2784
+          2700
         ],
         "40": [
           1800,
-          2784
+          2700
         ],
         "41": [
           1800,
-          2784
+          2700
         ],
         "42": [
           1800,
-          2784
+          2700
         ],
         "43": [
           1800,
-          2784
+          2700
         ],
         "44": [
           1800,
-          2784
+          2700
         ],
         "45": [
           1800,
-          2784
+          2700
         ],
         "46": [
           1800,
-          2784
+          2700
         ],
         "47": [
           1800,
-          2784
+          2700
         ],
         "48": [
           1800,
-          2784
+          2700
         ],
         "49": [
           1800,
-          2784
+          2700
         ],
         "50": [
           1800,
-          2784
+          2700
         ],
         "51": [
           1800,
-          2784
+          2700
         ],
         "52": [
           1800,
-          2784
+          2700
         ],
         "53": [
           1800,
-          2784
+          2700
         ],
         "54": [
           1800,
-          2784
+          2700
         ],
         "55": [
           1800,
@@ -4147,167 +4980,167 @@
         ],
         "374": [
           1800,
-          2775
+          2700
         ],
         "375": [
           1800,
-          2775
+          2700
         ],
         "376": [
           1800,
-          2775
+          2700
         ],
         "377": [
           1800,
-          2775
+          2700
         ],
         "378": [
           1800,
-          2775
+          2700
         ],
         "379": [
           1800,
-          2775
+          2700
         ],
         "380": [
           1800,
-          2775
+          2700
         ],
         "381": [
           1800,
-          2775
+          2700
         ],
         "382": [
           1800,
-          2775
+          2700
         ],
         "383": [
           1800,
-          2775
+          2700
         ],
         "384": [
           1800,
-          2775
+          2700
         ],
         "385": [
           1800,
-          2775
+          2700
         ],
         "386": [
           1800,
-          2775
+          2700
         ],
         "387": [
           1800,
-          2775
+          2700
         ],
         "388": [
           1800,
-          2775
+          2700
         ],
         "389": [
           1800,
-          2775
+          2700
         ],
         "390": [
           1800,
-          2775
+          2700
         ],
         "391": [
           1800,
-          2775
+          2700
         ],
         "392": [
           1800,
-          2775
+          2700
         ],
         "393": [
           1800,
-          2775
+          2700
         ],
         "394": [
           1800,
-          2775
+          2700
         ],
         "395": [
           1800,
-          2775
+          2700
         ],
         "396": [
           1800,
-          2775
+          2700
         ],
         "397": [
           1800,
-          2775
+          2700
         ],
         "398": [
           1800,
-          2775
+          2700
         ],
         "399": [
           1800,
-          2775
+          2700
         ],
         "400": [
           1800,
-          2775
+          2700
         ],
         "401": [
           1800,
-          2775
+          2700
         ],
         "402": [
           1800,
-          2775
+          2700
         ],
         "403": [
           1800,
-          2775
+          2700
         ],
         "404": [
           1800,
-          2775
+          2700
         ],
         "405": [
           1800,
-          2775
+          2700
         ],
         "406": [
           1800,
-          2775
+          2700
         ],
         "407": [
           1800,
-          2775
+          2700
         ],
         "408": [
           1800,
-          2775
+          2700
         ],
         "409": [
           1800,
-          2775
+          2700
         ],
         "410": [
           1800,
-          2775
+          2700
         ],
         "411": [
           1800,
-          2775
+          2700
         ],
         "412": [
           1800,
-          2775
+          2700
         ],
         "413": [
           1800,
-          2775
+          2700
         ],
         "414": [
           1800,
-          2775
+          2700
         ],
         "415": [
           1800,
@@ -4679,35 +5512,199 @@
         ],
         "507": [
           1800,
-          2700
+          2775
         ],
         "508": [
           1800,
-          2700
+          2775
         ],
         "509": [
           1800,
-          2700
+          2775
         ],
         "510": [
           1800,
-          2700
+          2775
         ],
         "511": [
+          1800,
+          2775
+        ],
+        "512": [
+          1800,
+          2775
+        ],
+        "513": [
+          1800,
+          2775
+        ],
+        "514": [
+          1800,
+          2775
+        ],
+        "515": [
+          1800,
+          2775
+        ],
+        "516": [
+          1800,
+          2775
+        ],
+        "517": [
+          1800,
+          2775
+        ],
+        "518": [
+          1800,
+          2775
+        ],
+        "519": [
+          1800,
+          2775
+        ],
+        "520": [
+          1800,
+          2775
+        ],
+        "521": [
+          1800,
+          2775
+        ],
+        "522": [
+          1800,
+          2775
+        ],
+        "523": [
+          1800,
+          2775
+        ],
+        "524": [
+          1800,
+          2775
+        ],
+        "525": [
+          1800,
+          2775
+        ],
+        "526": [
+          1800,
+          2775
+        ],
+        "527": [
+          1800,
+          2775
+        ],
+        "528": [
+          1800,
+          2775
+        ],
+        "529": [
+          1800,
+          2775
+        ],
+        "530": [
+          1800,
+          2775
+        ],
+        "531": [
+          1800,
+          2775
+        ],
+        "532": [
+          1800,
+          2775
+        ],
+        "533": [
+          1800,
+          2775
+        ],
+        "534": [
+          1800,
+          2775
+        ],
+        "535": [
+          1800,
+          2775
+        ],
+        "536": [
+          1800,
+          2775
+        ],
+        "537": [
+          1800,
+          2775
+        ],
+        "538": [
+          1800,
+          2775
+        ],
+        "539": [
+          1800,
+          2775
+        ],
+        "540": [
+          1800,
+          2775
+        ],
+        "541": [
+          1800,
+          2775
+        ],
+        "542": [
+          1800,
+          2775
+        ],
+        "543": [
+          1800,
+          2775
+        ],
+        "544": [
+          1800,
+          2775
+        ],
+        "545": [
+          1800,
+          2775
+        ],
+        "546": [
+          1800,
+          2775
+        ],
+        "547": [
+          1800,
+          2775
+        ],
+        "548": [
+          1800,
+          2700
+        ],
+        "549": [
+          1800,
+          2700
+        ],
+        "550": [
+          1800,
+          2700
+        ],
+        "551": [
+          1800,
+          2700
+        ],
+        "552": [
           1800,
           2700
         ]
       },
       "imagePath": "techops-comic/volumes-i-xiv/",
       "mediaCommit": "75ffc33b7ba62c8a2f292ab110eb1383a934828e",
-      "releaseTag": "techops-ixiv-chapter-one-3d5b57a3fa4b",
-      "publisherRelease": "ixiv-chapter-one-3d5b57a3fa4b",
-      "contentRevision": "ixiv-chapter-one-3d5b57a3fa4b",
+      "releaseTag": "techops-ixiv-chapter-clarity-61a1d4c397a2",
+      "publisherRelease": "ixiv-chapter-clarity-61a1d4c397a2",
+      "contentRevision": "ixiv-chapter-clarity-61a1d4c397a2",
       "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/75ffc33b7ba62c8a2f292ab110eb1383a934828e/techops-comic/volumes-i-xiv/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-chapter-one-3d5b57a3fa4b/TechOps-Hero-I-XIV-Chapter-One.pdf",
-      "pdfFilename": "TechOps-Hero-I-XIV-Chapter-One.pdf",
-      "pdfSha256": "3d5b57a3fa4b86fb389c98bc72a2c79507ef73c2a3719b6c4f2e09d1c00640d5",
-      "pdfBytes": 416064889
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-chapter-clarity-61a1d4c397a2/TechOps-Hero-I-XIV-Clarity-R2.pdf",
+      "pdfFilename": "TechOps-Hero-I-XIV-Clarity-R2.pdf",
+      "pdfSha256": "d1927410a5ab2c459620ae66eb88d63b4d6c47f21d6e17e483848fa675ad5baf",
+      "pdfBytes": 543101690
     }
   }
 }
