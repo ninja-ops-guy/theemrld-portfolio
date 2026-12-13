@@ -418,9 +418,13 @@ jobs:
         working-directory: candidate
         env:
           GITHUB_SHA: ${{ needs.stage.outputs.head }}
+          RELEASE: ${{ needs.resolve.outputs.id }}
         run: |
           set -euo pipefail
           node --test tests/comic-corrected-release.test.mjs tests/comic-finalization.test.mjs
+          if [ "$RELEASE" = 'ixiv-chapter-clarity-61a1d4c397a2' ]; then
+            node --test tests/comic-chapter-clarity.test.mjs
+          fi
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
           npm run build
           if [ -f scripts/build-comic-volumes.py ]; then
