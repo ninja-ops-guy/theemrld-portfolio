@@ -12,7 +12,7 @@
       "first_run": "49122793098"
     }
   },
-  "phase": "REGISTERED",
+  "phase": "UPLOAD_SLOT_READY",
   "last_request": "clarity-r2-prepare-e1c0d01f-20261213",
   "last_run": "49122793098",
   "source": {
@@ -20,5 +20,17 @@
     "reason": "The registered source release does not exist.",
     "source_url": null,
     "hash_verified": false
+  },
+  "last_outcome": {
+    "run": "https://github.com/ninja-ops-guy/theemrld-portfolio/actions/runs/49122793098",
+    "jobs": {
+      "resolve": "success",
+      "prepare": "success",
+      "stage": "skipped",
+      "staged": "skipped",
+      "qualify": "skipped",
+      "checkpoint": "skipped",
+      "publish": "skipped"
+    }
   }
 }
