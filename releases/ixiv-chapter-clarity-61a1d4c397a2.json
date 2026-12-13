@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "release_id": "ixiv-chapter-clarity-61a1d4c397a2",
+  "manifest_sha256": "8cf835517c5bcee745ca6b635e8be392456d28cb8c91947e77645370269808c9",
+  "requests": {
+    "clarity-r2-prepare-e1c0d01f-20261213": {
+      "binding": {
+        "action": "prepare",
+        "expected_head": "e1c0d01fa48b5f75ca33931cca2a0ad79b6f831e",
+        "manifest_sha256": "8cf835517c5bcee745ca6b635e8be392456d28cb8c91947e77645370269808c9"
+      },
+      "first_run": "49122793098"
+    }
+  },
+  "phase": "REGISTERED",
+  "last_request": "clarity-r2-prepare-e1c0d01f-20261213",
+  "last_run": "49122793098",
+  "source": {
+    "phase": "AWAITING_SOURCE_UPLOAD",
+    "reason": "The registered source release does not exist.",
+    "source_url": null,
+    "hash_verified": false
+  }
+}
