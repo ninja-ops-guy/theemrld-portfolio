@@ -20,6 +20,8 @@ import zipfile
 REPO = 'ninja-ops-guy/theemrld-portfolio'
 BUDGET = 1_000_000_000
 CHUNK = 1024 * 1024
+CLARITY_RELEASE = 'ixiv-chapter-clarity-61a1d4c397a2'
+CLARITY_SOURCE_SHA = '61a1d4c397a2ea7904536da2e303687215cd620739767e5d1379180826e06b1d'
 
 class GateError(ValueError):
     """A release is blocked; no success or publication should be inferred."""
@@ -85,19 +87,59 @@ def load_manifest(path: Path) -> dict:
     need(m['site_url'] in ('https://kterminal.site/', 'https://ninja-ops-guy.github.io/theemrld-portfolio/'), 'Unapproved website origin')
     return m
 
+def delivery_tag(m: dict) -> str:
+    """Public master destination, separate from the optional private source."""
+    return m['delivery']['tag'] if 'delivery' in m else m['source']['tag']
+
+
 def validate_v2(m: dict) -> dict:
     need(bool(re.fullmatch('[a-z0-9][a-z0-9-]{0,79}', m['id'])), 'Invalid release ID')
     need(m.get('publication_policy') == 'current-only', 'Current-only publication policy required')
-    need(m['edition'] in ('g', 'xiii-r', 'xiv'), 'Unknown current edition')
+    need(m['edition'] in ('g', 'xiii-r', 'xiv', 'ixiv'), 'Unknown current edition')
     need(bool(re.fullmatch('[a-f0-9]{40}', m['base_media_commit'])), 'Immutable base media commit required')
-    target, source, pdf = m['target'], m['source'], m['pdf']
+    target, pdf = m['target'], m['pdf']
     need(bool(re.fullmatch(r'(?:release|publisher)/[A-Za-z0-9_./-]+', target['branch']))
          and '..' not in target['branch'] and not target['branch'].endswith('/'), 'Unsafe release branch')
     need(type(target['pr']) is int and target['pr'] > 0, 'Existing PR required')
-    need(bool(re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]{0,119}', source['tag'])), 'Invalid source tag')
-    need(bool(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,159}\.zip', source['asset'])), 'Invalid ZIP name')
-    sha(source['sha256'])
-    need(type(source['bytes']) is int and 0 < source['bytes'] < 2_000_000_000, 'Invalid ZIP size')
+    if 'finished_only' in m:
+        need(m['finished_only'] is True and m['edition'] == 'ixiv' and 'source' not in m,
+             'Invalid finished-only publication contract')
+        expected = {'schema_version','repository','id','title','edition','target','base_media_commit',
+                    'pdf','page_count','images','changed_pages','content_revision',
+                    'compatibility_revision','corrections','publication_policy','site_url',
+                    'reader_path','delivery','finished_only'}
+        need(set(m) == expected, 'Unexpected finished-only manifest fields')
+        need(set(target) == {'pr','branch'} and set(pdf) == {'path','filename','bytes','sha256'},
+             'Unexpected finished-only target or PDF fields')
+        delivery = m['delivery']
+        need(isinstance(delivery, dict) and set(delivery) == {'tag', 'media_commit'}
+             and isinstance(delivery['media_commit'], str)
+             and bool(re.fullmatch('[a-f0-9]{40}', delivery['media_commit']))
+             and delivery['media_commit'] != m['base_media_commit']
+             and isinstance(delivery['tag'], str)
+             and bool(re.fullmatch('techops-hero-i-xiv-[a-f0-9]{12}-pdf', delivery['tag'])),
+             'Invalid finished PDF delivery tag')
+        need(all(set(i) == {'path','bytes','sha256','width','height'} for i in m['images']),
+             'Unexpected finished image fields')
+        need(m['corrections'] == [{'id':'approved-delivery', 'status':'included',
+                                  'evidence':'Approved 514-page I-XIV edition.'}],
+             'Private correction provenance must not enter finished manifest')
+    else:
+        source = m['source']
+        need(bool(re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]{0,119}', source['tag'])), 'Invalid source tag')
+        need(bool(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,159}\.zip', source['asset'])), 'Invalid ZIP name')
+        sha(source['sha256'])
+        need(type(source['bytes']) is int and 0 < source['bytes'] < 2_000_000_000, 'Invalid ZIP size')
+        if 'delivery' in m:
+            delivery = m['delivery']
+            need(m['edition'] == 'ixiv' and isinstance(delivery, dict)
+                 and set(delivery) == {'tag', 'source_release_id', 'source_asset_id'},
+                 'Invalid private-source delivery contract')
+            need(isinstance(delivery['tag'], str)
+                 and bool(re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]{0,119}', delivery['tag']))
+                 and delivery['tag'] != source['tag'], 'Delivery tag must be separate')
+            need(all(type(delivery[k]) is int and delivery[k] > 0
+                     for k in ('source_release_id', 'source_asset_id')), 'Exact private source IDs required')
     need(pdf['path'] == 'master.pdf', 'Source master must be master.pdf')
     need(bool(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,159}\.pdf', pdf['filename'])), 'Invalid master filename')
     file_spec(pdf, 'master.pdf')
@@ -112,6 +154,67 @@ def validate_v2(m: dict) -> dict:
     changed = m['changed_pages']
     need(isinstance(changed, list) and changed and all(type(n) is int and 1 <= n <= m['page_count'] for n in changed)
          and changed == sorted(set(changed)), 'Changed pages must be unique sorted page numbers')
+    if m['edition'] == 'ixiv':
+        pagination = m.get('pagination')
+        if m['id'] == CLARITY_RELEASE:
+            # Explicit successor of the already-published 511-page collection.
+            # The replacement is the frozen 91-page chapter, with the public
+            # credits label changed mechanically; later narrative pages stay
+            # byte-identical and only two printed navigation pages may change.
+            need(isinstance(pagination, dict)
+                 and pagination.get('source_release') == 'ixiv-chapter-one-3d5b57a3fa4b'
+                 and pagination.get('source_page_count') == 511,
+                 'Clarity replacement must start from the published Chapter One edition')
+            need(m['base_media_commit'] == '75ffc33b7ba62c8a2f292ab110eb1383a934828e',
+                 'Clarity replacement base media changed')
+            need(pagination.get('chapter_source') == {
+                'sha256': CLARITY_SOURCE_SHA, 'bytes': 171407926, 'page_count': 91,
+                'replaces': [5, 54],
+                'frontmatter_change': {'page': 2, 'from': 'PRIVATE EDITION', 'to': 'PUBLIC EDITION'},
+            }, 'Clarity chapter source or permitted public-label change differs')
+            expected = ([[n] for n in range(1, 5)]
+                        + [[f'clarity-r2-{n:03d}'] for n in range(1, 92)]
+                        + [[n] for n in range(55, 512)])
+            need(m['page_count'] == 552 and pagination.get('pages') == expected,
+                 'Clarity replacement, later-volume order or final coda changed')
+            baseline_path = Path(__file__).resolve().parents[1] / 'publishing/releases/ixiv-chapter-one-3d5b57a3fa4b.json'
+            baseline = json.loads(baseline_path.read_text(encoding='utf-8'))
+            for old_page in range(55, 512):
+                if old_page in (144, 222):
+                    continue  # Printed navigation numbers: 145 and the later index.
+                new_spec, old_spec = m['images'][old_page + 40], baseline['images'][old_page - 1]
+                need(all(new_spec[k] == old_spec[k] for k in ('sha256', 'bytes', 'width', 'height')),
+                     f'Clarity replacement changes unrelated narrative page {old_page}')
+        elif pagination:
+            need(not m.get('finished_only') and pagination.get('source_release') == 'ixiv-9b2f94974027'
+                 and pagination.get('source_page_count') == 514, 'Unknown pagination source')
+            groups = pagination.get('pages', [])
+            need(isinstance(groups, list) and len(groups) == m['page_count']
+                 and all(isinstance(g, list) and g for g in groups), 'Pagination inventory mismatch')
+            originals = [n for group in groups for n in group if type(n) is int]
+            additions = [n for group in groups for n in group if type(n) is not int]
+            expected_additions = ['her', 'route']
+            if m['id'].startswith('ixiv-chapter-one-'):
+                # The approved chapter adds a cold open and a second alcove page.
+                # Its Friday exchange combines pages 12–13. Other source groups
+                # retain their existing order after the chapter boundary.
+                before = [[n] for n in range(1, 8)]
+                chapter = ([['chapter-cold-open']] + [[n] for n in range(8, 12)]
+                           + [[12, 13], [21], [22]] + [[n] for n in range(14, 21)]
+                           + [[n] for n in range(23, 30)] + [['chapter-alcove']]
+                           + [[n] for n in range(30, 54)])
+                baseline_path = Path(__file__).resolve().parents[1] / 'publishing/releases/ixiv-opening-a0f2b1be2cf4.json'
+                baseline = json.loads(baseline_path.read_text(encoding='utf-8'))['pagination']['pages']
+                need(m['page_count'] == 511 and groups == before + chapter + baseline[53:],
+                     'Chapter One source pages, new scenes, or later-volume pagination changed')
+                expected_additions += ['chapter-alcove', 'chapter-cold-open']
+            need(sorted(originals) == list(range(1, 515)) and sorted(additions) == sorted(expected_additions)
+                 and groups[-1] == [514], 'Pagination must preserve every original page and the final coda')
+        else:
+            need(m['page_count'] == 514, 'I–XIV page-count changes require an explicit pagination migration')
+            need(changed == list(range(1, 515)), 'I–XIV first release needs the complete image inventory')
+        need(all(i['path'] == f'techops-comic/volumes-i-xiv/{n:03d}.webp'
+                 for n, i in enumerate(m['images'], 1)), 'I–XIV image paths differ from registered folder')
     for field in ('content_revision', 'compatibility_revision'):
         need(bool(re.fullmatch('[a-z0-9][a-z0-9-]{0,119}', m[field])), 'Invalid revision identity')
     corrections = m['corrections']
@@ -127,6 +230,7 @@ def validate_v2(m: dict) -> dict:
 
 
 def source_specs(m: dict) -> list[dict]:
+    need(not m.get('finished_only'), 'Finished-only manifest cannot authorize source processing')
     if m['schema_version'] == 2:
         return [m['pdf']] + [m['images'][n - 1] for n in m['changed_pages']]
     return m['pdf']['parts'] + m['images']
@@ -152,11 +256,13 @@ def verify_publication(m: dict, root: Path) -> dict:
     need(book is not None, 'Published edition missing')
     media = book.get('mediaCommit', '')
     need(bool(re.fullmatch('[a-f0-9]{40}', media)), 'Immutable edition media commit required')
+    if m.get('finished_only'):
+        need(media == m['delivery']['media_commit'], 'Finished edition media commit changed')
     need(book['pageCount'] == m['page_count'] and book['pdfSha256'] == m['pdf']['sha256'], 'Published master identity mismatch')
     need(book.get('publisherRelease') == m['id'] and book.get('contentRevision') == m['content_revision'], 'Published release identity mismatch')
     prefix = 'https://raw.githubusercontent.com/' + REPO + '/' + media + '/'
     expected_base = prefix + str(PurePosixPath(m['images'][0]['path']).parent) + '/'
-    expected_pdf = 'https://github.com/' + REPO + '/releases/download/' + m['source']['tag'] + '/' + m['pdf']['filename']
+    expected_pdf = 'https://github.com/' + REPO + '/releases/download/' + delivery_tag(m) + '/' + m['pdf']['filename']
     need(book.get('imageBase') == expected_base and book['pdfUrl'] == expected_pdf, 'Published source URLs mismatch')
     return book
 
@@ -226,6 +332,7 @@ def verify_tree(m: dict, root: Path, built: bool = False) -> None:
         need(h.hexdigest() == m['pdf']['sha256'], 'Assembled PDF differs from approved master')
 
 def extract(m: dict, archive: Path, root: Path) -> None:
+    need(not m.get('finished_only'), 'Finished-only manifest cannot extract an archive')
     verify_file(archive, m['source'])
     specs = {s['path']: s for s in source_specs(m)}
     # Nothing is copied to the repository until every archived file is verified.
@@ -312,7 +419,7 @@ def verify_remote(m: dict, media: str) -> None:
     need(bool(re.fullmatch('[a-f0-9]{40}', media)), 'Immutable media identity required')
     prefix = 'https://raw.githubusercontent.com/' + REPO + '/' + media + '/'
     assets = [(prefix + spec['path'], spec) for spec in m['images']]
-    assets += [('https://github.com/' + REPO + '/releases/download/' + m['source']['tag'] + '/' + m['pdf']['filename'], m['pdf'])]
+    assets += [('https://github.com/' + REPO + '/releases/download/' + delivery_tag(m) + '/' + m['pdf']['filename'], m['pdf'])]
     for url, spec in assets:
         for attempt in range(3):
             try:
@@ -343,9 +450,11 @@ def verify_live(base: str, commit: str, m: dict | None) -> None:
     if m:
         if m['schema_version'] == 2:
             media = got.get('media_commit', '')
+            if m.get('finished_only'):
+                need(media == m['delivery']['media_commit'] and got.get('page_count') == 514, 'Live finished manifest pin changed')
             need(bool(re.fullmatch('[a-f0-9]{40}', media)), 'Live media commit missing')
             image_base = 'https://raw.githubusercontent.com/' + REPO + '/' + media + '/'
-            pdf_url = 'https://github.com/' + REPO + '/releases/download/' + m['source']['tag'] + '/' + m['pdf']['filename']
+            pdf_url = 'https://github.com/' + REPO + '/releases/download/' + delivery_tag(m) + '/' + m['pdf']['filename']
             specs = [(image_base + spec['path'], spec) for spec in m['images']] + [(pdf_url, m['pdf'])]
             need(got.get('pdf_url') == pdf_url, 'Wrong live master URL')
         else:
@@ -391,4 +500,3 @@ if __name__ == '__main__':
     except (GateError, KeyError, OSError, zipfile.BadZipFile, json.JSONDecodeError) as exc:
         print(f'PUBLISHING_BLOCKED: {exc}', file=sys.stderr)
         sys.exit(2)
-

@@ -7,10 +7,34 @@ const cue = (overrides = {}) => ({ id: 'opening-song', edition: 'f', startPage: 
 const scoreWith = (...cues) => validateGuidedScore({ ...emptyGuidedScore(), cues });
 const at = (page, edition = 'f', revision = GUIDED_EDITIONS[edition].revision) => ({ edition, page, revision });
 
-test('The published score makes no unsolicited music placements', () => {
+test('The published score preserves Iona’s cues and matches the memory artwork in Volume IV', () => {
   const score = parseGuidedScore(readFileSync(new URL('../public/k-world/guided-cues.json', import.meta.url), 'utf8'));
-  assert.deepEqual(score.cues, []);
-  assert.equal(resolveGuidedCue(score, at(3)), null);
+  const approved = [
+    ['g', 54, 55, 'Time Crumbles'],
+    ['g', 56, 56, 'RIDE OR DIE'],
+    ['g', 57, 60, 'Somewhere Deep Down Below'],
+    ['g', 117, 121, 'AGAMEMNON'],
+    ['g', 137, 139, 'The Mercy I Buried'],
+    ['g', 171, 173, 'It Was Gray Until I Met You'],
+    ['g', 206, 213, 'RIDE OR DIE'],
+  ];
+  for (const [edition, startPage, endPage, title] of approved) {
+    const cue = resolveGuidedCue(score, at(startPage, edition));
+    assert.deepEqual(
+      [cue?.edition, cue?.startPage, cue?.endPage, cue?.title],
+      [edition, startPage, endPage, title],
+    );
+    assert.equal(resolveGuidedCue(score, at(endPage, edition)), cue);
+  }
+  assert.equal(score.minimumPlayMs, 30000);
+  assert.deepEqual(score.quietPages.filter(q=>q.edition!=='ixiv'), [{ edition: 'g', number: 136 }]);
+  assert.deepEqual(score.quietPages.filter(q=>q.edition==='ixiv').map(q=>q.number),
+    GUIDED_EDITIONS.ixiv ? [139,322,323,324,334,336,373,374,507,508,509,510,511] : []);
+  assert.equal(resolveGuidedCue(score, at(137, 'g')).id, 'iona-building-blast');
+  for (const page of [136, 174, 205, 214, 219]) {
+    assert.equal(resolveGuidedCue(score, at(page, 'g')), null);
+  }
+  assert.equal(resolveGuidedCue(score, at(137, 'g', 'future-revision')), null);
 });
 
 test('Current edition limits bind to the publication; archived scores retain their original stamps', () => {
@@ -105,4 +129,13 @@ test('Cue identity changes when a song or its scope changes', () => {
   assert.equal(cueKey(null), null);
   assert.notEqual(cueKey(cue()), cueKey(cue({ url: 'https://soundcloud.com/raikouno/replacement' })));
   assert.notEqual(cueKey(cue()), cueKey(cue({ endPage: 9 })));
+});
+
+
+test('immediate cue pages survive import and reject invalid edition or page values', () => {
+  const input = { ...emptyGuidedScore(), immediateCuePages: [{ edition: 'g', number: 53 }] };
+  assert.deepEqual(parseGuidedScore(JSON.stringify(input)).immediateCuePages, input.immediateCuePages);
+  for (const immediateCuePages of [{}, [{ edition: 'g', number: GUIDED_EDITIONS.g.pageCount + 1 }], [{ edition: 'other', number: 53 }]]) {
+    assert.throws(() => validateGuidedScore({ ...input, immediateCuePages }), /immediate cue page/i);
+  }
 });

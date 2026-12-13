@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "recordedOn": "2026-11-10",
+  "recordedOn": "2026-11-30",
   "releaseTag": "techops-corrected-20261110-c18407af-97f16edf",
   "releaseUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/tag/techops-corrected-20261110-c18407af-97f16edf",
   "mediaCommit": "aa8c132035a46e73fb47ee14e05e371909799d64",
-  "imageCount": 498,
-  "originalPdfsUnchanged": true,
+  "imageCount": 1014,
+  "originalPdfsUnchanged": false,
   "books": {
     "g": {
       "id": "g",
       "label": "Revision G · Volumes I–XII",
       "title": "The corrected collection",
-      "pageCount": 316,
-      "revision": "corrected-c18407af88e9",
-      "pdfFilename": "TechOps-Hero-Revision-G-Complete.pdf",
-      "pdfSha256": "c18407af88e9ba6dbb5ed4707fc998bd19e12d31c59b2f92b87f58d8a0bfa50b",
-      "pdfBytes": 336208773,
+      "pageCount": 318,
+      "revision": "g-pacing-5508929170ca",
+      "pdfFilename": "TechOps-Hero-G-XII-Bridge.pdf",
+      "pdfSha256": "5508929170ca9e25e60f39338cd6d624508e46ccad252ea034e0e4d675e121eb",
+      "pdfBytes": 388224495,
       "imagePath": "techops-comic/revision-g/",
       "width": 2160,
       "height": 3240,
@@ -130,7 +130,7 @@
           "label": "Vol. XII",
           "title": "What He Stays For",
           "kind": "volume",
-          "end": 316
+          "end": 318
         }
       ],
       "scenes": [
@@ -257,6 +257,14 @@
         {
           "page": 313,
           "title": "Chapter 28"
+        },
+        {
+          "page": 314,
+          "title": "Her copy"
+        },
+        {
+          "page": 315,
+          "title": "The return route"
         }
       ],
       "links": {
@@ -700,25 +708,30 @@
           }
         ]
       },
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/aa8c132035a46e73fb47ee14e05e371909799d64/techops-comic/revision-g/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-corrected-20261110-c18407af-97f16edf/TechOps-Hero-Revision-G-Complete.pdf"
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/2b616c6fd87469dca25737ab3bea8c0124c0475e/techops-comic/revision-g/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-g-pacing-5508929170ca/TechOps-Hero-G-XII-Bridge.pdf",
+      "mediaCommit": "2b616c6fd87469dca25737ab3bea8c0124c0475e",
+      "releaseTag": "techops-g-pacing-5508929170ca",
+      "publisherRelease": "g-pacing-5508929170ca-lf",
+      "contentRevision": "g-pacing-5508929170ca-lf"
     },
     "xiii-r": {
       "id": "xiii-r",
       "label": "Volume XIII · Revised",
       "title": "The Last Launch",
-      "pageCount": 49,
-      "revision": "corrected-85c2fbd8c80b",
-      "pdfFilename": "TechOps-Hero-Volume-XIII-The-Last-Launch-Revised.pdf",
-      "pdfSha256": "85c2fbd8c80b8704c884cdfe2f1771f2bbd856bbfaabde57ca855112c4580637",
-      "pdfBytes": 65854157,
+      "pageCount": 52,
+      "revision": "xiii-r-opening-20261130",
+      "releaseTag": "techops-xiii-r-opening-6214ec50bd03",
+      "pdfFilename": "TechOps-Hero-XIII-Opening-Revised.pdf",
+      "pdfSha256": "6214ec50bd036bddbc1fdac1b17dd1abd19845163c5cb796250b78b289ca4aa4",
+      "pdfBytes": 34926626,
       "imagePath": "techops-comic/volume-xiii-revised/",
       "width": 2160,
       "height": 3240,
       "sections": [
         {
           "start": 1,
-          "end": 49,
+          "end": 52,
           "label": "Vol. XIII",
           "title": "The Last Launch",
           "kind": "volume"
@@ -734,7 +747,7 @@
           "title": "Volume XIII contents"
         },
         {
-          "page": 3,
+          "page": 4,
           "title": "29 / The count after"
         },
         {
@@ -746,82 +759,85 @@
           "title": "31 / The route they left"
         },
         {
-          "page": 29,
+          "page": 30,
           "title": "32 / What survived the file"
         },
         {
-          "page": 33,
+          "page": 37,
           "title": "33 / A table for four"
         },
         {
-          "page": 41,
+          "page": 44,
           "title": "34 / The names we carry"
         },
         {
-          "page": 49,
+          "page": 52,
           "title": "Volume XIII / To be continued"
         }
       ],
       "links": {
         "2": [
           {
-            "page": 3,
+            "page": 4,
             "rect": [
-              5.787037037037037,
-              23.30246913580247,
-              94.21296296296296,
-              29.166666666666668
+              4.62962962962963,
+              17.28395061728395,
+              95.37037037037037,
+              25.308641975308642
             ]
           },
           {
             "page": 7,
             "rect": [
-              5.787037037037037,
-              31.635802469135804,
-              94.21296296296296,
-              37.5
+              4.62962962962963,
+              28.08641975308642,
+              95.37037037037037,
+              36.111111111111114
             ]
           },
           {
             "page": 11,
             "rect": [
-              5.787037037037037,
-              39.96913580246913,
-              94.21296296296296,
-              45.833333333333336
+              4.62962962962963,
+              38.888888888888886,
+              95.37037037037037,
+              46.91358024691358
             ]
           },
           {
-            "page": 29,
+            "page": 30,
             "rect": [
-              5.787037037037037,
-              48.30246913580247,
-              94.21296296296296,
-              54.166666666666664
+              4.62962962962963,
+              49.69135802469136,
+              95.37037037037037,
+              57.71604938271605
             ]
           },
           {
-            "page": 33,
+            "page": 37,
             "rect": [
-              5.787037037037037,
-              56.635802469135804,
-              94.21296296296296,
-              62.5
+              4.62962962962963,
+              60.49382716049383,
+              95.37037037037037,
+              68.51851851851852
             ]
           },
           {
-            "page": 41,
+            "page": 44,
             "rect": [
-              5.787037037037037,
-              64.96913580246914,
-              94.21296296296296,
-              70.83333333333333
+              4.62962962962963,
+              71.29629629629629,
+              95.37037037037037,
+              79.32098765432099
             ]
           }
         ]
       },
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/aa8c132035a46e73fb47ee14e05e371909799d64/techops-comic/volume-xiii-revised/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-corrected-20261110-c18407af-97f16edf/TechOps-Hero-Volume-XIII-The-Last-Launch-Revised.pdf"
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/a1171607d2d778da6957b45acd4acade21ce6e40/techops-comic/volume-xiii-revised/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiii-r-opening-6214ec50bd03/TechOps-Hero-XIII-Opening-Revised.pdf",
+      "mediaCommit": "a1171607d2d778da6957b45acd4acade21ce6e40",
+      "publisherRelease": "xiii-r-opening-6214ec50bd03",
+      "contentRevision": "xiii-r-opening-6214ec50bd03"
     },
     "xiv": {
       "id": "xiv",
@@ -829,9 +845,9 @@
       "title": "The System Is Healthy",
       "pageCount": 133,
       "revision": "corrected-97f16edf9df0",
-      "pdfFilename": "TechOps-Hero-Volume-XIV-The-System-Is-Healthy.pdf",
-      "pdfSha256": "97f16edf9df072863bb7af69d7b52e0ffee77fef6ace7e64936facff5cdcbfae",
-      "pdfBytes": 181907121,
+      "pdfFilename": "TechOps-Hero-XIV-Approved-Localized-Revision.pdf",
+      "pdfSha256": "331e7564cde361f1119e585b93674ce42aab7a6aad09c4a77bec1b7a2c99a479",
+      "pdfBytes": 231432304,
       "imagePath": "techops-comic/volume-xiv/",
       "width": 2160,
       "height": 3330,
@@ -917,8 +933,3781 @@
         }
       ],
       "links": {},
-      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/aa8c132035a46e73fb47ee14e05e371909799d64/techops-comic/volume-xiv/",
-      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-corrected-20261110-c18407af-97f16edf/TechOps-Hero-Volume-XIV-The-System-Is-Healthy.pdf"
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/7e75b409f84c0e817be3f74d45b5c18c3dbd14f9/techops-comic/volume-xiv/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-xiv-kali-331e7564cde3/TechOps-Hero-XIV-Approved-Localized-Revision.pdf",
+      "mediaCommit": "7e75b409f84c0e817be3f74d45b5c18c3dbd14f9",
+      "releaseTag": "techops-xiv-kali-331e7564cde3",
+      "publisherRelease": "xiv-kali-331e7564cde3",
+      "contentRevision": "xiv-kali-331e7564cde3"
+    },
+    "ixiv": {
+      "id": "ixiv",
+      "label": "Volumes I–XIV",
+      "title": "TechOps Hero: Volumes I–XIV",
+      "pageCount": 511,
+      "revision": "ixiv-chapter-one-20261206",
+      "width": 1800,
+      "height": 2700,
+      "sections": [
+        {
+          "start": 1,
+          "end": 4,
+          "label": "Guide",
+          "title": "Collection index and reader key",
+          "kind": "guide"
+        },
+        {
+          "start": 5,
+          "end": 54,
+          "label": "Chapter One",
+          "title": "Engineering the Human Connection",
+          "kind": "volume"
+        },
+        {
+          "start": 55,
+          "end": 89,
+          "label": "Vol. II",
+          "title": "The Vessel",
+          "kind": "volume"
+        },
+        {
+          "start": 90,
+          "end": 144,
+          "label": "Iona interlude",
+          "title": "Iona",
+          "kind": "volume"
+        },
+        {
+          "start": 145,
+          "end": 167,
+          "label": "Vol. III",
+          "title": "The Return Signal",
+          "kind": "volume"
+        },
+        {
+          "start": 168,
+          "end": 177,
+          "label": "Vol. IV",
+          "title": "The False Bearing",
+          "kind": "volume"
+        },
+        {
+          "start": 178,
+          "end": 221,
+          "label": "Vol. V",
+          "title": "The House That Didn’t Ask",
+          "kind": "volume"
+        },
+        {
+          "start": 222,
+          "end": 222,
+          "label": "Guide",
+          "title": "Later collection index",
+          "kind": "guide"
+        },
+        {
+          "start": 223,
+          "end": 235,
+          "label": "Vol. VI",
+          "title": "The Stolen Teaching",
+          "kind": "volume"
+        },
+        {
+          "start": 236,
+          "end": 248,
+          "label": "Vol. VII",
+          "title": "The Wanting Mind",
+          "kind": "volume"
+        },
+        {
+          "start": 249,
+          "end": 261,
+          "label": "Vol. VIII",
+          "title": "The Better Prison",
+          "kind": "volume"
+        },
+        {
+          "start": 262,
+          "end": 274,
+          "label": "Vol. IX",
+          "title": "The Name Before",
+          "kind": "volume"
+        },
+        {
+          "start": 275,
+          "end": 290,
+          "label": "Vol. X",
+          "title": "Evan's K",
+          "kind": "volume"
+        },
+        {
+          "start": 291,
+          "end": 292,
+          "label": "Guide",
+          "title": "XI-XII continuation cover and reader note",
+          "kind": "guide"
+        },
+        {
+          "start": 293,
+          "end": 305,
+          "label": "Vol. XI",
+          "title": "The Room He Returns To",
+          "kind": "volume"
+        },
+        {
+          "start": 306,
+          "end": 321,
+          "label": "Vol. XII",
+          "title": "What He Stays For",
+          "kind": "volume"
+        },
+        {
+          "start": 322,
+          "end": 373,
+          "label": "Vol. XIII",
+          "title": "The Last Launch",
+          "kind": "volume"
+        },
+        {
+          "start": 374,
+          "end": 506,
+          "label": "Vol. XIV",
+          "title": "The System Is Healthy",
+          "kind": "volume"
+        },
+        {
+          "start": 507,
+          "end": 511,
+          "label": "Vol. XIV coda",
+          "title": "Claudia at the door",
+          "kind": "coda"
+        }
+      ],
+      "scenes": [
+        {
+          "page": 1,
+          "title": "Title"
+        },
+        {
+          "page": 2,
+          "title": "Contents"
+        },
+        {
+          "page": 3,
+          "title": "Full collection index"
+        },
+        {
+          "page": 4,
+          "title": "Reader key"
+        },
+        {
+          "page": 5,
+          "title": "Chapter One • Engineering the Human Connection"
+        },
+        {
+          "page": 7,
+          "title": "Contents"
+        },
+        {
+          "page": 8,
+          "title": "A rhythm in Cell 118"
+        },
+        {
+          "page": 9,
+          "title": "The first encounter"
+        },
+        {
+          "page": 12,
+          "title": "The violinist"
+        },
+        {
+          "page": 13,
+          "title": "Friday at AeroTech"
+        },
+        {
+          "page": 14,
+          "title": "The yard"
+        },
+        {
+          "page": 16,
+          "title": "Blind bearings"
+        },
+        {
+          "page": 18,
+          "title": "MORNINGSTAR"
+        },
+        {
+          "page": 22,
+          "title": "The cutoff"
+        },
+        {
+          "page": 23,
+          "title": "The way in"
+        },
+        {
+          "page": 24,
+          "title": "Sector 4 crash"
+        },
+        {
+          "page": 26,
+          "title": "Through the vents"
+        },
+        {
+          "page": 28,
+          "title": "Cell 1984"
+        },
+        {
+          "page": 29,
+          "title": "An open hand"
+        },
+        {
+          "page": 31,
+          "title": "Warden NULL"
+        },
+        {
+          "page": 34,
+          "title": "Between the stars"
+        },
+        {
+          "page": 37,
+          "title": "Before the knock"
+        },
+        {
+          "page": 38,
+          "title": "Ground contact"
+        },
+        {
+          "page": 41,
+          "title": "A record with gaps"
+        },
+        {
+          "page": 46,
+          "title": "A name that stays"
+        },
+        {
+          "page": 47,
+          "title": "Watchdog"
+        },
+        {
+          "page": 49,
+          "title": "Three hard answers"
+        },
+        {
+          "page": 51,
+          "title": "The feed goes quiet"
+        },
+        {
+          "page": 53,
+          "title": "Return to the queue"
+        },
+        {
+          "page": 54,
+          "title": "The shipping label"
+        },
+        {
+          "page": 55,
+          "title": "Volume II / The Vessel"
+        },
+        {
+          "page": 90,
+          "title": "Iona / The World He Left Running / After Volume II"
+        },
+        {
+          "page": 145,
+          "title": "Volume III / The Return Signal"
+        },
+        {
+          "page": 152,
+          "title": "Iona / The archive choice"
+        },
+        {
+          "page": 168,
+          "title": "Volume IV / The False Bearing"
+        },
+        {
+          "page": 178,
+          "title": "Volume V / The House That Didn’t Ask"
+        },
+        {
+          "page": 222,
+          "title": "Later collection index"
+        },
+        {
+          "page": 223,
+          "title": "Volume VI / The Stolen Teaching"
+        },
+        {
+          "page": 236,
+          "title": "Volume VII / The Wanting Mind"
+        },
+        {
+          "page": 249,
+          "title": "Volume VIII / The Better Prison"
+        },
+        {
+          "page": 262,
+          "title": "Volume IX / The Name Before"
+        },
+        {
+          "page": 275,
+          "title": "Volume X / Evan's K"
+        },
+        {
+          "page": 291,
+          "title": "XI-XII continuation cover and reader note"
+        },
+        {
+          "page": 293,
+          "title": "Volume XI / The Room He Returns To / continuation"
+        },
+        {
+          "page": 294,
+          "title": "Chapter 21"
+        },
+        {
+          "page": 297,
+          "title": "Chapter 22"
+        },
+        {
+          "page": 300,
+          "title": "Chapter 23"
+        },
+        {
+          "page": 303,
+          "title": "Chapter 24"
+        },
+        {
+          "page": 306,
+          "title": "Volume XII / What He Stays For"
+        },
+        {
+          "page": 307,
+          "title": "Chapter 25"
+        },
+        {
+          "page": 310,
+          "title": "Chapter 26"
+        },
+        {
+          "page": 313,
+          "title": "Chapter 27"
+        },
+        {
+          "page": 316,
+          "title": "Chapter 28"
+        },
+        {
+          "page": 322,
+          "title": "Volume XIII / The Last Launch"
+        },
+        {
+          "page": 323,
+          "title": "Volume XIII contents"
+        },
+        {
+          "page": 324,
+          "title": "Before the count"
+        },
+        {
+          "page": 324,
+          "title": "29 / The count after"
+        },
+        {
+          "page": 327,
+          "title": "The count after"
+        },
+        {
+          "page": 328,
+          "title": "30 / What the station held"
+        },
+        {
+          "page": 332,
+          "title": "31 / The route they left"
+        },
+        {
+          "page": 334,
+          "title": "The empty stool"
+        },
+        {
+          "page": 336,
+          "title": "Three Thursdays"
+        },
+        {
+          "page": 348,
+          "title": "The two lines"
+        },
+        {
+          "page": 349,
+          "title": "Give them room"
+        },
+        {
+          "page": 350,
+          "title": "After the last report"
+        },
+        {
+          "page": 351,
+          "title": "32 / What survived the file"
+        },
+        {
+          "page": 355,
+          "title": "No one on the other end"
+        },
+        {
+          "page": 355,
+          "title": "33 / A table for four"
+        },
+        {
+          "page": 356,
+          "title": "Down"
+        },
+        {
+          "page": 357,
+          "title": "Someone to receive them"
+        },
+        {
+          "page": 365,
+          "title": "34 / The names we carry"
+        },
+        {
+          "page": 373,
+          "title": "Volume XIII / To be continued"
+        },
+        {
+          "page": 374,
+          "title": "Cover"
+        },
+        {
+          "page": 375,
+          "title": "Chapter 35 / No Incident Report for This"
+        },
+        {
+          "page": 375,
+          "title": "Page 01 / CH35-P01"
+        },
+        {
+          "page": 376,
+          "title": "Page 02 / CH35-P02"
+        },
+        {
+          "page": 377,
+          "title": "Page 03 / CH35-P03"
+        },
+        {
+          "page": 378,
+          "title": "Page 04 / CH35-P04"
+        },
+        {
+          "page": 379,
+          "title": "Page 05 / CH35-P05"
+        },
+        {
+          "page": 380,
+          "title": "Page 06 / CH35-P06"
+        },
+        {
+          "page": 381,
+          "title": "Page 07 / CH35-P07"
+        },
+        {
+          "page": 382,
+          "title": "Page 08 / CH35-P08"
+        },
+        {
+          "page": 383,
+          "title": "Page 09 / CH35-P09"
+        },
+        {
+          "page": 384,
+          "title": "Page 10 / CH35-P10"
+        },
+        {
+          "page": 385,
+          "title": "Page 11 / CH35-P11"
+        },
+        {
+          "page": 386,
+          "title": "Page 12 / CH35-P12"
+        },
+        {
+          "page": 387,
+          "title": "Page 13 / CH35-P13"
+        },
+        {
+          "page": 388,
+          "title": "Page 14 / CH35-P14"
+        },
+        {
+          "page": 389,
+          "title": "Page 15 / CH35-P15"
+        },
+        {
+          "page": 390,
+          "title": "Page 16 / CH35-P16"
+        },
+        {
+          "page": 391,
+          "title": "Page 17 / CH35-P17"
+        },
+        {
+          "page": 392,
+          "title": "Page 18 / CH35-P18"
+        },
+        {
+          "page": 393,
+          "title": "Page 19 / CH35-P19"
+        },
+        {
+          "page": 394,
+          "title": "Page 20 / CH35-P20"
+        },
+        {
+          "page": 395,
+          "title": "Page 21 / CH35-P21"
+        },
+        {
+          "page": 396,
+          "title": "Page 22 / CH35-P22"
+        },
+        {
+          "page": 397,
+          "title": "Chapter 36 / Recover by Policy"
+        },
+        {
+          "page": 397,
+          "title": "Page 01 / CH36-P01"
+        },
+        {
+          "page": 398,
+          "title": "Page 02 / CH36-P02"
+        },
+        {
+          "page": 399,
+          "title": "Page 03 / CH36-P03"
+        },
+        {
+          "page": 400,
+          "title": "Page 04 / CH36-P04"
+        },
+        {
+          "page": 401,
+          "title": "Page 05 / CH36-P05"
+        },
+        {
+          "page": 402,
+          "title": "Page 06 / CH36-P06"
+        },
+        {
+          "page": 403,
+          "title": "Page 07 / CH36-P07"
+        },
+        {
+          "page": 404,
+          "title": "Page 08 / CH36-P08"
+        },
+        {
+          "page": 405,
+          "title": "Page 09 / CH36-P09"
+        },
+        {
+          "page": 406,
+          "title": "Page 10 / CH36-P10"
+        },
+        {
+          "page": 407,
+          "title": "Page 11 / CH36-P11"
+        },
+        {
+          "page": 408,
+          "title": "Page 12 / CH36-P12"
+        },
+        {
+          "page": 409,
+          "title": "Page 13 / CH36-P13"
+        },
+        {
+          "page": 410,
+          "title": "Page 14 / CH36-P14"
+        },
+        {
+          "page": 411,
+          "title": "Page 15 / CH36-P15"
+        },
+        {
+          "page": 412,
+          "title": "Page 16 / CH36-P16"
+        },
+        {
+          "page": 413,
+          "title": "Page 17 / CH36-P17"
+        },
+        {
+          "page": 414,
+          "title": "Page 18 / CH36-P18"
+        },
+        {
+          "page": 415,
+          "title": "Page 19 / CH36-P19"
+        },
+        {
+          "page": 416,
+          "title": "Page 20 / CH36-P20"
+        },
+        {
+          "page": 417,
+          "title": "Page 21 / CH36-P21"
+        },
+        {
+          "page": 418,
+          "title": "Page 22 / CH36-P22"
+        },
+        {
+          "page": 419,
+          "title": "Chapter 37 / The Approval Chain"
+        },
+        {
+          "page": 419,
+          "title": "Page 01 / CH37-P01"
+        },
+        {
+          "page": 420,
+          "title": "Page 02 / CH37-P02"
+        },
+        {
+          "page": 421,
+          "title": "Page 03 / CH37-P03"
+        },
+        {
+          "page": 422,
+          "title": "Page 04 / CH37-P04"
+        },
+        {
+          "page": 423,
+          "title": "Page 05 / CH37-P05"
+        },
+        {
+          "page": 424,
+          "title": "Page 06 / CH37-P06"
+        },
+        {
+          "page": 425,
+          "title": "Page 07 / CH37-P07"
+        },
+        {
+          "page": 426,
+          "title": "Page 08 / CH37-P08"
+        },
+        {
+          "page": 427,
+          "title": "Page 09 / CH37-P09"
+        },
+        {
+          "page": 428,
+          "title": "Page 10 / CH37-P10"
+        },
+        {
+          "page": 429,
+          "title": "Page 11 / CH37-P11"
+        },
+        {
+          "page": 430,
+          "title": "Page 12 / CH37-P12"
+        },
+        {
+          "page": 431,
+          "title": "Page 13 / CH37-P13"
+        },
+        {
+          "page": 432,
+          "title": "Page 14 / CH37-P14"
+        },
+        {
+          "page": 433,
+          "title": "Page 15 / CH37-P15"
+        },
+        {
+          "page": 434,
+          "title": "Page 16 / CH37-P16"
+        },
+        {
+          "page": 435,
+          "title": "Page 17 / CH37-P17"
+        },
+        {
+          "page": 436,
+          "title": "Page 18 / CH37-P18"
+        },
+        {
+          "page": 437,
+          "title": "Page 19 / CH37-P19"
+        },
+        {
+          "page": 438,
+          "title": "Page 20 / CH37-P20"
+        },
+        {
+          "page": 439,
+          "title": "Page 21 / CH37-P21"
+        },
+        {
+          "page": 440,
+          "title": "Page 22 / CH37-P22"
+        },
+        {
+          "page": 441,
+          "title": "Chapter 38 / A Clean Life"
+        },
+        {
+          "page": 441,
+          "title": "Page 01 / CH38-P01"
+        },
+        {
+          "page": 442,
+          "title": "Page 02 / CH38-P02"
+        },
+        {
+          "page": 443,
+          "title": "Page 03 / CH38-P03"
+        },
+        {
+          "page": 444,
+          "title": "Page 04 / CH38-P04"
+        },
+        {
+          "page": 445,
+          "title": "Page 05 / CH38-P05"
+        },
+        {
+          "page": 446,
+          "title": "Page 06 / CH38-P06"
+        },
+        {
+          "page": 447,
+          "title": "Page 07 / CH38-P07"
+        },
+        {
+          "page": 448,
+          "title": "Page 08 / CH38-P08"
+        },
+        {
+          "page": 449,
+          "title": "Page 09 / CH38-P09"
+        },
+        {
+          "page": 450,
+          "title": "Page 10 / CH38-P10"
+        },
+        {
+          "page": 451,
+          "title": "Page 11 / CH38-P11"
+        },
+        {
+          "page": 452,
+          "title": "Page 12 / CH38-P12"
+        },
+        {
+          "page": 453,
+          "title": "Page 13 / CH38-P13"
+        },
+        {
+          "page": 454,
+          "title": "Page 14 / CH38-P14"
+        },
+        {
+          "page": 455,
+          "title": "Page 15 / CH38-P15"
+        },
+        {
+          "page": 456,
+          "title": "Page 16 / CH38-P16"
+        },
+        {
+          "page": 457,
+          "title": "Page 17 / CH38-P17"
+        },
+        {
+          "page": 458,
+          "title": "Page 18 / CH38-P18"
+        },
+        {
+          "page": 459,
+          "title": "Page 19 / CH38-P19"
+        },
+        {
+          "page": 460,
+          "title": "Page 20 / CH38-P20"
+        },
+        {
+          "page": 461,
+          "title": "Page 21 / CH38-P21"
+        },
+        {
+          "page": 462,
+          "title": "Page 22 / CH38-P22"
+        },
+        {
+          "page": 463,
+          "title": "Chapter 39 / What You Can Prove"
+        },
+        {
+          "page": 463,
+          "title": "Page 01 / CH39-P01"
+        },
+        {
+          "page": 464,
+          "title": "Page 02 / CH39-P02"
+        },
+        {
+          "page": 465,
+          "title": "Page 03 / CH39-P03"
+        },
+        {
+          "page": 466,
+          "title": "Page 04 / CH39-P04"
+        },
+        {
+          "page": 467,
+          "title": "Page 05 / CH39-P05"
+        },
+        {
+          "page": 468,
+          "title": "Page 06 / CH39-P06"
+        },
+        {
+          "page": 469,
+          "title": "Page 07 / CH39-P07"
+        },
+        {
+          "page": 470,
+          "title": "Page 08 / CH39-P08"
+        },
+        {
+          "page": 471,
+          "title": "Page 09 / CH39-P09"
+        },
+        {
+          "page": 472,
+          "title": "Page 10 / CH39-P10"
+        },
+        {
+          "page": 473,
+          "title": "Page 11 / CH39-P11"
+        },
+        {
+          "page": 474,
+          "title": "Page 12 / CH39-P12"
+        },
+        {
+          "page": 475,
+          "title": "Page 13 / CH39-P13"
+        },
+        {
+          "page": 476,
+          "title": "Page 14 / CH39-P14"
+        },
+        {
+          "page": 477,
+          "title": "Page 15 / CH39-P15"
+        },
+        {
+          "page": 478,
+          "title": "Page 16 / CH39-P16"
+        },
+        {
+          "page": 479,
+          "title": "Page 17 / CH39-P17"
+        },
+        {
+          "page": 480,
+          "title": "Page 18 / CH39-P18"
+        },
+        {
+          "page": 481,
+          "title": "Page 19 / CH39-P19"
+        },
+        {
+          "page": 482,
+          "title": "Page 20 / CH39-P20"
+        },
+        {
+          "page": 483,
+          "title": "Page 21 / CH39-P21"
+        },
+        {
+          "page": 484,
+          "title": "Page 22 / CH39-P22"
+        },
+        {
+          "page": 485,
+          "title": "Chapter 40 / The System Is Healthy"
+        },
+        {
+          "page": 485,
+          "title": "Page 01 / CH40-P01"
+        },
+        {
+          "page": 486,
+          "title": "Page 02 / CH40-P02"
+        },
+        {
+          "page": 487,
+          "title": "Page 03 / CH40-P03"
+        },
+        {
+          "page": 488,
+          "title": "Page 04 / CH40-P04"
+        },
+        {
+          "page": 489,
+          "title": "Page 05 / CH40-P05"
+        },
+        {
+          "page": 490,
+          "title": "Page 06 / CH40-P06"
+        },
+        {
+          "page": 491,
+          "title": "Page 07 / CH40-P07"
+        },
+        {
+          "page": 492,
+          "title": "Page 08 / CH40-P08"
+        },
+        {
+          "page": 493,
+          "title": "Page 09 / CH40-P09"
+        },
+        {
+          "page": 494,
+          "title": "Page 10 / CH40-P10"
+        },
+        {
+          "page": 495,
+          "title": "Page 11 / CH40-P11"
+        },
+        {
+          "page": 496,
+          "title": "Page 12 / CH40-P12"
+        },
+        {
+          "page": 497,
+          "title": "Page 13 / CH40-P13"
+        },
+        {
+          "page": 498,
+          "title": "Page 14 / CH40-P14"
+        },
+        {
+          "page": 499,
+          "title": "Page 15 / CH40-P15"
+        },
+        {
+          "page": 500,
+          "title": "Page 16 / CH40-P16"
+        },
+        {
+          "page": 501,
+          "title": "Page 17 / CH40-P17"
+        },
+        {
+          "page": 502,
+          "title": "Page 18 / CH40-P18"
+        },
+        {
+          "page": 503,
+          "title": "Page 19 / CH40-P19"
+        },
+        {
+          "page": 504,
+          "title": "Page 20 / CH40-P20"
+        },
+        {
+          "page": 505,
+          "title": "Page 21 / CH40-P21"
+        },
+        {
+          "page": 506,
+          "title": "Page 22 / CH40-P22"
+        },
+        {
+          "page": 507,
+          "title": "Volume XIV coda / Claudia at the door"
+        },
+        {
+          "page": 511,
+          "title": "To be continued"
+        }
+      ],
+      "links": {
+        "2": [
+          {
+            "page": 5,
+            "rect": [
+              6.666666666666667,
+              13.055555555555555,
+              93.33333333333333,
+              17.083333333333332
+            ]
+          },
+          {
+            "page": 55,
+            "rect": [
+              6.666666666666667,
+              17.77777777777778,
+              93.33333333333333,
+              21.805555555555557
+            ]
+          },
+          {
+            "page": 90,
+            "rect": [
+              6.666666666666667,
+              22.5,
+              93.33333333333333,
+              26.52777777777778
+            ]
+          },
+          {
+            "page": 145,
+            "rect": [
+              6.666666666666667,
+              27.22222222222222,
+              93.33333333333333,
+              31.25
+            ]
+          },
+          {
+            "page": 168,
+            "rect": [
+              6.666666666666667,
+              31.944444444444443,
+              93.33333333333333,
+              35.97222222222222
+            ]
+          },
+          {
+            "page": 178,
+            "rect": [
+              6.666666666666667,
+              36.666666666666664,
+              93.33333333333333,
+              40.69444444444444
+            ]
+          },
+          {
+            "page": 223,
+            "rect": [
+              6.666666666666667,
+              41.388888888888886,
+              93.33333333333333,
+              45.416666666666664
+            ]
+          },
+          {
+            "page": 236,
+            "rect": [
+              6.666666666666667,
+              46.111111111111114,
+              93.33333333333333,
+              50.138888888888886
+            ]
+          },
+          {
+            "page": 249,
+            "rect": [
+              6.666666666666667,
+              50.833333333333336,
+              93.33333333333333,
+              54.861111111111114
+            ]
+          },
+          {
+            "page": 262,
+            "rect": [
+              6.666666666666667,
+              55.55555555555556,
+              93.33333333333333,
+              59.583333333333336
+            ]
+          },
+          {
+            "page": 275,
+            "rect": [
+              6.666666666666667,
+              60.27777777777778,
+              93.33333333333333,
+              64.30555555555556
+            ]
+          },
+          {
+            "page": 293,
+            "rect": [
+              6.666666666666667,
+              65.0,
+              93.33333333333333,
+              69.02777777777777
+            ]
+          },
+          {
+            "page": 306,
+            "rect": [
+              6.666666666666667,
+              69.72222222222223,
+              93.33333333333333,
+              73.75
+            ]
+          },
+          {
+            "page": 322,
+            "rect": [
+              6.666666666666667,
+              74.44444444444444,
+              93.33333333333333,
+              78.47222222222223
+            ]
+          },
+          {
+            "page": 374,
+            "rect": [
+              6.666666666666667,
+              79.16666666666667,
+              93.33333333333333,
+              83.19444444444444
+            ]
+          },
+          {
+            "page": 507,
+            "rect": [
+              6.666666666666667,
+              83.88888888888889,
+              93.33333333333333,
+              87.91666666666667
+            ]
+          }
+        ],
+        "3": [
+          {
+            "page": 5,
+            "rect": [
+              5.324074074074074,
+              17.901234567901234,
+              94.21296296296296,
+              22.376543209876544
+            ]
+          },
+          {
+            "page": 55,
+            "rect": [
+              5.324074074074074,
+              22.685185185185187,
+              94.21296296296296,
+              27.160493827160494
+            ]
+          },
+          {
+            "page": 90,
+            "rect": [
+              5.324074074074074,
+              27.469135802469136,
+              94.21296296296296,
+              31.944444444444443
+            ]
+          },
+          {
+            "page": 145,
+            "rect": [
+              5.324074074074074,
+              32.25308641975309,
+              94.21296296296296,
+              36.72839506172839
+            ]
+          },
+          {
+            "page": 168,
+            "rect": [
+              5.324074074074074,
+              37.03703703703704,
+              94.21296296296296,
+              41.51234567901235
+            ]
+          },
+          {
+            "page": 178,
+            "rect": [
+              5.324074074074074,
+              41.82098765432099,
+              94.21296296296296,
+              46.2962962962963
+            ]
+          },
+          {
+            "page": 223,
+            "rect": [
+              5.324074074074074,
+              46.60493827160494,
+              94.21296296296296,
+              51.08024691358025
+            ]
+          },
+          {
+            "page": 236,
+            "rect": [
+              5.324074074074074,
+              51.388888888888886,
+              94.21296296296296,
+              55.864197530864196
+            ]
+          },
+          {
+            "page": 249,
+            "rect": [
+              5.324074074074074,
+              56.17283950617284,
+              94.21296296296296,
+              60.648148148148145
+            ]
+          },
+          {
+            "page": 262,
+            "rect": [
+              5.324074074074074,
+              60.95679012345679,
+              94.21296296296296,
+              65.4320987654321
+            ]
+          },
+          {
+            "page": 275,
+            "rect": [
+              5.324074074074074,
+              65.74074074074075,
+              94.21296296296296,
+              70.21604938271605
+            ]
+          },
+          {
+            "page": 293,
+            "rect": [
+              5.324074074074074,
+              70.5246913580247,
+              94.21296296296296,
+              75.0
+            ]
+          },
+          {
+            "page": 306,
+            "rect": [
+              5.324074074074074,
+              75.30864197530865,
+              94.21296296296296,
+              79.78395061728395
+            ]
+          }
+        ],
+        "4": [
+          {
+            "page": 5,
+            "rect": [
+              6.481481481481482,
+              18.82716049382716,
+              49.074074074074076,
+              26.080246913580247
+            ]
+          },
+          {
+            "page": 55,
+            "rect": [
+              50.925925925925924,
+              18.82716049382716,
+              93.51851851851852,
+              26.080246913580247
+            ]
+          },
+          {
+            "page": 90,
+            "rect": [
+              6.481481481481482,
+              27.314814814814813,
+              49.074074074074076,
+              34.5679012345679
+            ]
+          },
+          {
+            "page": 145,
+            "rect": [
+              50.925925925925924,
+              27.314814814814813,
+              93.51851851851852,
+              34.5679012345679
+            ]
+          },
+          {
+            "page": 168,
+            "rect": [
+              6.481481481481482,
+              35.80246913580247,
+              49.074074074074076,
+              43.05555555555556
+            ]
+          },
+          {
+            "page": 178,
+            "rect": [
+              50.925925925925924,
+              35.80246913580247,
+              93.51851851851852,
+              43.05555555555556
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              6.481481481481482,
+              44.29012345679013,
+              49.074074074074076,
+              51.54320987654321
+            ]
+          }
+        ],
+        "7": [
+          {
+            "page": 8,
+            "rect": [
+              4.166666666666667,
+              24.461206896551722,
+              48.166666666666664,
+              28.771551724137932
+            ]
+          },
+          {
+            "page": 9,
+            "rect": [
+              4.166666666666667,
+              29.63362068965517,
+              48.166666666666664,
+              33.94396551724138
+            ]
+          },
+          {
+            "page": 12,
+            "rect": [
+              4.166666666666667,
+              34.80603448275862,
+              48.166666666666664,
+              39.116379310344826
+            ]
+          },
+          {
+            "page": 13,
+            "rect": [
+              4.166666666666667,
+              39.97844827586207,
+              48.166666666666664,
+              44.28879310344828
+            ]
+          },
+          {
+            "page": 14,
+            "rect": [
+              4.166666666666667,
+              45.150862068965516,
+              48.166666666666664,
+              49.46120689655172
+            ]
+          },
+          {
+            "page": 16,
+            "rect": [
+              4.166666666666667,
+              50.32327586206897,
+              48.166666666666664,
+              54.633620689655174
+            ]
+          },
+          {
+            "page": 18,
+            "rect": [
+              4.166666666666667,
+              55.49568965517241,
+              48.166666666666664,
+              59.80603448275862
+            ]
+          },
+          {
+            "page": 22,
+            "rect": [
+              4.166666666666667,
+              60.668103448275865,
+              48.166666666666664,
+              64.97844827586206
+            ]
+          },
+          {
+            "page": 23,
+            "rect": [
+              4.166666666666667,
+              65.84051724137932,
+              48.166666666666664,
+              70.15086206896552
+            ]
+          },
+          {
+            "page": 24,
+            "rect": [
+              4.166666666666667,
+              71.01293103448276,
+              48.166666666666664,
+              75.32327586206897
+            ]
+          },
+          {
+            "page": 26,
+            "rect": [
+              4.166666666666667,
+              76.1853448275862,
+              48.166666666666664,
+              80.49568965517241
+            ]
+          },
+          {
+            "page": 28,
+            "rect": [
+              4.166666666666667,
+              81.35775862068965,
+              48.166666666666664,
+              85.66810344827586
+            ]
+          },
+          {
+            "page": 29,
+            "rect": [
+              50.833333333333336,
+              24.461206896551722,
+              94.83333333333333,
+              28.771551724137932
+            ]
+          },
+          {
+            "page": 31,
+            "rect": [
+              50.833333333333336,
+              29.63362068965517,
+              94.83333333333333,
+              33.94396551724138
+            ]
+          },
+          {
+            "page": 34,
+            "rect": [
+              50.833333333333336,
+              34.80603448275862,
+              94.83333333333333,
+              39.116379310344826
+            ]
+          },
+          {
+            "page": 37,
+            "rect": [
+              50.833333333333336,
+              39.97844827586207,
+              94.83333333333333,
+              44.28879310344828
+            ]
+          },
+          {
+            "page": 38,
+            "rect": [
+              50.833333333333336,
+              45.150862068965516,
+              94.83333333333333,
+              49.46120689655172
+            ]
+          },
+          {
+            "page": 41,
+            "rect": [
+              50.833333333333336,
+              50.32327586206897,
+              94.83333333333333,
+              54.633620689655174
+            ]
+          },
+          {
+            "page": 46,
+            "rect": [
+              50.833333333333336,
+              55.49568965517241,
+              94.83333333333333,
+              59.80603448275862
+            ]
+          },
+          {
+            "page": 47,
+            "rect": [
+              50.833333333333336,
+              60.668103448275865,
+              94.83333333333333,
+              64.97844827586206
+            ]
+          },
+          {
+            "page": 49,
+            "rect": [
+              50.833333333333336,
+              65.84051724137932,
+              94.83333333333333,
+              70.15086206896552
+            ]
+          },
+          {
+            "page": 51,
+            "rect": [
+              50.833333333333336,
+              71.01293103448276,
+              94.83333333333333,
+              75.32327586206897
+            ]
+          },
+          {
+            "page": 53,
+            "rect": [
+              50.833333333333336,
+              76.1853448275862,
+              94.83333333333333,
+              80.49568965517241
+            ]
+          },
+          {
+            "page": 54,
+            "rect": [
+              50.833333333333336,
+              81.35775862068965,
+              94.83333333333333,
+              85.66810344827586
+            ]
+          }
+        ],
+        "89": [
+          {
+            "page": 90,
+            "rect": [
+              18.51851851851852,
+              95.67901234567901,
+              81.48148148148148,
+              99.07407407407408
+            ]
+          }
+        ],
+        "144": [
+          {
+            "page": 145,
+            "rect": [
+              2.5462962962962963,
+              96.91358024691358,
+              86.3425925925926,
+              99.53703703703704
+            ]
+          }
+        ],
+        "217": [
+          {
+            "page": 223,
+            "rect": [
+              5.324074074074074,
+              87.5,
+              50.46296296296296,
+              95.06172839506173
+            ]
+          }
+        ],
+        "222": [
+          {
+            "page": 223,
+            "rect": [
+              6.481481481481482,
+              19.753086419753085,
+              49.074074074074076,
+              27.006172839506174
+            ]
+          },
+          {
+            "page": 236,
+            "rect": [
+              50.925925925925924,
+              19.753086419753085,
+              93.51851851851852,
+              27.006172839506174
+            ]
+          },
+          {
+            "page": 249,
+            "rect": [
+              6.481481481481482,
+              28.549382716049383,
+              49.074074074074076,
+              35.80246913580247
+            ]
+          },
+          {
+            "page": 262,
+            "rect": [
+              50.925925925925924,
+              28.549382716049383,
+              93.51851851851852,
+              35.80246913580247
+            ]
+          },
+          {
+            "page": 275,
+            "rect": [
+              6.481481481481482,
+              37.34567901234568,
+              49.074074074074076,
+              44.598765432098766
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              50.925925925925924,
+              37.34567901234568,
+              93.51851851851852,
+              44.598765432098766
+            ]
+          }
+        ],
+        "292": [
+          {
+            "page": 293,
+            "rect": [
+              5.787037037037037,
+              21.91358024691358,
+              93.75,
+              33.02469135802469
+            ]
+          },
+          {
+            "page": 306,
+            "rect": [
+              5.787037037037037,
+              39.660493827160494,
+              93.75,
+              50.77160493827161
+            ]
+          }
+        ],
+        "323": [
+          {
+            "page": 325,
+            "rect": [
+              4.62962962962963,
+              17.28395061728395,
+              95.37037037037037,
+              25.308641975308642
+            ]
+          },
+          {
+            "page": 328,
+            "rect": [
+              4.62962962962963,
+              28.08641975308642,
+              95.37037037037037,
+              36.111111111111114
+            ]
+          },
+          {
+            "page": 332,
+            "rect": [
+              4.62962962962963,
+              38.888888888888886,
+              95.37037037037037,
+              46.91358024691358
+            ]
+          },
+          {
+            "page": 351,
+            "rect": [
+              4.62962962962963,
+              49.69135802469136,
+              95.37037037037037,
+              57.71604938271605
+            ]
+          },
+          {
+            "page": 358,
+            "rect": [
+              4.62962962962963,
+              60.49382716049383,
+              95.37037037037037,
+              68.51851851851852
+            ]
+          },
+          {
+            "page": 365,
+            "rect": [
+              4.62962962962963,
+              71.29629629629629,
+              95.37037037037037,
+              79.32098765432099
+            ]
+          }
+        ]
+      },
+      "pageDimensions": {
+        "1": [
+          1800,
+          2700
+        ],
+        "2": [
+          1800,
+          2700
+        ],
+        "3": [
+          1800,
+          2700
+        ],
+        "4": [
+          1800,
+          2700
+        ],
+        "5": [
+          1800,
+          2784
+        ],
+        "6": [
+          1800,
+          2784
+        ],
+        "7": [
+          1800,
+          2784
+        ],
+        "8": [
+          1800,
+          2784
+        ],
+        "9": [
+          1800,
+          2784
+        ],
+        "10": [
+          1800,
+          2784
+        ],
+        "11": [
+          1800,
+          2784
+        ],
+        "12": [
+          1800,
+          2784
+        ],
+        "13": [
+          1800,
+          2784
+        ],
+        "14": [
+          1800,
+          2784
+        ],
+        "15": [
+          1800,
+          2784
+        ],
+        "16": [
+          1800,
+          2784
+        ],
+        "17": [
+          1800,
+          2784
+        ],
+        "18": [
+          1800,
+          2784
+        ],
+        "19": [
+          1800,
+          2784
+        ],
+        "20": [
+          1800,
+          2784
+        ],
+        "21": [
+          1800,
+          2784
+        ],
+        "22": [
+          1800,
+          2784
+        ],
+        "23": [
+          1800,
+          2784
+        ],
+        "24": [
+          1800,
+          2784
+        ],
+        "25": [
+          1800,
+          2784
+        ],
+        "26": [
+          1800,
+          2784
+        ],
+        "27": [
+          1800,
+          2784
+        ],
+        "28": [
+          1800,
+          2784
+        ],
+        "29": [
+          1800,
+          2784
+        ],
+        "30": [
+          1800,
+          2784
+        ],
+        "31": [
+          1800,
+          2784
+        ],
+        "32": [
+          1800,
+          2784
+        ],
+        "33": [
+          1800,
+          2784
+        ],
+        "34": [
+          1800,
+          2784
+        ],
+        "35": [
+          1800,
+          2784
+        ],
+        "36": [
+          1800,
+          2784
+        ],
+        "37": [
+          1800,
+          2784
+        ],
+        "38": [
+          1800,
+          2784
+        ],
+        "39": [
+          1800,
+          2784
+        ],
+        "40": [
+          1800,
+          2784
+        ],
+        "41": [
+          1800,
+          2784
+        ],
+        "42": [
+          1800,
+          2784
+        ],
+        "43": [
+          1800,
+          2784
+        ],
+        "44": [
+          1800,
+          2784
+        ],
+        "45": [
+          1800,
+          2784
+        ],
+        "46": [
+          1800,
+          2784
+        ],
+        "47": [
+          1800,
+          2784
+        ],
+        "48": [
+          1800,
+          2784
+        ],
+        "49": [
+          1800,
+          2784
+        ],
+        "50": [
+          1800,
+          2784
+        ],
+        "51": [
+          1800,
+          2784
+        ],
+        "52": [
+          1800,
+          2784
+        ],
+        "53": [
+          1800,
+          2784
+        ],
+        "54": [
+          1800,
+          2784
+        ],
+        "55": [
+          1800,
+          2700
+        ],
+        "56": [
+          1800,
+          2700
+        ],
+        "57": [
+          1800,
+          2700
+        ],
+        "58": [
+          1800,
+          2700
+        ],
+        "59": [
+          1800,
+          2700
+        ],
+        "60": [
+          1800,
+          2700
+        ],
+        "61": [
+          1800,
+          2700
+        ],
+        "62": [
+          1800,
+          2700
+        ],
+        "63": [
+          1800,
+          2700
+        ],
+        "64": [
+          1800,
+          2700
+        ],
+        "65": [
+          1800,
+          2700
+        ],
+        "66": [
+          1800,
+          2700
+        ],
+        "67": [
+          1800,
+          2700
+        ],
+        "68": [
+          1800,
+          2700
+        ],
+        "69": [
+          1800,
+          2700
+        ],
+        "70": [
+          1800,
+          2700
+        ],
+        "71": [
+          1800,
+          2700
+        ],
+        "72": [
+          1800,
+          2700
+        ],
+        "73": [
+          1800,
+          2700
+        ],
+        "74": [
+          1800,
+          2700
+        ],
+        "75": [
+          1800,
+          2700
+        ],
+        "76": [
+          1800,
+          2700
+        ],
+        "77": [
+          1800,
+          2700
+        ],
+        "78": [
+          1800,
+          2700
+        ],
+        "79": [
+          1800,
+          2700
+        ],
+        "80": [
+          1800,
+          2700
+        ],
+        "81": [
+          1800,
+          2700
+        ],
+        "82": [
+          1800,
+          2700
+        ],
+        "83": [
+          1800,
+          2700
+        ],
+        "84": [
+          1800,
+          2700
+        ],
+        "85": [
+          1800,
+          2700
+        ],
+        "86": [
+          1800,
+          2700
+        ],
+        "87": [
+          1800,
+          2700
+        ],
+        "88": [
+          1800,
+          2700
+        ],
+        "89": [
+          1800,
+          2700
+        ],
+        "90": [
+          1800,
+          2700
+        ],
+        "91": [
+          1800,
+          2700
+        ],
+        "92": [
+          1800,
+          2700
+        ],
+        "93": [
+          1800,
+          2700
+        ],
+        "94": [
+          1800,
+          2700
+        ],
+        "95": [
+          1800,
+          2700
+        ],
+        "96": [
+          1800,
+          2700
+        ],
+        "97": [
+          1800,
+          2700
+        ],
+        "98": [
+          1800,
+          2700
+        ],
+        "99": [
+          1800,
+          2700
+        ],
+        "100": [
+          1800,
+          2700
+        ],
+        "101": [
+          1800,
+          2700
+        ],
+        "102": [
+          1800,
+          2700
+        ],
+        "103": [
+          1800,
+          2700
+        ],
+        "104": [
+          1800,
+          2700
+        ],
+        "105": [
+          1800,
+          2700
+        ],
+        "106": [
+          1800,
+          2700
+        ],
+        "107": [
+          1800,
+          2700
+        ],
+        "108": [
+          1800,
+          2700
+        ],
+        "109": [
+          1800,
+          2700
+        ],
+        "110": [
+          1800,
+          2700
+        ],
+        "111": [
+          1800,
+          2700
+        ],
+        "112": [
+          1800,
+          2700
+        ],
+        "113": [
+          1800,
+          2700
+        ],
+        "114": [
+          1800,
+          2700
+        ],
+        "115": [
+          1800,
+          2700
+        ],
+        "116": [
+          1800,
+          2700
+        ],
+        "117": [
+          1800,
+          2700
+        ],
+        "118": [
+          1800,
+          2700
+        ],
+        "119": [
+          1800,
+          2700
+        ],
+        "120": [
+          1800,
+          2700
+        ],
+        "121": [
+          1800,
+          2700
+        ],
+        "122": [
+          1800,
+          2700
+        ],
+        "123": [
+          1800,
+          2700
+        ],
+        "124": [
+          1800,
+          2700
+        ],
+        "125": [
+          1800,
+          2700
+        ],
+        "126": [
+          1800,
+          2700
+        ],
+        "127": [
+          1800,
+          2700
+        ],
+        "128": [
+          1800,
+          2700
+        ],
+        "129": [
+          1800,
+          2700
+        ],
+        "130": [
+          1800,
+          2700
+        ],
+        "131": [
+          1800,
+          2700
+        ],
+        "132": [
+          1800,
+          2700
+        ],
+        "133": [
+          1800,
+          2700
+        ],
+        "134": [
+          1800,
+          2700
+        ],
+        "135": [
+          1800,
+          2700
+        ],
+        "136": [
+          1800,
+          2700
+        ],
+        "137": [
+          1800,
+          2700
+        ],
+        "138": [
+          1800,
+          2700
+        ],
+        "139": [
+          1800,
+          2700
+        ],
+        "140": [
+          1800,
+          2700
+        ],
+        "141": [
+          1800,
+          2700
+        ],
+        "142": [
+          1800,
+          2700
+        ],
+        "143": [
+          1800,
+          2700
+        ],
+        "144": [
+          1800,
+          2700
+        ],
+        "145": [
+          1800,
+          2700
+        ],
+        "146": [
+          1800,
+          2700
+        ],
+        "147": [
+          1800,
+          2700
+        ],
+        "148": [
+          1800,
+          2700
+        ],
+        "149": [
+          1800,
+          2700
+        ],
+        "150": [
+          1800,
+          2700
+        ],
+        "151": [
+          1800,
+          2700
+        ],
+        "152": [
+          1800,
+          2700
+        ],
+        "153": [
+          1800,
+          2700
+        ],
+        "154": [
+          1800,
+          2700
+        ],
+        "155": [
+          1800,
+          2700
+        ],
+        "156": [
+          1800,
+          2700
+        ],
+        "157": [
+          1800,
+          2700
+        ],
+        "158": [
+          1800,
+          2700
+        ],
+        "159": [
+          1800,
+          2700
+        ],
+        "160": [
+          1800,
+          2700
+        ],
+        "161": [
+          1800,
+          2700
+        ],
+        "162": [
+          1800,
+          2700
+        ],
+        "163": [
+          1800,
+          2700
+        ],
+        "164": [
+          1800,
+          2700
+        ],
+        "165": [
+          1800,
+          2700
+        ],
+        "166": [
+          1800,
+          2700
+        ],
+        "167": [
+          1800,
+          2700
+        ],
+        "168": [
+          1800,
+          2700
+        ],
+        "169": [
+          1800,
+          2700
+        ],
+        "170": [
+          1800,
+          2700
+        ],
+        "171": [
+          1800,
+          2700
+        ],
+        "172": [
+          1800,
+          2700
+        ],
+        "173": [
+          1800,
+          2700
+        ],
+        "174": [
+          1800,
+          2700
+        ],
+        "175": [
+          1800,
+          2700
+        ],
+        "176": [
+          1800,
+          2700
+        ],
+        "177": [
+          1800,
+          2700
+        ],
+        "178": [
+          1800,
+          2700
+        ],
+        "179": [
+          1800,
+          2700
+        ],
+        "180": [
+          1800,
+          2700
+        ],
+        "181": [
+          1800,
+          2700
+        ],
+        "182": [
+          1800,
+          2700
+        ],
+        "183": [
+          1800,
+          2700
+        ],
+        "184": [
+          1800,
+          2700
+        ],
+        "185": [
+          1800,
+          2700
+        ],
+        "186": [
+          1800,
+          2700
+        ],
+        "187": [
+          1800,
+          2700
+        ],
+        "188": [
+          1800,
+          2700
+        ],
+        "189": [
+          1800,
+          2700
+        ],
+        "190": [
+          1800,
+          2700
+        ],
+        "191": [
+          1800,
+          2700
+        ],
+        "192": [
+          1800,
+          2700
+        ],
+        "193": [
+          1800,
+          2700
+        ],
+        "194": [
+          1800,
+          2700
+        ],
+        "195": [
+          1800,
+          2700
+        ],
+        "196": [
+          1800,
+          2700
+        ],
+        "197": [
+          1800,
+          2700
+        ],
+        "198": [
+          1800,
+          2700
+        ],
+        "199": [
+          1800,
+          2700
+        ],
+        "200": [
+          1800,
+          2700
+        ],
+        "201": [
+          1800,
+          2700
+        ],
+        "202": [
+          1800,
+          2700
+        ],
+        "203": [
+          1800,
+          2700
+        ],
+        "204": [
+          1800,
+          2700
+        ],
+        "205": [
+          1800,
+          2700
+        ],
+        "206": [
+          1800,
+          2700
+        ],
+        "207": [
+          1800,
+          2700
+        ],
+        "208": [
+          1800,
+          2700
+        ],
+        "209": [
+          1800,
+          2700
+        ],
+        "210": [
+          1800,
+          2700
+        ],
+        "211": [
+          1800,
+          2700
+        ],
+        "212": [
+          1800,
+          2700
+        ],
+        "213": [
+          1800,
+          2700
+        ],
+        "214": [
+          1800,
+          2700
+        ],
+        "215": [
+          1800,
+          2700
+        ],
+        "216": [
+          1800,
+          2700
+        ],
+        "217": [
+          1800,
+          2700
+        ],
+        "218": [
+          1800,
+          2700
+        ],
+        "219": [
+          1800,
+          2700
+        ],
+        "220": [
+          1800,
+          2700
+        ],
+        "221": [
+          1800,
+          2700
+        ],
+        "222": [
+          1800,
+          2700
+        ],
+        "223": [
+          1800,
+          2700
+        ],
+        "224": [
+          1800,
+          2700
+        ],
+        "225": [
+          1800,
+          2700
+        ],
+        "226": [
+          1800,
+          2700
+        ],
+        "227": [
+          1800,
+          2700
+        ],
+        "228": [
+          1800,
+          2700
+        ],
+        "229": [
+          1800,
+          2700
+        ],
+        "230": [
+          1800,
+          2700
+        ],
+        "231": [
+          1800,
+          2700
+        ],
+        "232": [
+          1800,
+          2700
+        ],
+        "233": [
+          1800,
+          2700
+        ],
+        "234": [
+          1800,
+          2700
+        ],
+        "235": [
+          1800,
+          2700
+        ],
+        "236": [
+          1800,
+          2700
+        ],
+        "237": [
+          1800,
+          2700
+        ],
+        "238": [
+          1800,
+          2700
+        ],
+        "239": [
+          1800,
+          2700
+        ],
+        "240": [
+          1800,
+          2700
+        ],
+        "241": [
+          1800,
+          2700
+        ],
+        "242": [
+          1800,
+          2700
+        ],
+        "243": [
+          1800,
+          2700
+        ],
+        "244": [
+          1800,
+          2700
+        ],
+        "245": [
+          1800,
+          2700
+        ],
+        "246": [
+          1800,
+          2700
+        ],
+        "247": [
+          1800,
+          2700
+        ],
+        "248": [
+          1800,
+          2700
+        ],
+        "249": [
+          1800,
+          2700
+        ],
+        "250": [
+          1800,
+          2700
+        ],
+        "251": [
+          1800,
+          2700
+        ],
+        "252": [
+          1800,
+          2700
+        ],
+        "253": [
+          1800,
+          2700
+        ],
+        "254": [
+          1800,
+          2700
+        ],
+        "255": [
+          1800,
+          2700
+        ],
+        "256": [
+          1800,
+          2700
+        ],
+        "257": [
+          1800,
+          2700
+        ],
+        "258": [
+          1800,
+          2700
+        ],
+        "259": [
+          1800,
+          2700
+        ],
+        "260": [
+          1800,
+          2700
+        ],
+        "261": [
+          1800,
+          2700
+        ],
+        "262": [
+          1800,
+          2700
+        ],
+        "263": [
+          1800,
+          2700
+        ],
+        "264": [
+          1800,
+          2700
+        ],
+        "265": [
+          1800,
+          2700
+        ],
+        "266": [
+          1800,
+          2700
+        ],
+        "267": [
+          1800,
+          2700
+        ],
+        "268": [
+          1800,
+          2700
+        ],
+        "269": [
+          1800,
+          2700
+        ],
+        "270": [
+          1800,
+          2700
+        ],
+        "271": [
+          1800,
+          2700
+        ],
+        "272": [
+          1800,
+          2700
+        ],
+        "273": [
+          1800,
+          2700
+        ],
+        "274": [
+          1800,
+          2700
+        ],
+        "275": [
+          1800,
+          2700
+        ],
+        "276": [
+          1800,
+          2700
+        ],
+        "277": [
+          1800,
+          2700
+        ],
+        "278": [
+          1800,
+          2700
+        ],
+        "279": [
+          1800,
+          2700
+        ],
+        "280": [
+          1800,
+          2700
+        ],
+        "281": [
+          1800,
+          2700
+        ],
+        "282": [
+          1800,
+          2700
+        ],
+        "283": [
+          1800,
+          2700
+        ],
+        "284": [
+          1800,
+          2700
+        ],
+        "285": [
+          1800,
+          2700
+        ],
+        "286": [
+          1800,
+          2700
+        ],
+        "287": [
+          1800,
+          2700
+        ],
+        "288": [
+          1800,
+          2700
+        ],
+        "289": [
+          1800,
+          2700
+        ],
+        "290": [
+          1800,
+          2700
+        ],
+        "291": [
+          1800,
+          2700
+        ],
+        "292": [
+          1800,
+          2700
+        ],
+        "293": [
+          1800,
+          2700
+        ],
+        "294": [
+          1800,
+          2700
+        ],
+        "295": [
+          1800,
+          2700
+        ],
+        "296": [
+          1800,
+          2700
+        ],
+        "297": [
+          1800,
+          2700
+        ],
+        "298": [
+          1800,
+          2700
+        ],
+        "299": [
+          1800,
+          2700
+        ],
+        "300": [
+          1800,
+          2700
+        ],
+        "301": [
+          1800,
+          2700
+        ],
+        "302": [
+          1800,
+          2700
+        ],
+        "303": [
+          1800,
+          2700
+        ],
+        "304": [
+          1800,
+          2700
+        ],
+        "305": [
+          1800,
+          2700
+        ],
+        "306": [
+          1800,
+          2700
+        ],
+        "307": [
+          1800,
+          2700
+        ],
+        "308": [
+          1800,
+          2700
+        ],
+        "309": [
+          1800,
+          2700
+        ],
+        "310": [
+          1800,
+          2700
+        ],
+        "311": [
+          1800,
+          2700
+        ],
+        "312": [
+          1800,
+          2700
+        ],
+        "313": [
+          1800,
+          2700
+        ],
+        "314": [
+          1800,
+          2700
+        ],
+        "315": [
+          1800,
+          2700
+        ],
+        "316": [
+          1800,
+          2700
+        ],
+        "317": [
+          1800,
+          2700
+        ],
+        "318": [
+          1800,
+          2700
+        ],
+        "319": [
+          1800,
+          2700
+        ],
+        "320": [
+          1800,
+          2700
+        ],
+        "321": [
+          1800,
+          2700
+        ],
+        "322": [
+          1800,
+          2700
+        ],
+        "323": [
+          1800,
+          2700
+        ],
+        "324": [
+          1800,
+          2700
+        ],
+        "325": [
+          1800,
+          2700
+        ],
+        "326": [
+          1800,
+          2700
+        ],
+        "327": [
+          1800,
+          2700
+        ],
+        "328": [
+          1800,
+          2700
+        ],
+        "329": [
+          1800,
+          2700
+        ],
+        "330": [
+          1800,
+          2700
+        ],
+        "331": [
+          1800,
+          2700
+        ],
+        "332": [
+          1800,
+          2700
+        ],
+        "333": [
+          1800,
+          2700
+        ],
+        "334": [
+          1800,
+          2700
+        ],
+        "335": [
+          1800,
+          2700
+        ],
+        "336": [
+          1800,
+          2700
+        ],
+        "337": [
+          1800,
+          2700
+        ],
+        "338": [
+          1800,
+          2700
+        ],
+        "339": [
+          1800,
+          2700
+        ],
+        "340": [
+          1800,
+          2700
+        ],
+        "341": [
+          1800,
+          2700
+        ],
+        "342": [
+          1800,
+          2700
+        ],
+        "343": [
+          1800,
+          2700
+        ],
+        "344": [
+          1800,
+          2700
+        ],
+        "345": [
+          1800,
+          2700
+        ],
+        "346": [
+          1800,
+          2700
+        ],
+        "347": [
+          1800,
+          2700
+        ],
+        "348": [
+          1800,
+          2700
+        ],
+        "349": [
+          1800,
+          2700
+        ],
+        "350": [
+          1800,
+          2700
+        ],
+        "351": [
+          1800,
+          2700
+        ],
+        "352": [
+          1800,
+          2700
+        ],
+        "353": [
+          1800,
+          2700
+        ],
+        "354": [
+          1800,
+          2700
+        ],
+        "355": [
+          1800,
+          2700
+        ],
+        "356": [
+          1800,
+          2700
+        ],
+        "357": [
+          1800,
+          2700
+        ],
+        "358": [
+          1800,
+          2700
+        ],
+        "359": [
+          1800,
+          2700
+        ],
+        "360": [
+          1800,
+          2700
+        ],
+        "361": [
+          1800,
+          2700
+        ],
+        "362": [
+          1800,
+          2700
+        ],
+        "363": [
+          1800,
+          2700
+        ],
+        "364": [
+          1800,
+          2700
+        ],
+        "365": [
+          1800,
+          2700
+        ],
+        "366": [
+          1800,
+          2700
+        ],
+        "367": [
+          1800,
+          2700
+        ],
+        "368": [
+          1800,
+          2700
+        ],
+        "369": [
+          1800,
+          2700
+        ],
+        "370": [
+          1800,
+          2700
+        ],
+        "371": [
+          1800,
+          2700
+        ],
+        "372": [
+          1800,
+          2700
+        ],
+        "373": [
+          1800,
+          2700
+        ],
+        "374": [
+          1800,
+          2775
+        ],
+        "375": [
+          1800,
+          2775
+        ],
+        "376": [
+          1800,
+          2775
+        ],
+        "377": [
+          1800,
+          2775
+        ],
+        "378": [
+          1800,
+          2775
+        ],
+        "379": [
+          1800,
+          2775
+        ],
+        "380": [
+          1800,
+          2775
+        ],
+        "381": [
+          1800,
+          2775
+        ],
+        "382": [
+          1800,
+          2775
+        ],
+        "383": [
+          1800,
+          2775
+        ],
+        "384": [
+          1800,
+          2775
+        ],
+        "385": [
+          1800,
+          2775
+        ],
+        "386": [
+          1800,
+          2775
+        ],
+        "387": [
+          1800,
+          2775
+        ],
+        "388": [
+          1800,
+          2775
+        ],
+        "389": [
+          1800,
+          2775
+        ],
+        "390": [
+          1800,
+          2775
+        ],
+        "391": [
+          1800,
+          2775
+        ],
+        "392": [
+          1800,
+          2775
+        ],
+        "393": [
+          1800,
+          2775
+        ],
+        "394": [
+          1800,
+          2775
+        ],
+        "395": [
+          1800,
+          2775
+        ],
+        "396": [
+          1800,
+          2775
+        ],
+        "397": [
+          1800,
+          2775
+        ],
+        "398": [
+          1800,
+          2775
+        ],
+        "399": [
+          1800,
+          2775
+        ],
+        "400": [
+          1800,
+          2775
+        ],
+        "401": [
+          1800,
+          2775
+        ],
+        "402": [
+          1800,
+          2775
+        ],
+        "403": [
+          1800,
+          2775
+        ],
+        "404": [
+          1800,
+          2775
+        ],
+        "405": [
+          1800,
+          2775
+        ],
+        "406": [
+          1800,
+          2775
+        ],
+        "407": [
+          1800,
+          2775
+        ],
+        "408": [
+          1800,
+          2775
+        ],
+        "409": [
+          1800,
+          2775
+        ],
+        "410": [
+          1800,
+          2775
+        ],
+        "411": [
+          1800,
+          2775
+        ],
+        "412": [
+          1800,
+          2775
+        ],
+        "413": [
+          1800,
+          2775
+        ],
+        "414": [
+          1800,
+          2775
+        ],
+        "415": [
+          1800,
+          2775
+        ],
+        "416": [
+          1800,
+          2775
+        ],
+        "417": [
+          1800,
+          2775
+        ],
+        "418": [
+          1800,
+          2775
+        ],
+        "419": [
+          1800,
+          2775
+        ],
+        "420": [
+          1800,
+          2775
+        ],
+        "421": [
+          1800,
+          2775
+        ],
+        "422": [
+          1800,
+          2775
+        ],
+        "423": [
+          1800,
+          2775
+        ],
+        "424": [
+          1800,
+          2775
+        ],
+        "425": [
+          1800,
+          2775
+        ],
+        "426": [
+          1800,
+          2775
+        ],
+        "427": [
+          1800,
+          2775
+        ],
+        "428": [
+          1800,
+          2775
+        ],
+        "429": [
+          1800,
+          2775
+        ],
+        "430": [
+          1800,
+          2775
+        ],
+        "431": [
+          1800,
+          2775
+        ],
+        "432": [
+          1800,
+          2775
+        ],
+        "433": [
+          1800,
+          2775
+        ],
+        "434": [
+          1800,
+          2775
+        ],
+        "435": [
+          1800,
+          2775
+        ],
+        "436": [
+          1800,
+          2775
+        ],
+        "437": [
+          1800,
+          2775
+        ],
+        "438": [
+          1800,
+          2775
+        ],
+        "439": [
+          1800,
+          2775
+        ],
+        "440": [
+          1800,
+          2775
+        ],
+        "441": [
+          1800,
+          2775
+        ],
+        "442": [
+          1800,
+          2775
+        ],
+        "443": [
+          1800,
+          2775
+        ],
+        "444": [
+          1800,
+          2775
+        ],
+        "445": [
+          1800,
+          2775
+        ],
+        "446": [
+          1800,
+          2775
+        ],
+        "447": [
+          1800,
+          2775
+        ],
+        "448": [
+          1800,
+          2775
+        ],
+        "449": [
+          1800,
+          2775
+        ],
+        "450": [
+          1800,
+          2775
+        ],
+        "451": [
+          1800,
+          2775
+        ],
+        "452": [
+          1800,
+          2775
+        ],
+        "453": [
+          1800,
+          2775
+        ],
+        "454": [
+          1800,
+          2775
+        ],
+        "455": [
+          1800,
+          2775
+        ],
+        "456": [
+          1800,
+          2775
+        ],
+        "457": [
+          1800,
+          2775
+        ],
+        "458": [
+          1800,
+          2775
+        ],
+        "459": [
+          1800,
+          2775
+        ],
+        "460": [
+          1800,
+          2775
+        ],
+        "461": [
+          1800,
+          2775
+        ],
+        "462": [
+          1800,
+          2775
+        ],
+        "463": [
+          1800,
+          2775
+        ],
+        "464": [
+          1800,
+          2775
+        ],
+        "465": [
+          1800,
+          2775
+        ],
+        "466": [
+          1800,
+          2775
+        ],
+        "467": [
+          1800,
+          2775
+        ],
+        "468": [
+          1800,
+          2775
+        ],
+        "469": [
+          1800,
+          2775
+        ],
+        "470": [
+          1800,
+          2775
+        ],
+        "471": [
+          1800,
+          2775
+        ],
+        "472": [
+          1800,
+          2775
+        ],
+        "473": [
+          1800,
+          2775
+        ],
+        "474": [
+          1800,
+          2775
+        ],
+        "475": [
+          1800,
+          2775
+        ],
+        "476": [
+          1800,
+          2775
+        ],
+        "477": [
+          1800,
+          2775
+        ],
+        "478": [
+          1800,
+          2775
+        ],
+        "479": [
+          1800,
+          2775
+        ],
+        "480": [
+          1800,
+          2775
+        ],
+        "481": [
+          1800,
+          2775
+        ],
+        "482": [
+          1800,
+          2775
+        ],
+        "483": [
+          1800,
+          2775
+        ],
+        "484": [
+          1800,
+          2775
+        ],
+        "485": [
+          1800,
+          2775
+        ],
+        "486": [
+          1800,
+          2775
+        ],
+        "487": [
+          1800,
+          2775
+        ],
+        "488": [
+          1800,
+          2775
+        ],
+        "489": [
+          1800,
+          2775
+        ],
+        "490": [
+          1800,
+          2775
+        ],
+        "491": [
+          1800,
+          2775
+        ],
+        "492": [
+          1800,
+          2775
+        ],
+        "493": [
+          1800,
+          2775
+        ],
+        "494": [
+          1800,
+          2775
+        ],
+        "495": [
+          1800,
+          2775
+        ],
+        "496": [
+          1800,
+          2775
+        ],
+        "497": [
+          1800,
+          2775
+        ],
+        "498": [
+          1800,
+          2775
+        ],
+        "499": [
+          1800,
+          2775
+        ],
+        "500": [
+          1800,
+          2775
+        ],
+        "501": [
+          1800,
+          2775
+        ],
+        "502": [
+          1800,
+          2775
+        ],
+        "503": [
+          1800,
+          2775
+        ],
+        "504": [
+          1800,
+          2775
+        ],
+        "505": [
+          1800,
+          2775
+        ],
+        "506": [
+          1800,
+          2775
+        ],
+        "507": [
+          1800,
+          2700
+        ],
+        "508": [
+          1800,
+          2700
+        ],
+        "509": [
+          1800,
+          2700
+        ],
+        "510": [
+          1800,
+          2700
+        ],
+        "511": [
+          1800,
+          2700
+        ]
+      },
+      "imagePath": "techops-comic/volumes-i-xiv/",
+      "mediaCommit": "75ffc33b7ba62c8a2f292ab110eb1383a934828e",
+      "releaseTag": "techops-ixiv-chapter-one-3d5b57a3fa4b",
+      "publisherRelease": "ixiv-chapter-one-3d5b57a3fa4b",
+      "contentRevision": "ixiv-chapter-one-3d5b57a3fa4b",
+      "imageBase": "https://raw.githubusercontent.com/ninja-ops-guy/theemrld-portfolio/75ffc33b7ba62c8a2f292ab110eb1383a934828e/techops-comic/volumes-i-xiv/",
+      "pdfUrl": "https://github.com/ninja-ops-guy/theemrld-portfolio/releases/download/techops-ixiv-chapter-one-3d5b57a3fa4b/TechOps-Hero-I-XIV-Chapter-One.pdf",
+      "pdfFilename": "TechOps-Hero-I-XIV-Chapter-One.pdf",
+      "pdfSha256": "3d5b57a3fa4b86fb389c98bc72a2c79507ef73c2a3719b6c4f2e09d1c00640d5",
+      "pdfBytes": 416064889
     }
   }
 }

@@ -1,7 +1,8 @@
 /** Edition-bound soundtrack definitions. This module never starts audio. */
 export const GUIDED_EDITIONS = Object.freeze({
-  "g": Object.freeze({ label: "Revision G · Volumes I–XII", revision: "corrected-c18407af88e9", pageCount: 316 }),
-  "xiii-r": Object.freeze({ label: "Volume XIII · Revised", revision: "corrected-85c2fbd8c80b", pageCount: 49 }),
+  ixiv: Object.freeze({ label: "Volumes I-XIV", revision: "ixiv-chapter-one-20261206", pageCount: 511 }),
+  "g": Object.freeze({ label: "Revision G · Volumes I–XII", revision: "g-pacing-5508929170ca", pageCount: 318 }),
+  "xiii-r": Object.freeze({ label: "Volume XIII · Revised", revision: "xiii-r-opening-20261130", pageCount: 52 }),
   "xiv": Object.freeze({ label: "Volume XIV", revision: "corrected-97f16edf9df0", pageCount: 133 }),
   f: Object.freeze({ label: 'Revision F · Volumes I–XII', revision: 'continuity-hq-46943e14', pageCount: 316 }),
   xiii: Object.freeze({ label: 'Volume XIII', revision: 'reviewed-1c74863c', pageCount: 40 }),
@@ -75,7 +76,40 @@ export function validateGuidedScore(input) {
       throw Error(`Cues “${previous.title}” and “${current.title}” overlap in ${GUIDED_EDITIONS[current.edition].label}. Give each page one song.`);
     }
   }
-  return { schemaVersion: 1, editions, cues };
+  const score = { schemaVersion: 1, editions, cues };
+  if (input.minimumPlayMs !== undefined) {
+    if (!Number.isInteger(input.minimumPlayMs) || input.minimumPlayMs < 0 || input.minimumPlayMs > 120000) {
+      throw Error('Choose a minimum playback time between 0 and 120000 milliseconds.');
+    }
+    score.minimumPlayMs = input.minimumPlayMs;
+  }
+  if (input.quietPages !== undefined) {
+    if (!Array.isArray(input.quietPages) || input.quietPages.length > 500) throw Error('Use an array of up to 500 quiet pages.');
+    score.quietPages = input.quietPages.map(page => {
+      const { edition, number } = page ?? {};
+      if (!Object.hasOwn(editions, edition) || !Number.isInteger(number) || number < 1 || number > GUIDED_EDITIONS[edition].pageCount) {
+        throw Error('Each quiet page needs a valid page in a revision-stamped edition.');
+      }
+      if (cues.some(cue => cue.edition === edition && number >= cue.startPage && number <= cue.endPage)) {
+        throw Error('A quiet page cannot overlap a song cue.');
+      }
+      return { edition, number };
+    });
+  }
+  if (input.immediateCuePages !== undefined) {
+    if (!Array.isArray(input.immediateCuePages) || input.immediateCuePages.length > 500) {
+      throw Error('Use an array of up to 500 immediate cue pages.');
+    }
+    score.immediateCuePages = input.immediateCuePages.map(page => {
+      const { edition, number } = page ?? {};
+      if (!Number.isInteger(number) || !Object.hasOwn(editions, edition)
+        || number < 1 || number > GUIDED_EDITIONS[edition].pageCount) {
+        throw Error('Each immediate cue page needs a valid page in a revision-stamped edition.');
+      }
+      return { edition, number };
+    });
+  }
+  return score;
 }
 
 export function parseGuidedScore(source) {

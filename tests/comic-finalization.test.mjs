@@ -6,9 +6,16 @@ import path from 'node:path';
 import { isRetiredComicAsset, retireEarlierComicAssets } from '../scripts/finalize-comic-dist.mjs';
 const read = name => readFile(new URL(`../${name}`, import.meta.url), 'utf8');
 
-test('reader-facing labels contain only the three current books', async () => {
+test('reader-facing labels contain only registered books', async () => {
   const labels = JSON.parse(await read('src/data/comic-display-labels.json'));
-  assert.deepEqual(Object.keys(labels), ['g', 'xiii-r', 'xiv']);
+  const manifest = JSON.parse(await read('src/data/comic-current-editions.json'));
+  const expected = ['g', 'xiii-r', 'xiv'];
+  if (manifest.books.ixiv) {
+    assert.equal(manifest.books.ixiv.pageCount, 511);
+    assert.equal(labels.ixiv?.label, 'Volumes I–XIV');
+    expected.push('ixiv');
+  }
+  assert.deepEqual(Object.keys(labels), expected);
   assert.equal(labels.g.label, 'Full collection');
   assert.equal(labels.g.title, 'Volumes I–XII');
   assert.equal(labels['xiii-r'].label, 'Volume XIII');
@@ -23,7 +30,7 @@ test('reader removes earlier-edition links and production wording', async () => 
 });
 test('retirement precisely separates earlier assets from current and shared artwork', () => {
   for (const name of ['001.webp', 'revision-f/034.webp', 'volume-xiii/040.webp', 'volume-v/001.webp', 'volume-v/TechOps-Hero-Volume-5.pdf', 'TechOps-Hero-Revision-11.pdf', 'TechOps-Hero-Revision-11.1.pdf', 'TechOps-Hero-Revision-F-Complete.pdf', 'TechOps-Hero-Revision-F-Annotation-Update-315-Pages.pdf']) assert.equal(isRetiredComicAsset(name), true, name);
-  for (const name of ['dock.webp', 'intro-panels-hq.webp', 'volume-I.webp', 'volume-v/cover.webp', 'revision-g/001.webp', 'volume-xiii-r/049.webp', 'volume-xiv/133.webp', 'volume-xiv/current.pdf', 'publication.json']) assert.equal(isRetiredComicAsset(name), false, name);
+  for (const name of ['dock.webp', 'intro-panels-hq.webp', 'volume-I.webp', 'volume-v/cover.webp', 'collection/fit-v1/source/volume-v/175.webp', 'revision-g/001.webp', 'volume-xiii-r/049.webp', 'volume-xiv/133.webp', 'volume-xiv/current.pdf', 'publication.json']) assert.equal(isRetiredComicAsset(name), false, name);
 });
 test('deployment cleanup removes actual old files and is idempotent', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'comic-final-'));
@@ -38,8 +45,19 @@ test('deployment cleanup removes actual old files and is idempotent', async () =
     assert.deepEqual(await retireEarlierComicAssets(root), []);
   } finally { await rm(root, {recursive:true, force:true}); }
 });
-test('production Pages build always applies retirement before upload', async () => {
+test('production Pages builds the volume files before finalization and upload', async () => {
   const workflow = await read('.github/workflows/pages.yml');
-  assert.ok(workflow.indexOf('node scripts/finalize-comic-dist.mjs') > workflow.indexOf('run: npm run build'));
+  const assemble = workflow.indexOf('python scripts/build-comic-volumes.py');
+  assert.ok(assemble > workflow.indexOf('run: npm run build'));
+  assert.ok(assemble < workflow.indexOf('node scripts/finalize-comic-dist.mjs'));
   assert.ok(workflow.indexOf('node scripts/finalize-comic-dist.mjs') < workflow.indexOf('uses: actions/upload-pages-artifact@v3'));
+});
+
+test('Pages deployment accepts only verified 404/410 after bounded 503 retry', async () => {
+  const workflow = await read('.github/workflows/pages.yml');
+  assert.ok(workflow.includes('for attempt in 1 2 3; do'));
+  assert.ok(workflow.includes('if [ "$code" = 404 ] || [ "$code" = 410 ]; then break; fi'));
+  assert.ok(workflow.includes('if [ "$code" = 503 ] && [ "$attempt" -lt 3 ]; then'));
+  assert.ok(workflow.includes('Retired asset not confirmed absent'));
+  assert.ok(workflow.includes('exit 1'));
 });

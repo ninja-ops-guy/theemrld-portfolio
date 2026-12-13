@@ -1,7 +1,7 @@
 {
-  "release_id": "ixiv-chapter-one-3d5b57a3fa4b",
-  "action": "publish",
-  "request_id": "ixiv-chapter-one-3d5b57a3fa4b-publish-3f233759-20261208",
-  "expected_head": "3f233759a19240408e36dea7341c379ae4ee916b",
-  "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81"
+  "release_id": "ixiv-chapter-clarity-61a1d4c397a2",
+  "action": "prepare",
+  "request_id": "clarity-r2-prepare-e1c0d01f-20261213",
+  "expected_head": "e1c0d01fa48b5f75ca33931cca2a0ad79b6f831e",
+  "manifest_sha256": "8cf835517c5bcee745ca6b635e8be392456d28cb8c91947e77645370269808c9"
 }

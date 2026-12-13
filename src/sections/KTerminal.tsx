@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import * as SeekSlider from '@radix-ui/react-slider';
 import KBandStage from './KBandStage';
 import { K_ZONE_LABELS, K_ZONE_PLAYLISTS, type KAudioZone } from '../data/kAudioZones';
 import { useKMusic } from './AsciiCityWorld';
+import { openBotbsReader } from '../../public/k-world/botbs-reader.js';
+import { songQuery, resolveSong } from '../../public/k-world/song-search.js';
+import { attachPlayAutocomplete, type PlayAutocomplete } from '../../public/k-world/play-autocomplete.js';
+import '../../public/k-world/play-autocomplete.css';
 
 interface Track {
   id: number;
@@ -14,7 +19,57 @@ interface Track {
 
 interface TerminalLine {
   text: string;
+  artistProfile?: boolean;
   className?: string;
+}
+
+function formatTime(seconds: number) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+function TrackSeekBar({ position, duration, disabled, onSeek }: {
+  position: number;
+  duration: number;
+  disabled: boolean;
+  onSeek: (position: number) => void;
+}) {
+  const [scrubPosition, setScrubPosition] = useState<number | null>(null);
+  const dragging = useRef(false);
+  const max = Math.max(1000, Math.ceil(duration / 1000) * 1000);
+  const displayedPosition = Math.max(0, Math.min(duration, scrubPosition ?? position));
+
+  const endDrag = () => {
+    dragging.current = false;
+    setScrubPosition(null);
+  };
+
+  return <SeekSlider.Root
+    className="kt-seek"
+    min={0}
+    max={max}
+    step={1000}
+    value={[displayedPosition]}
+    disabled={disabled}
+    onPointerDown={() => {
+      if (disabled) return;
+      dragging.current = true;
+      setScrubPosition(displayedPosition);
+    }}
+    onPointerUp={endDrag}
+    onPointerCancel={endDrag}
+    onLostPointerCapture={endDrag}
+    onValueChange={([value]) => { if (dragging.current) setScrubPosition(value); }}
+    onValueCommit={([value]) => onSeek(Math.min(value, duration))}
+  >
+    <SeekSlider.Track className="kt-seek-track"><SeekSlider.Range className="kt-seek-range" /></SeekSlider.Track>
+    <SeekSlider.Thumb
+      className="kt-seek-thumb"
+      aria-label="Seek track"
+      aria-valuetext={`${formatTime(Math.floor(displayedPosition / 1000))} of ${formatTime(Math.floor(duration / 1000))}`}
+    />
+  </SeekSlider.Root>;
 }
 
 // Terminal styling is deliberately limited to known span classes. Track metadata,
@@ -38,16 +93,21 @@ function audioZoneLabel(zone: string | null | undefined) {
   return zone && zone in K_ZONE_LABELS ? K_ZONE_LABELS[zone as KAudioZone] : zone ? zone.toUpperCase() : 'STANDALONE';
 }
 
+const artistHandle = 'defied_stars';
+// SoundCloud's profile permalink is separate from the artist's display name.
+const despairAlbumUrl = 'https://soundcloud.com/raikouno/sets/despair-nights-dried';
+const artistProfileUrl = 'https://soundcloud.com/raikouno';
+
 const bootMessages = [
   'BIOS DATE 04/08/26 14:22:55 VER 1.0.2',
   'CPU: NEURAL-NET PROCESSOR TYPE A-1',
   '640K RAM SYSTEM... OK',
   'SOUNDCLOUD API MODULE... DETECTED',
   'INITIALIZING AUDIO SUBSYSTEM...',
-  'Loading @raikouno profile...',
+  `Loading @${artistHandle} profile...`,
   'MOUNTING VIRTUAL FILESYSTEM...',
   'ESTABLISHING SECURE CONNECTION...',
-  'TARGET: soundcloud.com/raikouno',
+  `TARGET: @${artistHandle}`,
   'SYSTEM READY.',
 ];
 
@@ -528,7 +588,7 @@ export default function KTerminal({
 }: KTerminalProps = {}) {
   const navigate = useNavigate();
   const music = useKMusic();
-  const { audio, catalogue, catalogueStatus, sendCommand, playTrack: selectSharedTrack } = music;
+  const { audio, catalogue, catalogueStatus, sendCommand, seek, playTrack: selectSharedTrack } = music;
   const [terminalParams] = useSearchParams();
   const fromGallery = embedded || terminalParams.get('from') === 'gallery';
   const enterWorldScene = useCallback((scene: KWorldScene) => {
@@ -547,14 +607,32 @@ export default function KTerminal({
   const lastAudioErrorRef = useRef<string | null>(null);
 
   const [lines, setLines] = useState<TerminalLine[]>([]);
+  const trailerRef = useRef<HTMLVideoElement>(null);
+  const [trailerEnded, setTrailerEnded] = useState(false);
   const [bootPhase, setBootPhase] = useState<'booting' | 'done'>('booting');
   const [bootText, setBootText] = useState('');
   const [inputValue, setInputValue] = useState('');
   const [tracks, setTracks] = useState<Track[]>(defaultTracks);
+  const suggestionsRef = useRef<HTMLDivElement>(null);
+  const autocompleteRef = useRef<PlayAutocomplete | null>(null);
+  const searchableTracksRef = useRef(tracks);
+
+  useEffect(() => {
+    searchableTracksRef.current = tracks;
+    autocompleteRef.current?.refresh();
+  }, [tracks]);
+
+  useEffect(() => {
+    if (bootPhase !== 'done' || !inputRef.current || !suggestionsRef.current) return;
+    const autocomplete = attachPlayAutocomplete(inputRef.current, suggestionsRef.current,
+      () => searchableTracksRef.current, setInputValue);
+    autocompleteRef.current = autocomplete;
+    return () => { autocomplete.destroy(); autocompleteRef.current = null; };
+  }, [bootPhase]);
   const isPlaying = audio.status === 'playing';
   const volume = audio.volume;
   const playbackPositionMs = audio.position;
-  const progress = audio.duration > 0 ? Math.max(0, Math.min(100, audio.position / audio.duration * 100)) : 0;
+  const canSeek = Boolean(audio.current && audio.duration > 0 && (isPlaying || audio.status === 'paused'));
   const audioStatus = audio.status.toUpperCase();
   const autoDj = audio.mode === 'auto';
   const pendingZone = audio.pendingZone;
@@ -646,11 +724,23 @@ export default function KTerminal({
     if (bootPhase !== 'done') return;
     const hashQuery = window.location.hash.includes('?') ? window.location.hash.split('?')[1] : '';
     const params = new URLSearchParams(hashQuery || window.location.search);
-    if (params.get('cmd') === 'techopshero') {
+    if (params.get('cmd') === 'botbs') {
+      // Leave a normal terminal entry in history so Back can return here.
+      const returnUrl = new URL(window.location.href);
+      params.delete('cmd');
+      if (hashQuery) {
+        const remaining = params.toString();
+        returnUrl.hash = '/terminal' + (remaining ? '?' + remaining : '');
+      } else {
+        returnUrl.searchParams.delete('cmd');
+      }
+      window.history.replaceState(window.history.state, '', returnUrl);
+      openBotbsReader();
+    } else if (params.get('cmd') === 'techopshero') {
       setGameOpen(true);
       window.history.replaceState({}, '', window.location.pathname + '#/terminal');
     }
-  }, [bootPhase]);
+  }, [bootPhase, terminalParams]);
 
   const addLine = useCallback((text: string, className?: string) => {
     setLines((prev) => [...prev, { text: terminalHtml(text), className }]);
@@ -661,7 +751,7 @@ export default function KTerminal({
     addLine('  K TERMINAL v2.0.77', 'cyan');
     addLine('========================================', 'cyan');
     addLine('');
-    addLine('Artist Profile: <span class="tc-cyan">https://soundcloud.com/raikouno</span>');
+    setLines((prev) => [...prev, { text: 'Artist Profile: ', artistProfile: true }]);
     addLine('');
     addLine('<span class="tc-success">[SYNC]</span> Latest releases update automatically. Type sync to check now.');
     addLine('Type <span class="tc-command">latest</span> to play the newest verified track, then <span class="tc-command">background on</span> to keep listening in the comic.');
@@ -670,12 +760,6 @@ export default function KTerminal({
     addLine('Or <span class="tc-cyan">CLICK on any track below to play</span>');
     addLine('');
   }, [addLine]);
-
-  const formatTime = useCallback((seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }, []);
 
   const timeDisplay = `${formatTime(Math.floor(audio.position / 1000))} / ${formatTime(Math.floor(audio.duration / 1000))}`;
 
@@ -790,12 +874,14 @@ export default function KTerminal({
   <span class="tc-command">comment</span>           - Open the project feedback editor
   <span class="tc-command">list</span>              - Display available tracks
   <span class="tc-command">play [id]</span>         - Play track by ID
+  <span class="tc-command">play [song name]</span>  - Search titles; Tab to autocomplete
   <span class="tc-command">play [url]</span>        - Play any SoundCloud URL
   <span class="tc-command">add [url] [title]</span> - Add new track to playlist
   <span class="tc-command">remove [id]</span>       - Remove track from playlist
   <span class="tc-command">clearplaylist</span>     - Remove all tracks
-  <span class="tc-command">artist</span>            - Open @raikouno profile
+  <span class="tc-command">artist</span>            - Open @${artistHandle} profile
   <span class="tc-command">techopshero</span>       - Launch TechOps Hero inside K Terminal
+  <span class="tc-command">botbs</span>             - Open the private Borders of the Black Sky reader
   <span class="tc-command">comic</span>             - Read the TechOps Hero comic
   <span class="tc-command">city</span>              - Exit terminal back to current city position
   <span class="tc-command">gallery</span>           - Return to gallery apse
@@ -811,7 +897,7 @@ export default function KTerminal({
   <span class="tc-command">speed [0.5-2]</span>      - Set playback speed when provider supports it
   <span class="tc-command">visualizer on|off</span>  - Toggle visualizer
   <span class="tc-command">visualizer bars [8-128]</span> - Set density
-  <span class="tc-command">visualizer fps [5-60]</span>   - Set refresh rate\n  <span class="tc-command">band on|off</span>       - Toggle K clone ensemble
+  <span class="tc-command">visualizer fps [5-60]</span>   - Set refresh rate\n  <span class="tc-command">band on|off</span>       - Toggle TechOps band
   <span class="tc-command">ritual on|off</span>      - Toggle celestial ASCII audio-reactive mode
   <span class="tc-command">ritual intensity [0-100]</span> - Set reaction strength
   <span class="tc-command">ritual fps [2-20]</span>  - Set stepped animation clock
@@ -839,24 +925,26 @@ export default function KTerminal({
           addLine(`${prefix}[${track.id}] ${track.title}${playsStr}`, currentTrack && currentTrack.url === track.url ? 'playing' : '');
         });
         addLine('');
-        addLine('Click on a track above or use "play [id]" to select');
+        addLine('Use "play [song name]" and Tab to autocomplete, or "play [id]" to select.');
         break;
       }
 
-      case 'play': {
+      case 'play': case 'song': case 'track': {
         if (!args[0]) {
-          addLine('Error: No track specified. Usage: play [id] or play [url]', 'error');
+          sendCommand('resume');
+          addLine('Resuming playback. To find a song, type play followed by its name; Tab autocompletes.');
           break;
         }
-        const arg = args[0];
+        const arg = songQuery(args.join(' '));
         if (arg.toLowerCase() === 'latest') { sendCommand('latest'); addLine('Selecting the newest verified release...'); break; }
-        if (arg.includes('soundcloud.com')) {
+        if (/^https?:\/\//i.test(arg)) {
           playUrl(arg);
         } else {
-          const id = parseInt(arg);
-          const track = tracks.find((t) => t.id === id);
+          const { track, matches } = resolveSong(tracks, arg);
           if (!track) {
-            addLine(`Error: Track ${id} not found. Type "list" to see available tracks.`, 'error');
+            addLine(matches.length ? 'More than one song matches. Type more of the title or use autocomplete:'
+              : `No song found for "${arg}". Try part of the title, or sync to refresh the catalog.`, 'error');
+            matches.slice(0, 8).forEach((match) => addLine(`  [${match.id}] ${match.title}`));
             break;
           }
           playTrack(track);
@@ -911,8 +999,8 @@ export default function KTerminal({
       }
 
       case 'artist': {
-        window.open('https://soundcloud.com/raikouno', '_blank');
-        addLine('Opening RAIKOUNO profile: <span class="tc-cyan">https://soundcloud.com/raikouno</span>');
+        window.open(artistProfileUrl, '_blank', 'noopener,noreferrer');
+        addLine(`Opening artist profile: <span class="tc-cyan">@${artistHandle}</span>`);
         break;
       }
 
@@ -1013,11 +1101,11 @@ BACKGROUND: ${music.background ? 'ON' : 'OFF'} · GUIDED: ${music.guided ? 'ON' 
 
       case 'band': {
         const sub = (args[0] || '').toLowerCase();
-        if (!sub) { addLine(`K clone ensemble: ${bandEnabled ? 'ON' : 'OFF'}`); break; }
+        if (!sub) { addLine(`TechOps band: ${bandEnabled ? 'ON' : 'OFF'}`); break; }
         if (sub === 'on' || sub === 'off') {
           const enabled = sub === 'on';
           setBandEnabled(enabled);
-          addLine(`K clone ensemble ${enabled ? 'on stage' : 'muted'}.`);
+          addLine(`TechOps band ${enabled ? 'on stage' : 'muted'}.`);
           break;
         }
         addLine('Usage: band on|off', 'error');
@@ -1114,6 +1202,10 @@ Sequential Playback: ON (no overlap)`);
         break;
       }
 
+      case 'botbs':
+        openBotbsReader();
+        break;
+
       case 'comic':
         navigate('/comic');
         break;
@@ -1146,6 +1238,7 @@ Sequential Playback: ON (no overlap)`);
       // K//CITY's global Space handler treats spaces as flight input and
       // prevents multi-argument commands such as "play 1".
       e.stopPropagation();
+      if (e.defaultPrevented || e.nativeEvent.isComposing) return;
       if (e.key !== 'Enter') return;
       e.preventDefault();
       const value = inputValue.trim();
@@ -1155,6 +1248,7 @@ Sequential Playback: ON (no overlap)`);
       const commandHtml = `<span class="tc-prompt"><span class="kt-bashrc-mark">⌐▀͡ ̯ʖ▀)︻̷┻̿═━一</span> <span class="kt-bashrc-k">k</span><span class="kt-bashrc-at">@</span><span class="kt-bashrc-the">the</span><span class="kt-bashrc-emrld">emrld</span></span> <span class="tc-shell-op">$</span> <span class="tc-command-name">${rawCommand}</span>${rawArgs.length ? ' <span class="tc-arg">' + rawArgs.join(' ') + '</span>' : ''}`;
       addLine(commandHtml, 'command');
       setInputValue('');
+      autocompleteRef.current?.dismiss();
       executeCommand(rawCommand.toLowerCase(), rawArgs);
     },
     [inputValue, addLine, executeCommand]
@@ -1223,8 +1317,9 @@ Sequential Playback: ON (no overlap)`);
           <div className="kt-title kt-glitch">
             K Terminal <span className="kt-artist-badge">THEEMRLD</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <Link to="/comic" className="kt-status">[READ COMIC]</Link>
+            <a href={`${import.meta.env.BASE_URL}privacy.html`} className="kt-status">[PRIVACY]</a>
             {fromGallery && (
               <button
                 type="button"
@@ -1303,9 +1398,14 @@ Sequential Playback: ON (no overlap)`);
             <div
               key={i}
               className="kt-line"
-              dangerouslySetInnerHTML={{ __html: line.text }}
               style={{ marginBottom: 5, opacity: 1 }}
-            />
+            >
+              {line.artistProfile ? (
+                <>{line.text}<a className="tc-cyan" href={artistProfileUrl} target="_blank" rel="noopener noreferrer">@{artistHandle}</a></>
+              ) : (
+                <span dangerouslySetInnerHTML={{ __html: line.text }} />
+              )}
+            </div>
           ))}
         </div>
 
@@ -1316,6 +1416,8 @@ Sequential Playback: ON (no overlap)`);
             ref={inputRef}
             type="text"
             className="kt-input"
+            aria-label="K Terminal command"
+            placeholder="play a song name"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -1330,13 +1432,18 @@ Sequential Playback: ON (no overlap)`);
         </div>
 
         </div>
+        <div ref={suggestionsRef} hidden />
 
-        {/* K clone band — below CLI so the prompt stays directly under projections */}
+        {/* TechOps ensemble follows the shared audio playback clock. */}
         <KBandStage
+          key={currentTrack?.url || 'preview'}
           isPlaying={isPlaying}
-          progress={progress}
           positionMs={playbackPositionMs}
-          intensity={ritualIntensity}
+          positionSampledAt={audio.positionSampledAt}
+          positionEpoch={audio.positionEpoch}
+          positionPending={audio.positionPending}
+          playbackRate={audio.rate}
+          trackId={currentTrack?.url}
           trackTitle={currentTrack?.title}
           enabled={bandEnabled}
         />
@@ -1346,19 +1453,61 @@ Sequential Playback: ON (no overlap)`);
           <canvas ref={canvasRef} className="kt-canvas" />
         </div>
 
-        {/* Progress bar */}
-        <div className="kt-progress-container">
-          <div className="kt-progress-bar" style={{ width: `${progress}%` }} />
-        </div>
+        <TrackSeekBar
+          key={audio.trackGeneration ?? (currentTrack?.url || 'idle')}
+          position={playbackPositionMs}
+          duration={audio.duration}
+          disabled={!canSeek}
+          onSeek={position => seek(position, audio.trackGeneration)}
+        />
         <div className="kt-track-info">
           <span id="current-track">{currentTrack ? currentTrack.title.toUpperCase() : 'NO TRACK LOADED'}{pendingZone ? ` · NEXT: ${audioZoneLabel(pendingZone)}` : ''}</span>
           <span id="time-display">{timeDisplay}</span>
         </div>
 
+        <aside className="kt-album-ad" aria-label="Featured album">
+          <div className="kt-album-media">
+            <video
+              ref={trailerRef}
+              hidden={trailerEnded}
+              onEnded={() => setTrailerEnded(true)}
+              onPlay={() => setTrailerEnded(false)}
+              controls
+              muted
+              playsInline
+              preload="none"
+              width="512"
+              height="896"
+              poster={`${import.meta.env.BASE_URL}terminal-media/despair-nights-dried.webp`}
+              src={`${import.meta.env.BASE_URL}terminal-media/despair-nights-dried.mp4`}
+              aria-label="Despair Nights Dried album trailer"
+            />
+            {trailerEnded && (
+              <div className="kt-album-end">
+                <a href={despairAlbumUrl} target="_blank" rel="noopener noreferrer">
+                  <img src={`${import.meta.env.BASE_URL}terminal-media/despair-nights-dried-cover.webp`} alt="Despair Nights Dried — listen on SoundCloud" width="640" height="640" />
+                </a>
+                <button type="button" onClick={() => {
+                  setTrailerEnded(false);
+                  const video = trailerRef.current;
+                  if (video) {
+                    video.currentTime = 0;
+                    void video.play().catch(() => {});
+                  }
+                }}>Replay trailer</button>
+              </div>
+            )}
+          </div>
+          <a href={despairAlbumUrl} target="_blank" rel="noopener noreferrer">
+            <strong>Despair Nights Dried</strong>
+            <span>Listen on SoundCloud ↗</span>
+          </a>
+        </aside>
+
         {/* Click-to-play track list */}
         <div className="kt-click-play">
             <div className="kt-click-header">
-              <span className="kt-cyan">{isMobile ? 'TAP TO PLAY' : 'CLICK TO PLAY'}</span> -- @raikouno · latest releases + your saved library
+              <span className="kt-cyan">{isMobile ? 'TAP TO PLAY' : 'CLICK TO PLAY'}</span> -- @{artistHandle} · latest releases + your saved library
               <div style={{ color: '#aadfba', marginTop: 6 }}>{catalogueStatus || 'Checking the latest releases…'} · background {music.background ? 'on' : 'off'} · guided {music.guided ? 'on' : 'off'}</div>
             </div>
             {isMobile && (
@@ -1411,6 +1560,27 @@ Sequential Playback: ON (no overlap)`);
           overflow: hidden;
           position: relative;
         }
+
+        .kt-album-ad {
+          display: flex;
+          align-items: center;
+          gap: clamp(12px, 3vw, 32px);
+          flex: none;
+          margin: 12px 0;
+          padding: 12px;
+          border: 1px solid #216943;
+          background: #07110e;
+        }
+        .kt-album-media { width: clamp(108px, 18vw, 148px); aspect-ratio: 4 / 7; flex: none; background: #030806; }
+        .kt-album-media video { width: 100%; height: 100%; }
+        .kt-album-media video[hidden] { display: none; }
+        .kt-album-end { height: 100%; display: grid; align-content: center; gap: 8px; }
+        .kt-album-end img { display: block; width: 100%; height: auto; }
+        .kt-album-end button { color: #bcffe2; min-height: 44px; text-decoration: underline; }
+        .kt-album-ad > a { flex: 1; min-width: 0; padding-block: 12px; color: #bcffe2; }
+        .kt-album-ad strong { display: block; font-size: clamp(18px, 3vw, 30px); line-height: 1.1; }
+        .kt-album-ad a span { display: inline-block; margin-top: 10px; color: #65f9bd; text-decoration: underline; }
+        .kt-album-ad a:focus-visible { outline: 2px solid #65f9bd; outline-offset: 3px; }
 
         /* CRT scanlines */
         .kt-body::before {
@@ -1589,7 +1759,7 @@ Sequential Playback: ON (no overlap)`);
         .kt-diamond-card .kt-ascii-label,.kt-diamond-card .kt-scene-tag{color:#00ffff;border-color:rgba(0,255,255,.5);text-shadow:0 0 7px rgba(0,255,255,.72)}
         .kt-tesseract-card .kt-ascii-label,.kt-tesseract-card .kt-scene-tag{color:#ff3b3b;border-color:rgba(255,59,59,.55);text-shadow:0 0 8px rgba(255,59,59,.8)}
         .kt-moon-card .kt-ascii-label,.kt-moon-card .kt-scene-tag{color:#d8e6ff;border-color:rgba(216,230,255,.48);text-shadow:0 0 7px rgba(216,230,255,.72)}
-        .kt-rocket-card .kt-ascii-label,.kt-rocket-card .kt-scene-tag{color:#ffb000;border-color:rgba(255,176,0,.55);text-shadow:0 0 8px rgba(255,176,0,.78)}
+        .kt-rocket-card .kt-ascii-label,.kt-rocket-card .kt-scene-tag{color:#d8e6ff;border-color:rgba(216,230,255,.55);text-shadow:0 0 8px rgba(216,230,255,.78)}
 
         .kt-taino-stage,.kt-tesseract-stage,.kt-globe-stage,.kt-diamond-stage,.kt-moon-stage,.kt-rocket-stage { position:absolute; inset:18px 0 0; display:flex; align-items:center; justify-content:center; perspective:380px; }
         .kt-tesseract-card { background:radial-gradient(circle at 50% 50%,rgba(255,45,65,.18),rgba(255,0,120,.055) 42%,rgba(13,2,8,.97) 72%); border-color:rgba(255,72,72,.68); box-shadow:inset 0 0 22px rgba(255,55,75,.11),0 0 12px rgba(255,35,80,.16); }
@@ -1607,8 +1777,8 @@ Sequential Playback: ON (no overlap)`);
         .kt-diamond-card { background:radial-gradient(circle at 50% 48%,rgba(0,255,255,.13),rgba(255,0,255,.035) 46%,rgba(13,2,8,.97) 74%); }
         .kt-moon { margin:0; white-space:pre; text-align:center; color:#d8e6ff; font:8px/.82 'Share Tech Mono',monospace; text-shadow:0 0 6px rgba(216,230,255,.8),0 0 13px rgba(0,255,255,.24); animation:kt-moon-glow 2.4s steps(8) infinite; }
         .kt-moon-card { background:radial-gradient(circle at 50% 48%,rgba(180,205,255,.12),rgba(0,255,255,.025) 44%,rgba(13,2,8,.97) 75%); }
-        .kt-rocket { margin:0; white-space:pre; text-align:center; color:#ffb000; font:8px/.82 'Share Tech Mono',monospace; text-shadow:0 0 6px rgba(255,176,0,.84),0 0 14px rgba(255,0,255,.24); animation:kt-rocket-glow 1.7s steps(8) infinite; }
-        .kt-rocket-card { background:radial-gradient(circle at 50% 48%,rgba(255,176,0,.11),rgba(255,0,255,.025) 46%,rgba(13,2,8,.97) 75%); }
+        .kt-rocket { margin:0; white-space:pre; text-align:center; color:transparent; background:linear-gradient(180deg,#f7fafc 0%,#dbe4ed 22%,#aebdca 39%,#e74646 40%,#f7fafc 45%,#bac7d2 68%,#d94444 69%,#c83b3b 81%,#596a79 82%,#303d49 90%,#ff982f 91%,#ffe28a 100%); -webkit-background-clip:text; background-clip:text; font:8px/.82 'Share Tech Mono',monospace; text-shadow:0 0 5px rgba(230,242,255,.28),0 0 12px rgba(255,134,50,.18); animation:kt-rocket-glow 1.7s steps(8) infinite; }
+        .kt-rocket-card { background:radial-gradient(circle at 50% 38%,rgba(165,205,235,.14),rgba(232,65,65,.045) 46%,rgba(13,2,8,.97) 75%); }
         @keyframes kt-moon-glow { 0%,100%{filter:brightness(.88) contrast(1.08)} 50%{filter:brightness(1.15) contrast(1.18)} }
         @keyframes kt-rocket-glow { 0%,100%{filter:brightness(.9) contrast(1.08)} 50%{filter:brightness(1.26) contrast(1.22)} }
         @keyframes kt-poly-spin { to { transform:rotateY(360deg) rotateZ(360deg); } }
@@ -1671,20 +1841,39 @@ Sequential Playback: ON (no overlap)`);
         }
         .kt-canvas { width: 100%; height: 100%; display: block; }
 
-        .kt-progress-container {
+        .kt-seek {
+          align-items: center;
+          display: flex;
           flex: 0 0 auto;
           width: 100%;
-          height: 4px;
+          min-height: 28px;
+          touch-action: pan-y;
+          user-select: none;
+          cursor: pointer;
+        }
+        .kt-seek-track {
+          flex: 1;
+          height: 5px;
           background: #0d0208;
           border: 1px solid #008f11;
           position: relative;
         }
-        .kt-progress-bar {
+        .kt-seek-range {
+          position: absolute;
           height: 100%;
           background: #00ff41;
-          transition: width 0.1s linear;
           box-shadow: 0 0 10px #00ff41;
         }
+        .kt-seek-thumb {
+          display: block;
+          width: 12px;
+          height: 12px;
+          border: 1px solid #003a18;
+          border-radius: 50%;
+          background: #65ff8e;
+        }
+        .kt-seek-thumb:focus-visible { outline: 2px solid #00ffff; outline-offset: 3px; }
+        .kt-seek[data-disabled] { cursor: default; opacity: .5; }
         .kt-track-info {
           flex: 0 0 auto;
           display: flex;

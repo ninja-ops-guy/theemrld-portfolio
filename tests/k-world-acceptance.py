@@ -18,7 +18,7 @@ pause, queue-collapse, stale callbacks and explicit skip are deterministic.
 from __future__ import annotations
 import json, os, sys, time
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("K_WORLD_BASE_URL", "http://127.0.0.1:4173/")
 OUT = Path(os.environ.get("K_WORLD_QA_DIR", "qa/k-world-acceptance"))
@@ -30,10 +30,230 @@ def record(name, ok, detail=""):
     if not ok:
         raise AssertionError(f"{name}: {detail}")
 
+def check_terminal_seek(browser):
+    page = browser.new_page(viewport={'width': 1100, 'height': 900})
+    try:
+        page.add_init_script("""
+        if (window !== window.top && location.pathname.endsWith('/k-world/index.html')) {
+          const handlers = new Map();
+          let url = '', paused = true, position = 0;
+          window.seekRequests = [];
+          const emit = (name, data) => handlers.get(name)?.(data);
+          const widget = {
+            bind(name, handler) {
+              handlers.set(name, handler);
+              if (name === 'READY') setTimeout(() => emit(name), 0);
+            },
+            unbind(name) { handlers.delete(name); },
+            getSounds(callback) { callback([]); },
+            load(track, options) {
+              url = track; paused = true; position = 0;
+              options.callback();
+              if (options.auto_play) widget.play();
+            },
+            play() { paused = false; emit('PLAY', { currentPosition: position }); },
+            pause() { paused = true; emit('PAUSE', { currentPosition: position }); },
+            getCurrentSound(callback) { callback({ permalink_url: url, duration: 90000 }); },
+            getDuration(callback) { callback(90000); },
+            getPosition(callback) { callback(position); },
+            isPaused(callback) { callback(paused); },
+            setVolume() {},
+            seekTo(ms) { position = ms; window.seekRequests.push(ms); emit('SEEK', { currentPosition: ms }); },
+          };
+          window.SC = { Widget: Object.assign(() => widget, {
+            Events: Object.fromEntries(['READY','PLAY','PAUSE','PLAY_PROGRESS','SEEK','FINISH','ERROR'].map(n => [n, n])),
+          }) };
+        }
+        """)
+        page.route('https://w.soundcloud.com/player/**', lambda route: route.fulfill(body=''))
+        page.goto(BASE + '#/terminal', wait_until='domcontentloaded', timeout=90000)
+        seek = page.get_by_role('slider', name='Seek track')
+        expect(seek).to_have_attribute('data-disabled', '')
+        page.locator('.kt-track-item', has_text='Ghost town').first.click()
+        expect(page.locator('.kt-band-stage')).to_have_attribute('data-playing', 'true')
+        prompt = page.locator('.kt-input')
+        prompt.fill('pause')
+        prompt.press('Enter')
+        expect(page.locator('.kt-band-stage')).to_have_attribute('data-playing', 'false')
+        seek.press('ArrowRight')
+        expect(seek).to_have_attribute('aria-valuetext', '00:01 of 01:30')
+        track = page.locator('.kt-seek-track')
+        bounds = track.bounding_box()
+        assert bounds is not None
+        x, y = bounds['x'], bounds['y'] + bounds['height'] / 2
+        page.mouse.move(x + bounds['width'] / 4, y)
+        page.mouse.down()
+        page.mouse.move(x + bounds['width'] / 2, y, steps=4)
+        requests = page.locator('iframe.k-session-frame').evaluate('frame => frame.contentWindow.seekRequests')
+        assert requests == [1000], requests
+        page.mouse.up()
+        expect(seek).to_have_attribute('aria-valuetext', '00:45 of 01:30')
+        expect(page.locator('.kt-band-stage')).to_have_attribute('data-playing', 'false')
+        requests = page.locator('iframe.k-session-frame').evaluate('frame => frame.contentWindow.seekRequests')
+        record('TERMINAL-KEYBOARD-AND-DRAG-SEEK', requests == [1000, 45000], str(requests))
+
+        stage = page.get_by_role('region', name='TechOps Hero band')
+        stage.get_by_text('Music sync · 117.12 BPM', exact=True).click()
+        expect(stage.locator('[data-performance="iona-drums"]')).to_have_count(1)
+        stage.get_by_role('button', name='Mark phrase start').click()
+        expect(stage.get_by_text('Phrase start at 45.000 s.', exact=True)).to_be_visible()
+        expect(stage.get_by_label('Beat offset (ms)')).to_have_value('-82')
+        expect(stage.locator('[data-performance="manchez-drum-dance"]')).to_have_count(1)
+        expect(stage.locator('[data-performance="iona-drums"]')).to_have_count(0)
+
+        page.reload(wait_until='domcontentloaded', timeout=90000)
+        page.locator('.kt-track-item', has_text='Ghost town').first.click()
+        stage.get_by_text('Music sync · 117.12 BPM', exact=True).click()
+        expect(stage.get_by_text('Phrase start at 45.000 s.', exact=True)).to_be_visible()
+        stage.get_by_role('button', name='Reset sync').click()
+        expect(stage.get_by_text('Phrase start at 45.000 s.', exact=True)).to_have_count(0)
+        expect(stage.get_by_label('Beat offset (ms)')).to_have_value('185')
+        record('TERMINAL-PHRASE-START-PERSISTS', True)
+    finally:
+        page.close()
+
+def check_botbs_reader(browser, base):
+    reader = 'https://botbs-private-reader.nman111.chatgpt.site/'
+    context = browser.new_context()
+    # Exercise navigation without requesting private reader content or signing in.
+    context.route(reader, lambda route: route.fulfill(content_type='text/html', body='<title>Reader destination</title>'))
+    try:
+        for entry in ['#/terminal', 'k-world/index.html?qa=1#terminal']:
+            page = context.new_page()
+            page.goto(base + entry, wait_until='domcontentloaded')
+            prompt = page.get_by_role('combobox', name='K Terminal command')
+            expect(prompt).to_be_visible(timeout=90000)
+            prompt.fill('help')
+            prompt.press('Enter')
+            output = page.locator('.kt-terminal' if entry.startswith('#') else '#console-output')
+            expect(output).to_contain_text('Borders of the Black Sky')
+            prompt.fill('BOTBS')
+            prompt.press('Enter')
+            expect(page).to_have_url(reader)
+            page.go_back(wait_until='domcontentloaded')
+            expect(prompt).to_be_visible(timeout=90000)
+            page.close()
+
+        for entry, back in [('#/terminal?cmd=botbs', '#/terminal'),
+                            ('#/terminal?from=gallery&cmd=botbs', '#/terminal?from=gallery')]:
+            page = context.new_page()
+            page.goto(base + entry, wait_until='domcontentloaded')
+            expect(page).to_have_url(reader, timeout=90000)
+            page.go_back(wait_until='domcontentloaded')
+            expect(page).to_have_url(base + back)
+            expect(page.get_by_role('combobox', name='K Terminal command')).to_be_visible(timeout=90000)
+            page.close()
+        record('BOTBS-TERMINAL-ENTRY-AND-RETURN', True)
+    finally:
+        context.close()
+
+
+def check_play_commands(browser, base, out, record):
+    titles = ['Velvet Signal', 'Velvet Signal Remix', '3 Satellites']
+    feed = {'verifiedAt': '2026-11-11T12:00:00Z', 'tracks': [
+        {'id': f'qa-song-{i}', 'title': title,
+         'url': f'https://soundcloud.com/raikouno/qa-song-{i}',
+         'createdAt': f'2026-11-{11-i:02d}T12:00:00Z'}
+        for i, title in enumerate(titles)
+    ]}
+    for mode in ['classic', 'world']:
+        for mobile in [False, True]:
+            label = f'PLAY-{mode.upper()}-{ "MOBILE" if mobile else "DESKTOP" }'
+            context = browser.new_context(viewport={'width': 390 if mobile else 1440, 'height': 844 if mobile else 1000}, has_touch=mobile)
+            context.route('**/latest-releases.json*', lambda route: route.fulfill(json=feed))
+            context.route('https://w.soundcloud.com/**', lambda route: route.abort())
+            page = context.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.goto(base + ('#/terminal' if mode == 'classic' else 'k-world/index.html?qa=1#terminal'), wait_until='domcontentloaded', timeout=90000)
+            prompt = page.get_by_role('combobox', name='K Terminal command')
+            expect(prompt).to_be_visible(timeout=90000)
+            if mode == 'classic':
+                current = page.frame_locator('iframe[title*="shared world and music player"]').locator('#current-title')
+                output = page.locator('.kt-terminal')
+            else:
+                current = page.locator('#current-title')
+                output = page.locator('#console-output')
+            prompt.fill('play velvet')
+            options = page.get_by_role('listbox').get_by_role('option')
+            expect(options).to_have_count(2, timeout=30000)
+            expect(page.get_by_role('tooltip')).to_contain_text('Tab to autocomplete')
+            expect(prompt).to_have_attribute('aria-expanded', 'true')
+            prompt.press('Tab')
+            expect(prompt).to_have_value('play Velvet Signal')
+            expect(page.get_by_role('listbox')).to_be_hidden()
+            expect(current).to_have_text('NO TRACK LOADED')
+            prompt.press('Enter')
+            expect(current).to_have_text('Velvet Signal')
+            record(label+'-TAB-THEN-PLAY', True)
+
+            prompt.fill('play velvet')
+            prompt.press('Enter')
+            expect(output).to_contain_text('More than one song matches')
+            expect(current).to_have_text('Velvet Signal')
+            record(label+'-AMBIGUOUS-PRESERVES-TRACK', True)
+
+            prompt.fill('play velvet')
+            prompt.press('ArrowDown')
+            prompt.press('ArrowDown')
+            expect(options.nth(1)).to_have_attribute('aria-selected', 'true')
+            prompt.press('Enter')
+            expect(prompt).to_have_value('play Velvet Signal Remix')
+            expect(current).to_have_text('Velvet Signal')
+            prompt.press('Enter')
+            expect(current).to_have_text('Velvet Signal Remix')
+            record(label+'-ARROWS-AND-ENTER', True)
+
+            prompt.fill('play velvet')
+            prompt.press('Escape')
+            expect(prompt).to_be_focused()
+            expect(prompt).to_have_value('play velvet')
+            expect(page.get_by_role('listbox')).to_be_hidden()
+            record(label+'-ESCAPE-KEEPS-PROMPT', True)
+
+            prompt.fill('play signal')
+            if mobile:
+                options.first.tap()
+            else:
+                options.first.click()
+            expect(prompt).to_have_value('play Velvet Signal')
+            expect(current).to_have_text('Velvet Signal Remix')
+            prompt.press('Enter')
+            expect(current).to_have_text('Velvet Signal')
+            record(label+'-POINTER-COMPLETION', True)
+
+            prompt.fill('play no-such-song-xyz')
+            expect(page.get_by_role('tooltip')).to_be_hidden()
+            prompt.press('Enter')
+            expect(current).to_have_text('Velvet Signal')
+            prompt.fill('play 3 sat')
+            prompt.press('Enter')
+            expect(current).to_have_text('3 Satellites')
+            record(label+'-NO-MATCH-AND-NUMERIC-TITLE', True)
+
+            prompt.fill('play velvet')
+            prompt.press('Shift+Tab')
+            expect(prompt).not_to_be_focused()
+            expect(page.get_by_role('listbox')).to_be_hidden()
+            prompt.click()
+            prompt.fill('help')
+            expect(page.get_by_role('tooltip')).to_be_hidden()
+            prompt.fill('play velvet')
+            expect(options).to_have_count(2)
+            dimensions = page.locator('.play-autocomplete').evaluate('(el)=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,width:innerWidth})')
+            record(label+'-FITS-VIEWPORT', dimensions['left'] >= 0 and dimensions['right'] <= dimensions['width'], json.dumps(dimensions))
+            record(label+'-TOUCH-TARGET', options.first.bounding_box()['height'] >= 44)
+            page.screenshot(path=str(out / (label.lower()+'.png')), full_page=True)
+            record(label+'-NO-PAGEERRORS', not errors, json.dumps(errors))
+            context.close()
+
 def main():
     console_errors, page_errors = [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+        check_botbs_reader(browser, BASE)
+        check_play_commands(browser, BASE, OUT, record)
+        check_terminal_seek(browser)
         context = browser.new_context(viewport={"width": 1440, "height": 1000})
         page = context.new_page()
         page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)

@@ -1,6 +1,90 @@
 {
-  "verifiedAt": "2026-11-10T03:26:54Z",
+  "verifiedAt": "2026-12-10T06:42:45Z",
   "tracks": [
+    {
+      "id": "i-defy-you-stars",
+      "title": "I Defy You, Stars(thanks for 1000 followers)",
+      "url": "https://soundcloud.com/raikouno/i-defy-you-stars",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-09T13:54:50Z"
+    },
+    {
+      "id": "oil-rig",
+      "title": "When the Sun Seldom Rises",
+      "url": "https://soundcloud.com/raikouno/oil-rig",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-05T01:04:22Z"
+    },
+    {
+      "id": "few-extra-minutes",
+      "title": "Few Extra Minutes (Starstruck Everlasting)",
+      "url": "https://soundcloud.com/raikouno/few-extra-minutes",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-03T23:41:49Z"
+    },
+    {
+      "id": "two-cups-ii",
+      "title": "Two Cups (forget her name)",
+      "url": "https://soundcloud.com/raikouno/two-cups-ii",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-01T23:32:47Z"
+    },
+    {
+      "id": "the-chorus-kiss-me-goodbye",
+      "title": "The Chorus (Kiss me Goodbye)",
+      "url": "https://soundcloud.com/raikouno/the-chorus-kiss-me-goodbye",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-25T03:03:51Z"
+    },
+    {
+      "id": "no-stal-juh",
+      "title": "Memory Palace",
+      "url": "https://soundcloud.com/raikouno/no-stal-juh",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-18T21:33:46Z"
+    },
+    {
+      "id": "feeling-like-nostalgia",
+      "title": "Feeling like Nostalgia",
+      "url": "https://soundcloud.com/raikouno/feeling-like-nostalgia",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-15T05:28:55Z"
+    },
+    {
+      "id": "when-we-were-together",
+      "title": "When We Were Together",
+      "url": "https://soundcloud.com/raikouno/when-we-were-together",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-13T21:24:43Z"
+    },
+    {
+      "id": "io-are-you-listening",
+      "title": "I/O, are you listening?",
+      "url": "https://soundcloud.com/raikouno/io-are-you-listening",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-13T00:09:02Z"
+    },
+    {
+      "id": "losing-you",
+      "title": "Losing You",
+      "url": "https://soundcloud.com/raikouno/losing-you",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-11T05:08:19Z"
+    },
+    {
+      "id": "i-missed-you-with-your-hand",
+      "title": "I missed you (with your hand)",
+      "url": "https://soundcloud.com/raikouno/i-missed-you-with-your-hand",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-11T00:32:01Z"
+    },
+    {
+      "id": "i-still-love-you",
+      "title": "I Still Love You",
+      "url": "https://soundcloud.com/raikouno/i-still-love-you",
+      "provider": "soundcloud",
+      "createdAt": "2026-11-10T23:51:43Z"
+    },
     {
       "id": "other-plans",
       "title": "Other Plans",
@@ -182,6 +266,13 @@
       "url": "https://soundcloud.com/raikouno/everlasting",
       "provider": "soundcloud",
       "createdAt": "2026-10-26T21:24:24Z"
+    },
+    {
+      "id": "yearning-for-you",
+      "title": "Yearning for You(Star struck)",
+      "url": "https://soundcloud.com/raikouno/yearning-for-you",
+      "provider": "soundcloud",
+      "createdAt": "2026-10-26T20:51:07Z"
     },
     {
       "id": "portal-waves",
@@ -758,13 +849,6 @@
       "createdAt": "2026-05-19T21:19:38Z"
     },
     {
-      "id": "black-bsie-mp3",
-      "title": "BLACK BSIDE",
-      "url": "https://soundcloud.com/raikouno/black-bsie-mp3",
-      "provider": "soundcloud",
-      "createdAt": "2026-05-17T22:55:07Z"
-    },
-    {
       "id": "daze-a-mp3",
       "title": "DAZE DEMO",
       "url": "https://soundcloud.com/raikouno/daze-a-mp3",
@@ -969,7 +1053,7 @@
     },
     {
       "id": "forget-her-name",
-      "title": "Forget her name(we outside singing through the ethereal void)",
+      "title": "Forget her name(we outside singing through the ethereal void)two cups",
       "url": "https://soundcloud.com/raikouno/forget-her-name",
       "provider": "soundcloud",
       "createdAt": "2026-01-23T04:11:19Z"
@@ -1318,55 +1402,6 @@
       "createdAt": "2023-01-02T22:34:22Z"
     },
     {
-      "id": "lense-flair",
-      "title": "lense flair",
-      "url": "https://soundcloud.com/raikouno/lense-flair",
-      "provider": "soundcloud",
-      "createdAt": "2023-01-02T10:30:42Z"
-    },
-    {
-      "id": "fire",
-      "title": "Fire (demo)",
-      "url": "https://soundcloud.com/raikouno/fire",
-      "provider": "soundcloud",
-      "createdAt": "2023-01-02T04:24:17Z"
-    },
-    {
-      "id": "water",
-      "title": "Water (demo)",
-      "url": "https://soundcloud.com/raikouno/water",
-      "provider": "soundcloud",
-      "createdAt": "2023-01-02T02:03:58Z"
-    },
-    {
-      "id": "unstoppable",
-      "title": "unstoppable (demo)",
-      "url": "https://soundcloud.com/raikouno/unstoppable",
-      "provider": "soundcloud",
-      "createdAt": "2023-01-01T06:49:07Z"
-    },
-    {
-      "id": "untitled-song-17",
-      "title": "when you kissed me (demo)",
-      "url": "https://soundcloud.com/raikouno/untitled-song-17",
-      "provider": "soundcloud",
-      "createdAt": "2023-01-01T00:43:50Z"
-    },
-    {
-      "id": "we-dont-have-any-new-year",
-      "title": "we don't have any (new year)",
-      "url": "https://soundcloud.com/raikouno/we-dont-have-any-new-year",
-      "provider": "soundcloud",
-      "createdAt": "2023-01-01T00:33:26Z"
-    },
-    {
-      "id": "ass-ft-xxtentacion",
-      "title": "Ass ft xxtentacion",
-      "url": "https://soundcloud.com/raikouno/ass-ft-xxtentacion",
-      "provider": "soundcloud",
-      "createdAt": "2022-11-24T03:17:16Z"
-    },
-    {
       "id": "bcx-dude",
       "title": "bcx dude",
       "url": "https://soundcloud.com/raikouno/bcx-dude",
@@ -1379,20 +1414,6 @@
       "url": "https://soundcloud.com/raikouno/tacobell-1",
       "provider": "soundcloud",
       "createdAt": "2022-10-24T22:21:02Z"
-    },
-    {
-      "id": "craze-hat",
-      "title": "craze hat(the brainrot has consumed me!)",
-      "url": "https://soundcloud.com/raikouno/craze-hat",
-      "provider": "soundcloud",
-      "createdAt": "2022-10-09T22:20:17Z"
-    },
-    {
-      "id": "tiffmike",
-      "title": "Tiffmike",
-      "url": "https://soundcloud.com/raikouno/tiffmike",
-      "provider": "soundcloud",
-      "createdAt": "2022-10-08T03:43:13Z"
     },
     {
       "id": "mean",
@@ -1470,13 +1491,6 @@
       "url": "https://soundcloud.com/raikouno/eyes",
       "provider": "soundcloud",
       "createdAt": "2022-07-01T18:12:14Z"
-    },
-    {
-      "id": "gang",
-      "title": "Real",
-      "url": "https://soundcloud.com/raikouno/gang",
-      "provider": "soundcloud",
-      "createdAt": "2022-07-01T15:45:31Z"
     },
     {
       "id": "shorts",
@@ -1577,13 +1591,6 @@
       "createdAt": "2022-06-12T09:29:30Z"
     },
     {
-      "id": "i-was-a-boy-featmikes-noises",
-      "title": "i was a boy feat.mikes noises",
-      "url": "https://soundcloud.com/raikouno/i-was-a-boy-featmikes-noises",
-      "provider": "soundcloud",
-      "createdAt": "2022-06-06T17:26:39Z"
-    },
-    {
       "id": "covid",
       "title": "Covid",
       "url": "https://soundcloud.com/raikouno/covid",
@@ -1661,25 +1668,11 @@
       "createdAt": "2022-05-08T02:25:19Z"
     },
     {
-      "id": "radioshow-episode-fivehell",
-      "title": "radioshow episode five:hell",
-      "url": "https://soundcloud.com/raikouno/radioshow-episode-fivehell",
-      "provider": "soundcloud",
-      "createdAt": "2019-07-03T00:34:01Z"
-    },
-    {
       "id": "podcast-1",
       "title": "radioshow episode 20193812312421",
       "url": "https://soundcloud.com/raikouno/podcast-1",
       "provider": "soundcloud",
       "createdAt": "2019-06-24T06:04:35Z"
-    },
-    {
-      "id": "radioshow-episode-threedog-man",
-      "title": "radioshow episode three:dog man",
-      "url": "https://soundcloud.com/raikouno/radioshow-episode-threedog-man",
-      "provider": "soundcloud",
-      "createdAt": "2018-07-22T05:41:32Z"
     },
     {
       "id": "pineapple-hotdog-monster",
