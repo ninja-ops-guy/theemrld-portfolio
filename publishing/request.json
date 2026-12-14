@@ -1,7 +1,7 @@
 {
-  "release_id": "ixiv-chapter-clarity-61a1d4c397a2",
-  "action": "prepare",
-  "request_id": "clarity-r2-prepare-e1c0d01f-20261213",
-  "expected_head": "e1c0d01fa48b5f75ca33931cca2a0ad79b6f831e",
-  "manifest_sha256": "8cf835517c5bcee745ca6b635e8be392456d28cb8c91947e77645370269808c9"
+  "release_id": "ixiv-chapter-clarity-61a1d4c397a2-recovery",
+  "action": "stage",
+  "request_id": "clarity-r2-recovery-stage-ece4ff80-20261214",
+  "expected_head": "ece4ff809e2784d3864d63eee7702df61e0d4db8",
+  "manifest_sha256": "80446cc873be9ccd5d1c58cabe9fa42b67ee49979d950946bb21330dca2ea7a7"
 }
