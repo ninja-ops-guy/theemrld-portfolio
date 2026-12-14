@@ -1,6 +1,13 @@
 {
-  "verifiedAt": "2026-12-14T17:28:49Z",
+  "verifiedAt": "2026-12-14T23:28:12Z",
   "tracks": [
+    {
+      "id": "worth-it",
+      "title": "Worth It",
+      "url": "https://soundcloud.com/raikouno/worth-it",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-14T22:44:25Z"
+    },
     {
       "id": "i-defy-you-stars",
       "title": "I Defy You, Stars(thanks for 1000 followers)",
