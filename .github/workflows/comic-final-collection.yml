@@ -61,7 +61,7 @@ jobs:
       - name: Build and qualify current-only publication
         run: |
           npm install --no-audit --no-fund
-          node --test tests/comic-corrected-release.test.mjs tests/comic-finalization.test.mjs tests/comic-optional-tracks.test.mjs tests/k-world-audio.test.mjs tests/k-world-guided*.test.mjs
+          node --test tests/comic-corrected-release.test.mjs tests/comic-chapter-clarity.test.mjs tests/comic-finalization.test.mjs tests/comic-optional-tracks.test.mjs tests/k-world-audio.test.mjs tests/k-world-guided*.test.mjs
           npm run build
           python -m pip install 'Pillow==12.3.0'
           python scripts/build-comic-volumes.py
