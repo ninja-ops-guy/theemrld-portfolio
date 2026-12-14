@@ -156,7 +156,17 @@ def validate_v2(m: dict) -> dict:
          and changed == sorted(set(changed)), 'Changed pages must be unique sorted page numbers')
     if m['edition'] == 'ixiv':
         pagination = m.get('pagination')
-        if m['id'] == CLARITY_RELEASE:
+        if m['id'] == CLARITY_RELEASE + '-recovery':
+            original = Path(__file__).resolve().parents[1] / f'publishing/releases/{CLARITY_RELEASE}.json'
+            approved = json.loads(original.read_text(encoding='utf-8'))
+            actual = {k: v for k, v in m.items() if k not in ('id', 'target')}
+            expected = {k: v for k, v in approved.items() if k not in ('id', 'target')}
+            need(actual == expected, 'Recovery must retain the original approved manifest payload')
+            need(target != approved['target'] and target['pr'] != approved['target']['pr']
+                 and target['branch'] != approved['target']['branch'],
+                 'Recovery must have its own open target')
+            validate_v2(approved)
+        elif m['id'] == CLARITY_RELEASE:
             # Explicit successor of the already-published 511-page collection.
             # The replacement is the frozen 91-page chapter, with the public
             # credits label changed mechanically; later narrative pages stay
