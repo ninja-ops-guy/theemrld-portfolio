@@ -1,7 +1,7 @@
 {
-  "base_media_commit": "e2f3b5b188ad74e8ea5d93c24a19ad0c88f48a00",
-  "manifest_sha256": "e5baffac6a814eef6ed652f8f5a1fa3787c60a6865609f0ef531aeff2b391a81",
-  "release_id": "ixiv-chapter-one-3d5b57a3fa4b",
+  "base_media_commit": "75ffc33b7ba62c8a2f292ab110eb1383a934828e",
+  "manifest_sha256": "80446cc873be9ccd5d1c58cabe9fa42b67ee49979d950946bb21330dca2ea7a7",
+  "release_id": "ixiv-chapter-clarity-61a1d4c397a2-recovery",
   "schema_version": 1,
-  "source_sha256": "d11b9f72ad6068a4063cd452cb145b87929a0ed4c5b70e33bb112b64d18f05d7"
+  "source_sha256": "8b99b8a6b4f789edd73857be6abdd9c3906dc0a4202b769ff8b8d9a0dac97fd6"
 }
