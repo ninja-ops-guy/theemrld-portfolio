@@ -36,7 +36,7 @@
       "first_run": "49606895770"
     }
   },
-  "phase": "STAGED_NOT_PUBLISHED",
+  "phase": "STAGED_QUALIFICATION_BLOCKED",
   "last_request": "clarity-r2-stage-3b0a5db280-20261215",
   "last_run": "49606895770",
   "source": {
@@ -46,13 +46,13 @@
     "hash_verified": false
   },
   "last_outcome": {
-    "run": "https://github.com/ninja-ops-guy/theemrld-portfolio/actions/runs/49601353119",
+    "run": "https://github.com/ninja-ops-guy/theemrld-portfolio/actions/runs/49606895770",
     "jobs": {
       "resolve": "success",
       "prepare": "skipped",
-      "stage": "failure",
-      "staged": "skipped",
-      "qualify": "skipped",
+      "stage": "success",
+      "staged": "success",
+      "qualify": "failure",
       "checkpoint": "skipped",
       "publish": "skipped"
     }
