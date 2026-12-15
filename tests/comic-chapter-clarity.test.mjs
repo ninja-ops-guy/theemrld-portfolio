@@ -12,7 +12,10 @@ const book = current.books.ixiv;
 const migration = json('src/data/comic-bookmark-migrations.json').ixiv;
 
 test('the Clarity replacement keeps the published boundary and later volume order', () => {
-  assert.equal(book.publisherRelease, 'ixiv-chapter-clarity-61a1d4c397a2');
+  assert.equal(book.publisherRelease, 'ixiv-chapter-clarity-61a1d4c397a2-recovery');
+  assert.equal(book.contentRevision, 'ixiv-chapter-clarity-61a1d4c397a2');
+  assert.equal(book.mediaCommit, '6007f509a6b9607f2c97fe4be4ad9168a3912eb8');
+  assert.equal(book.pdfSha256, 'd1927410a5ab2c459620ae66eb88d63b4d6c47f21d6e17e483848fa675ad5baf');
   assert.equal(book.pageCount, 552);
   assert.equal(current.imageCount, 1055);
   assert.deepEqual(book.sections[1], {start:5,end:95,label:'Chapter One',title:'Engineering the Human Connection',kind:'volume'});
