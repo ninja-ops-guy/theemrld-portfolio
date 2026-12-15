@@ -1,7 +1,7 @@
 {
   "release_id": "ixiv-chapter-clarity-61a1d4c397a2-recovery",
   "action": "stage",
-  "request_id": "clarity-r2-recovery-stage-readback-cebde49f-20261214",
+  "request_id": "clarity-r2-stage-retry-cebde49f-20261215",
   "expected_head": "cebde49fa8888053c8cc7411e72add0b00312e75",
   "manifest_sha256": "80446cc873be9ccd5d1c58cabe9fa42b67ee49979d950946bb21330dca2ea7a7"
 }
