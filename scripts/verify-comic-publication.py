@@ -13,7 +13,13 @@ def verify(receipt, live, commit):
         raise ValueError('Unexpected catalog in build receipt')
     if ('ixiv', 552) in ids_and_counts:
         book = next(book for book in receipt['books'] if book['id'] == 'ixiv')
-        if book.get('publisherRelease') != 'ixiv-chapter-clarity-61a1d4c397a2':
+        clarity_id = 'ixiv-chapter-clarity-61a1d4c397a2'
+        if book.get('publisherRelease') == clarity_id + '-recovery':
+            if (book.get('contentRevision') != clarity_id or
+                    book.get('mediaCommit') != '6007f509a6b9607f2c97fe4be4ad9168a3912eb8' or
+                    book.get('pdfSha256') != 'd1927410a5ab2c459620ae66eb88d63b4d6c47f21d6e17e483848fa675ad5baf'):
+                raise ValueError('Clarity recovery assets differ from the approved release')
+        elif book.get('publisherRelease') != clarity_id:
             raise ValueError('The 552-page catalog requires the exact Clarity release')
     if receipt['books'][0]['label'] != 'Full collection':
         raise ValueError('Legacy collection label changed')
