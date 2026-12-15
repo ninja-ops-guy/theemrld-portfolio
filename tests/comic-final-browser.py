@@ -19,7 +19,7 @@ MANIFEST = json.loads((ROOT / 'src/data/comic-current-editions.json').read_text(
 LABELS = json.loads((ROOT / 'src/data/comic-display-labels.json').read_text(encoding='utf-8'))
 SERVING = json.loads((ROOT / 'src/data/comic-collection-serving.json').read_text(encoding='utf-8'))
 LEGACY_COUNTS = {'g': 318, 'xiii-r': 52, 'xiv': 133}
-IXIV_RELEASE = 'ixiv-chapter-clarity-61a1d4c397a2'
+IXIV_RELEASE = 'ixiv-chapter-clarity-61a1d4c397a2-recovery'
 BOOK_COUNTS = dict(LEGACY_COUNTS)
 if MANIFEST['books'].get('ixiv', {}).get('publisherRelease') == IXIV_RELEASE:
     BOOK_COUNTS['ixiv'] = 552

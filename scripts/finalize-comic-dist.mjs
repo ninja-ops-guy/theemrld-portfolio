@@ -55,8 +55,16 @@ export async function finalizePublication(distRoot = path.join(ROOT, 'dist')) {
     && ['ixiv-pacing-918d11096784', 'ixiv-sequence-20261130'].includes(manifest.books.ixiv?.revision);
   if (pacing) { expected.g = 318; expected['xiii-r'] = 54; }
   const chapterOne = manifest.books.ixiv?.revision === 'ixiv-chapter-one-20261206';
-  const clarity = manifest.books.ixiv?.revision === 'ixiv-chapter-clarity-r2-20261213'
-    && manifest.books.ixiv?.publisherRelease === 'ixiv-chapter-clarity-61a1d4c397a2';
+  const book = manifest.books.ixiv;
+  const clarityId = 'ixiv-chapter-clarity-61a1d4c397a2';
+  const recovery = book?.publisherRelease === clarityId + '-recovery';
+  if (recovery && (book.contentRevision !== clarityId ||
+      book.mediaCommit !== '6007f509a6b9607f2c97fe4be4ad9168a3912eb8' ||
+      book.pdfSha256 !== 'd1927410a5ab2c459620ae66eb88d63b4d6c47f21d6e17e483848fa675ad5baf')) {
+    throw new Error('Clarity recovery assets differ from the approved release');
+  }
+  const clarity = book?.revision === 'ixiv-chapter-clarity-r2-20261213'
+    && (book.publisherRelease === clarityId || recovery);
   const opening = manifest.books.g?.revision === 'g-pacing-5508929170ca'
     && manifest.books['xiii-r']?.revision === 'xiii-r-opening-20261130'
     && (clarity || chapterOne || manifest.books.ixiv?.revision === 'ixiv-opening-20261130');
