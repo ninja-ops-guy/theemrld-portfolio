@@ -1,13 +1,26 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import * as SeekSlider from '@radix-ui/react-slider';
 import KBandStage from './KBandStage';
+import comicSource from '../data/comic-current-editions.json';
+import comicMigrations from '../data/comic-bookmark-migrations.json';
+import { comicResumeTarget } from '../lib/comicBookmarks';
+
 import { K_ZONE_LABELS, K_ZONE_PLAYLISTS, type KAudioZone } from '../data/kAudioZones';
 import { useKMusic } from './AsciiCityWorld';
 import { openBotbsReader } from '../../public/k-world/botbs-reader.js';
 import { songQuery, resolveSong } from '../../public/k-world/song-search.js';
 import { attachPlayAutocomplete, type PlayAutocomplete } from '../../public/k-world/play-autocomplete.js';
 import '../../public/k-world/play-autocomplete.css';
+
+// Match the public reader's release gate; unreleased books are never resume targets.
+const resumeBook = ['ixiv-9b2f94974027', 'ixiv-opening-a0f2b1be2cf4', 'ixiv-chapter-one-3d5b57a3fa4b', 'ixiv-chapter-clarity-61a1d4c397a2', 'ixiv-chapter-clarity-61a1d4c397a2-recovery'].includes(comicSource.books.ixiv?.publisherRelease ?? '')
+  ? comicSource.books.ixiv : comicSource.books.g;
+function savedComicTarget() {
+  try { return comicResumeTarget(resumeBook, comicMigrations, localStorage); }
+  catch { return null; }
+}
+
 
 interface Track {
   id: number;
@@ -587,6 +600,15 @@ export default function KTerminal({
   onAudioState,
 }: KTerminalProps = {}) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [savedComic, setSavedComic] = useState(savedComicTarget);
+  useEffect(() => {
+    const refresh = () => setSavedComic(savedComicTarget());
+    refresh();
+    window.addEventListener('focus', refresh);
+    window.addEventListener('storage', refresh);
+    return () => { window.removeEventListener('focus', refresh); window.removeEventListener('storage', refresh); };
+  }, [location.key]);
   const music = useKMusic();
   const { audio, catalogue, catalogueStatus, sendCommand, seek, playTrack: selectSharedTrack } = music;
   const [terminalParams] = useSearchParams();
@@ -882,7 +904,7 @@ export default function KTerminal({
   <span class="tc-command">artist</span>            - Open @${artistHandle} profile
   <span class="tc-command">techopshero</span>       - Launch TechOps Hero inside K Terminal
   <span class="tc-command">botbs</span>             - Open the private Borders of the Black Sky reader
-  <span class="tc-command">comic</span>             - Read the TechOps Hero comic
+  <span class="tc-command">comic</span>             - Read the TechOps Hero comic; comic resume continues your saved page
   <span class="tc-command">city</span>              - Exit terminal back to current city position
   <span class="tc-command">gallery</span>           - Return to gallery apse
   <span class="tc-command">auto on|off</span>       - Scene-synced K Terminal Auto DJ
@@ -1206,9 +1228,16 @@ Sequential Playback: ON (no overlap)`);
         openBotbsReader();
         break;
 
-      case 'comic':
-        navigate('/comic');
+      case 'comic': {
+        const target = savedComicTarget();
+        if (args.length && args.join(' ').toLowerCase() !== 'resume') {
+          addLine('Usage: comic | comic resume');
+          break;
+        }
+        if (args.length && !target) addLine('No saved page in the current collection. Opening the comic library.');
+        navigate(args.length && target ? target.href : '/comic');
         break;
+      }
 
       case 'techopshero': {
         setGameOpen(true);
@@ -1319,6 +1348,7 @@ Sequential Playback: ON (no overlap)`);
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/comic" className="kt-status">[READ COMIC]</Link>
+            {savedComic && <Link to={savedComic.href} className="kt-status">[RESUME COMIC · P. {savedComic.page}]</Link>}
             <a href={`${import.meta.env.BASE_URL}privacy.html`} className="kt-status">[PRIVACY]</a>
             {fromGallery && (
               <button

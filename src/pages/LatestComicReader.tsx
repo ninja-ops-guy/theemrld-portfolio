@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react';
 import source from '../data/comic-current-editions.json';
 import bookmarkMigrations from '../data/comic-bookmark-migrations.json';
+import { readComicBookmark, validPage } from '../lib/comicBookmarks';
 import displayLabels from '../data/comic-display-labels.json';
 import collection from '../data/comic-collection-serving.json';
 import ComicMusicBar from '../components/ComicMusicBar';
@@ -34,22 +35,9 @@ function readingImageUrl(book: Book, page: number, section: Section) {
   if (book.id !== 'g' || !book.mediaCommit || !folder) return imageUrl(book, page);
   return `${import.meta.env.BASE_URL}${collection.directory}/${book.mediaCommit}/${folder}/${String(page).padStart(3, '0')}.webp`;
 }
-function validPage(value: string | null, total: number) { const n=Number(value); return Number.isInteger(n) && n>=1 && n<=total ? n : 0; }
 function bookmark(book: Book) {
-  try {
-    const key = `techops-hero:${book.id}:${book.revision}:page`;
-    const saved = validPage(localStorage.getItem(key), book.pageCount);
-    if (saved) return saved;
-    const migrations = bookmarkMigrations as Record<string, {fromRevision: string; toRevision: string; pages: Record<string, number>; legacy?: {fromRevision: string; pages: Record<string, number>}[]}>;
-    const migration = migrations[book.id];
-    if (!migration || migration.toRevision !== book.revision) return 0;
-    for (const source of [migration, ...(migration.legacy ?? [])]) {
-      const old = localStorage.getItem(`techops-hero:${book.id}:${source.fromRevision}:page`);
-      const mapped = old ? source.pages[old] : 0;
-      if (mapped && validPage(String(mapped), book.pageCount)) return mapped;
-    }
-    return 0;
-  } catch { return 0; }
+  try { return readComicBookmark(book, bookmarkMigrations, localStorage); }
+  catch { return 0; }
 }
 
 let advisorySeen = false;
