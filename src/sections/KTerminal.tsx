@@ -5,6 +5,7 @@ import KBandStage from './KBandStage';
 import comicSource from '../data/comic-current-editions.json';
 import comicMigrations from '../data/comic-bookmark-migrations.json';
 import { comicResumeTarget } from '../lib/comicBookmarks';
+import { getComicReleaseEligibility } from '../lib/comicReleaseEligibility';
 
 import { K_ZONE_LABELS, K_ZONE_PLAYLISTS, type KAudioZone } from '../data/kAudioZones';
 import { useKMusic } from './AsciiCityWorld';
@@ -14,8 +15,8 @@ import { attachPlayAutocomplete, type PlayAutocomplete } from '../../public/k-wo
 import '../../public/k-world/play-autocomplete.css';
 
 // Match the public reader's release gate; unreleased books are never resume targets.
-const resumeBook = ['ixiv-9b2f94974027', 'ixiv-opening-a0f2b1be2cf4', 'ixiv-chapter-one-3d5b57a3fa4b', 'ixiv-chapter-clarity-61a1d4c397a2', 'ixiv-chapter-clarity-61a1d4c397a2-recovery'].includes(comicSource.books.ixiv?.publisherRelease ?? '')
-  ? comicSource.books.ixiv : comicSource.books.g;
+const { defaultEdition } = getComicReleaseEligibility(comicSource.books);
+const resumeBook = comicSource.books[defaultEdition];
 function savedComicTarget() {
   try { return comicResumeTarget(resumeBook, comicMigrations, localStorage); }
   catch { return null; }
