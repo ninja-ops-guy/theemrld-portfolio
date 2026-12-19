@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Maximize2, 
 import source from '../data/comic-current-editions.json';
 import bookmarkMigrations from '../data/comic-bookmark-migrations.json';
 import { readComicBookmark, validPage } from '../lib/comicBookmarks';
+import { getComicReleaseEligibility } from '../lib/comicReleaseEligibility';
 import displayLabels from '../data/comic-display-labels.json';
 import collection from '../data/comic-collection-serving.json';
 import ComicMusicBar from '../components/ComicMusicBar';
@@ -18,10 +19,7 @@ type Book = { id: string; label: string; title: string; pageCount: number; revis
 const books = Object.fromEntries(Object.entries(source.books).map(([id, book]) => [id, {
   ...book, ...displayLabels[id as keyof typeof displayLabels],
 }])) as Record<string, Book>;
-const legacyEditions = ['g', 'xiii-r', 'xiv'];
-const ixivReady = ['ixiv-9b2f94974027', 'ixiv-opening-a0f2b1be2cf4', 'ixiv-chapter-one-3d5b57a3fa4b', 'ixiv-chapter-clarity-61a1d4c397a2', 'ixiv-chapter-clarity-61a1d4c397a2-recovery'].includes(books.ixiv?.publisherRelease ?? '');
-const editionOrder = ixivReady ? ['ixiv', ...legacyEditions] : legacyEditions;
-const defaultEdition = ixivReady ? 'ixiv' : 'g';
+const { editionOrder, defaultEdition } = getComicReleaseEligibility(source.books);
 const base = import.meta.env.BASE_URL + 'techops-comic/';
 // Page 29 of revised XIII uses the corrected Felicia/grandfather tea-table panel.
 // Other pages remain pinned to their original immutable media releases.
