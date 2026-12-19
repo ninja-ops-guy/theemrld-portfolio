@@ -13,7 +13,7 @@ async function loadHelper(name) {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 }
 const { readComicBookmark, comicResumeTarget } = await loadHelper('comicBookmarks');
-const { APPROVED_COMBINED_COMIC_RELEASES, getComicReleaseEligibility } = await loadHelper('comicReleaseEligibility');
+const { APPROVED_COMBINED_COMIC_RELEASES, getComicReleaseEligibility, getNextComicEdition } = await loadHelper('comicReleaseEligibility');
 const book = { id: 'ixiv', revision: 'current', pageCount: 552 };
 const storage = values => ({ getItem: key => values[key] ?? null });
 const key = revision => `techops-hero:ixiv:${revision}:page`;
@@ -144,19 +144,32 @@ test('unpublished combined bookmarks and migrations cannot override approved G f
     { page: newG, href: `/comic?edition=g&page=${newG}` });
 });
 
+test('end-of-edition continuation preserves legacy order without restarting IXIV', () => {
+  for (const books of [manifest, { ...manifest, ixiv: undefined }]) {
+    const { editionOrder } = getComicReleaseEligibility(books);
+    assert.equal(getNextComicEdition(editionOrder, 'g'), 'xiii-r');
+    assert.equal(getNextComicEdition(editionOrder, 'xiii-r'), 'xiv');
+    for (const id of ['xiv', 'ixiv', 'chorus', 'unknown']) {
+      assert.equal(getNextComicEdition(editionOrder, id), undefined, id);
+    }
+  }
+});
+
 test('terminal, reader and route all consume shared eligibility rather than local release lists', () => {
   const read = path => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
   const terminal = read('sections/KTerminal.tsx');
   const reader = read('pages/LatestComicReader.tsx');
   const route = read('pages/TechOpsComic.tsx');
   for (const source of [terminal, reader, route]) {
-    assert.match(source, /import \{ getComicReleaseEligibility \} from '\.\.\/lib\/comicReleaseEligibility';/);
+    assert.match(source, /import \{ getComicReleaseEligibility(?:, getNextComicEdition)? \} from '\.\.\/lib\/comicReleaseEligibility';/);
     for (const release of approved) assert.ok(!source.includes(release), release);
   }
   assert.match(terminal, /const \{ defaultEdition \} = getComicReleaseEligibility\(comicSource\.books\)/);
   assert.match(terminal, /const resumeBook = comicSource\.books\[defaultEdition\]/);
   assert.match(reader, /const \{ editionOrder, defaultEdition \} = getComicReleaseEligibility\(source\.books\)/);
   assert.match(reader, /editionOrder\.includes\(requested\) \? requested : defaultEdition/);
+  assert.match(reader, /const next = getNextComicEdition\(editionOrder, id\)/);
+  assert.doesNotMatch(reader, /\blegacyEditions\b/);
   assert.match(route, /const \{ editionOrder \} = getComicReleaseEligibility\(source\.books\)/);
   assert.match(route, /edition !== null && editionOrder\.includes\(edition\)/);
   // Unrecognized deep links must not transfer their page to a fallback edition.

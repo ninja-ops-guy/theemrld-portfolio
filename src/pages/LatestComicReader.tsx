@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Maximize2, 
 import source from '../data/comic-current-editions.json';
 import bookmarkMigrations from '../data/comic-bookmark-migrations.json';
 import { readComicBookmark, validPage } from '../lib/comicBookmarks';
-import { getComicReleaseEligibility } from '../lib/comicReleaseEligibility';
+import { getComicReleaseEligibility, getNextComicEdition } from '../lib/comicReleaseEligibility';
 import displayLabels from '../data/comic-display-labels.json';
 import collection from '../data/comic-collection-serving.json';
 import ComicMusicBar from '../components/ComicMusicBar';
@@ -167,7 +167,7 @@ function ComicReader() {
     setOriginalFailure('');
     setRetry(attempt => attempt + 1);
   };
-  const next=id === 'ixiv' ? undefined : legacyEditions[legacyEditions.indexOf(id)+1];
+  const next = getNextComicEdition(editionOrder, id);
   return <main className={'comic-shell comic-current '+(page?'comic-reading':'')}>
     {showIntro && <dialog ref={dialog} className="comic-reel" aria-label={volumeIntro ? 'Volume XIII opening animation' : 'Tech Ops Hero introduction'} onCancel={()=>setIntro(false)}>
       {volumeIntro ? <video

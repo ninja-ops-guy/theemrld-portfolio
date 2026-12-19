@@ -16,3 +16,9 @@ export function getComicReleaseEligibility(books: ReleaseBooks) {
   const defaultEdition: 'ixiv' | 'g' = ixivReady ? 'ixiv' : 'g';
   return { editionOrder, defaultEdition };
 }
+
+// The combined edition already contains all volumes; do not restart at G.
+export function getNextComicEdition(editionOrder: readonly string[], id: string) {
+  const index = editionOrder.indexOf(id);
+  return id === 'ixiv' || index < 0 ? undefined : editionOrder[index + 1];
+}
