@@ -207,7 +207,7 @@ export default function AsciiCityWorld({ children }: { children: ReactNode }) {
     {children}
     {started && <iframe
       ref={frame} src={source}
-      title={providerVisible ? 'SoundCloud soundtrack controls' : 'K // THE EMRLD — shared world and music player'}
+      title={providerVisible ? 'SoundCloud soundtrack controls' : 'K World — shared world and music player'}
       allow="autoplay; fullscreen" referrerPolicy="strict-origin-when-cross-origin"
       tabIndex={worldVisible || providerVisible ? 0 : -1} aria-hidden={!worldVisible && !providerVisible} inert={!worldVisible && !providerVisible}
       className={worldVisible ? 'k-session-frame' : providerVisible ? 'k-session-frame k-session-frame-provider' : 'k-session-frame k-session-frame-background'}

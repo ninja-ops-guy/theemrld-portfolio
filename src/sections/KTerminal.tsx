@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import * as SeekSlider from '@radix-ui/react-slider';
+import { BookOpen, Headphones, Orbit, Pause, Play } from 'lucide-react';
+import './KTerminalEntry.css';
 import KBandStage from './KBandStage';
 import comicSource from '../data/comic-current-editions.json';
 import comicMigrations from '../data/comic-bookmark-migrations.json';
@@ -113,16 +115,21 @@ const despairAlbumUrl = 'https://soundcloud.com/raikouno/sets/despair-nights-dri
 const artistProfileUrl = 'https://soundcloud.com/raikouno';
 
 const bootMessages = [
-  'BIOS DATE 04/08/26 14:22:55 VER 1.0.2',
+  'DEFIED STARS  //  K TERMINAL',
   'CPU: NEURAL-NET PROCESSOR TYPE A-1',
   '640K RAM SYSTEM... OK',
-  'SOUNDCLOUD API MODULE... DETECTED',
+  'MOUNTING TECHOPS HERO ARCHIVE...',
   'INITIALIZING AUDIO SUBSYSTEM...',
-  `Loading @${artistHandle} profile...`,
-  'MOUNTING VIRTUAL FILESYSTEM...',
-  'ESTABLISHING SECURE CONNECTION...',
-  `TARGET: @${artistHandle}`,
+  'CONNECTING WORLD PORTALS...',
   'SYSTEM READY.',
+];
+
+// Keep this in memory only. Back from the comic or a portal should feel instant.
+let bootComplete = false;
+const welcomeLines: TerminalLine[] = [
+  { text: 'Artist profile  /  ', artistProfile: true },
+  { text: terminalHtml('Type <span class="tc-cyan">play</span> and a song name, or choose a track below.') },
+  { text: terminalHtml('<span class="tc-cyan">list</span>  tracks  ·  <span class="tc-cyan">help</span>  all commands') },
 ];
 
 // Sorted by SoundCloud play count (most popular first) — from raikouno/popular-tracks
@@ -629,11 +636,13 @@ export default function KTerminal({
   const catalogueSignatureRef = useRef('');
   const lastAudioErrorRef = useRef<string | null>(null);
 
-  const [lines, setLines] = useState<TerminalLine[]>([]);
+  const [lines, setLines] = useState<TerminalLine[]>(welcomeLines);
   const trailerRef = useRef<HTMLVideoElement>(null);
   const [trailerEnded, setTrailerEnded] = useState(false);
-  const [bootPhase, setBootPhase] = useState<'booting' | 'done'>('booting');
-  const [bootText, setBootText] = useState('');
+  const [bootStep, setBootStep] = useState(() =>
+    bootComplete || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? bootMessages.length : 0
+  );
+  const bootPhase = bootStep < bootMessages.length ? 'booting' : 'done';
   const [inputValue, setInputValue] = useState('');
   const [tracks, setTracks] = useState<Track[]>(defaultTracks);
   const suggestionsRef = useRef<HTMLDivElement>(null);
@@ -680,7 +689,6 @@ export default function KTerminal({
 
   useEffect(() => { playbackPositionRef.current = audio.position; }, [audio.position]);
 
-  const bootIndexRef = useRef(0);
   const STORAGE_KEY = 'k-terminal:tracks:v3';
   const SETTINGS_KEY = 'k-terminal:audio-settings:v1';
 
@@ -714,31 +722,27 @@ export default function KTerminal({
 
   // Low-FPS terminal art clock: intentionally stepped to preserve the retro CRT feel.
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !ritualEnabled) return;
     const timer = window.setInterval(() => setAsciiTick((n) => (n + 1) % 240), Math.max(50, Math.round(1000 / ritualFps)));
     return () => window.clearInterval(timer);
-  }, [ritualFps]);
+  }, [ritualFps, ritualEnabled]);
 
-  // Boot sequence
+  // Render a prefix of fixed lines. No deferred updater reads a mutable index.
   useEffect(() => {
-    const bootSequence = () => {
-      if (bootIndexRef.current < bootMessages.length) {
-        setBootText((prev) => prev + bootMessages[bootIndexRef.current] + '\n');
-        bootIndexRef.current++;
-        setTimeout(bootSequence, Math.random() * 300 + 100);
-      } else {
-        setTimeout(() => {
-          setBootPhase('done');
-          showWelcome();
-        }, 500);
-      }
-    };
-    bootSequence();
-  }, []);
+    if (bootStep >= bootMessages.length) {
+      bootComplete = true;
+      return;
+    }
+    const timer = window.setTimeout(() => setBootStep(bootStep + 1),
+      bootStep === bootMessages.length - 1 ? 300 : 125);
+    return () => window.clearTimeout(timer);
+  }, [bootStep]);
 
-  // Keep input focused
+  // Keep type-to-command on desktop without scrolling past the welcome or
+  // bringing up the software keyboard on a visitor's first touch.
   useEffect(() => {
-    if (bootPhase === 'done') {
-      inputRef.current?.focus();
+    if (bootPhase === 'done' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      inputRef.current?.focus({ preventScroll: true });
     }
   }, [bootPhase]);
 
@@ -768,21 +772,6 @@ export default function KTerminal({
   const addLine = useCallback((text: string, className?: string) => {
     setLines((prev) => [...prev, { text: terminalHtml(text), className }]);
   }, []);
-
-  const showWelcome = useCallback(() => {
-    addLine('========================================', 'cyan');
-    addLine('  K TERMINAL v2.0.77', 'cyan');
-    addLine('========================================', 'cyan');
-    addLine('');
-    setLines((prev) => [...prev, { text: 'Artist Profile: ', artistProfile: true }]);
-    addLine('');
-    addLine('<span class="tc-success">[SYNC]</span> Latest releases update automatically. Type sync to check now.');
-    addLine('Type <span class="tc-command">latest</span> to play the newest verified track, then <span class="tc-command">background on</span> to keep listening in the comic.');
-    addLine('Type <span class="tc-command">\'list\'</span> to see available tracks.');
-    addLine('Type <span class="tc-command">\'help\'</span> for all commands.');
-    addLine('Or <span class="tc-cyan">CLICK on any track below to play</span>');
-    addLine('');
-  }, [addLine]);
 
   const timeDisplay = `${formatTime(Math.floor(audio.position / 1000))} / ${formatTime(Math.floor(audio.duration / 1000))}`;
 
@@ -1275,7 +1264,7 @@ Sequential Playback: ON (no overlap)`);
       if (!value) return;
       const parts = value.split(/\s+/).filter(Boolean);
       const [rawCommand, ...rawArgs] = parts;
-      const commandHtml = `<span class="tc-prompt"><span class="kt-bashrc-mark">⌐▀͡ ̯ʖ▀)︻̷┻̿═━一</span> <span class="kt-bashrc-k">k</span><span class="kt-bashrc-at">@</span><span class="kt-bashrc-the">the</span><span class="kt-bashrc-emrld">emrld</span></span> <span class="tc-shell-op">$</span> <span class="tc-command-name">${rawCommand}</span>${rawArgs.length ? ' <span class="tc-arg">' + rawArgs.join(' ') + '</span>' : ''}`;
+      const commandHtml = `<span class="tc-prompt"><span class="kt-bashrc-mark">⌐▀͡ ̯ʖ▀)︻̷┻̿═━一</span> <span class="kt-bashrc-k">k</span><span class="kt-bashrc-at">@</span><span class="kt-bashrc-the">defied_</span><span class="kt-bashrc-emrld">stars</span></span> <span class="tc-shell-op">$</span> <span class="tc-command-name">${rawCommand}</span>${rawArgs.length ? ' <span class="tc-arg">' + rawArgs.join(' ') + '</span>' : ''}`;
       addLine(commandHtml, 'command');
       setInputValue('');
       autocompleteRef.current?.dismiss();
@@ -1308,11 +1297,17 @@ Sequential Playback: ON (no overlap)`);
 
   if (bootPhase === 'booting') {
     return (
-      <div className="kt-boot-overlay">
-        <pre className="kt-boot-text">{bootText}</pre>
-      </div>
+      <main className="kt-boot-overlay" aria-label="Starting K Terminal">
+        <pre className="kt-boot-text">{bootMessages.slice(0, bootStep + 1).join('\n')}</pre>
+        <button type="button" onClick={() => setBootStep(bootMessages.length)}>[ Skip boot ]</button>
+      </main>
     );
   }
+
+  const resumeAudio = audio.status === 'paused' && !!currentTrack;
+  const loading = audio.status === 'loading';
+  const ListenIcon = isPlaying ? Pause : resumeAudio ? Play : Headphones;
+  const listenLabel = isPlaying ? 'Pause' : loading ? 'Loading…' : resumeAudio ? 'Resume' : 'Listen';
 
   return (
     <div className="kt-body">
@@ -1342,86 +1337,37 @@ Sequential Playback: ON (no overlap)`);
       )}
 
       <div className="kt-container">
-        {/* Header */}
-        <div className="kt-header">
-          <div className="kt-title kt-glitch">
-            K Terminal <span className="kt-artist-badge">THEEMRLD</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link to="/comic" className="kt-status">[READ COMIC]</Link>
-            {savedComic && <Link to={savedComic.href} className="kt-status">[RESUME COMIC · P. {savedComic.page}]</Link>}
-            <a href={`${import.meta.env.BASE_URL}privacy.html`} className="kt-status">[PRIVACY]</a>
-            {fromGallery && (
-              <button
-                type="button"
-                className="kt-gallery-exit"
-                onClick={() => { if (embedded && onExitToCity) onExitToCity(); else navigate('/k/city'); }}
-                title="Exit K Terminal and return to K//CITY at the apse computer"
-              >
-                [EXIT → CITY]
-              </button>
-            )}
-            <Link
-              to="/"
-              className="kt-status hover:text-[#00ffff] transition-colors duration-300"
-              style={{ textDecoration: 'none' }}
-            >
-              [&larr; PORTFOLIO]
-            </Link>
-            <div className="kt-status">
-              [SYSTEM: ONLINE] [AUTO DJ: {autoDj ? 'ON' : 'OFF'}] [ZONE: {audioZoneLabel(worldAudioZone || audio.zone)}]{pendingZone ? ` [NEXT: ${audioZoneLabel(pendingZone)}]` : ''} [AUDIO: <span className={`kt-audio-${audioStatus === 'PLAYING' ? 'success' : audioStatus === 'PAUSED' ? 'warning' : 'error'}`}>{audioStatus}</span>]
+        <header className="kt-header">
+          <div className="kt-mast">
+            <h1 className="kt-title">K Terminal<span aria-hidden="true" className="kt-cursor" /></h1>
+            <span className="kt-artist-badge"><span aria-hidden="true">✦</span> Defied Stars</span>
+            <div className="kt-tools">
+              {savedComic && <Link to={savedComic.href}>[RESUME COMIC · P. {savedComic.page}]</Link>}
+              {fromGallery && <button type="button" onClick={() => {
+                if (embedded && onExitToCity) onExitToCity();
+                else navigate('/k/city');
+              }}>[EXIT → CITY]</button>}
+              <a href={`${import.meta.env.BASE_URL}privacy.html`}>[PRIVACY]</a>
+              <Link to="/">[PORTFOLIO]</Link>
             </div>
           </div>
-        </div>
+          <p className="kt-welcome">Welcome to K Terminal. The music, memories and worlds of <strong>TechOps Hero</strong>.</p>
+          <nav className="kt-launch" aria-label="Start here">
+            <button type="button" disabled={loading}
+              onClick={() => executeCommand(isPlaying ? 'pause' : resumeAudio ? 'resume' : 'latest', [])}>
+              <ListenIcon aria-hidden="true" size={20} />{listenLabel}
+            </button>
+            <Link to="/comic"><BookOpen aria-hidden="true" size={20} />Read the story</Link>
+            <Link to="/k/city"><Orbit aria-hidden="true" size={20} />Explore the world</Link>
+          </nav>
+        </header>
 
-        {/* Living ASCII sigils / world portals */}
-        <div className={`kt-ascii-deck ${ritualEnabled ? "kt-ritual-on" : "kt-ritual-off"} ${isPlaying ? "kt-ritual-playing" : "kt-ritual-idle"}`} style={{ ["--ritual-power" as any]: ritualIntensity / 100 }} aria-label="audio-reactive animated world portals">
-          <button type="button" className="kt-ascii-card kt-taino-card" onClick={() => enterWorldScene('spring')} title="Enter SOL//TROPICAL: sunlit jungle coast and temple ruins">
-            <span className="kt-ascii-label">☉ TAINO://PETROGLYPH·SOL · RELIEF.EXE</span>
-            <span className="kt-scene-tag">SOL // TROPICAL TEMPLE</span>
-            <div className="kt-taino-stage">
-              {!isPlaying && <pre className="kt-taino-noise">{renderIdleHashFrame(asciiTick)}</pre>}
-              <pre className="kt-taino-symbol">{renderTainoFrame(asciiTick)}</pre>
-            </div>
-          </button>
-          <button type="button" className="kt-ascii-card kt-globe-card" onClick={() => enterWorldScene('summer')} title="Enter EMERALD HALO: circular bio-cyber garden and ring habitat">
-            <span className="kt-ascii-label">☿ TORUS://ORBIT·RING · MUNDUS.EXE</span>
-            <span className="kt-scene-tag">TORUS // EMERALD HALO</span>
-            <div className="kt-globe-stage">
-              <pre className="kt-globe">{renderTorusFrame(asciiTick)}</pre>
-            </div>
-          </button>
-          <button type="button" className="kt-ascii-card kt-diamond-card" onClick={() => enterWorldScene('autumn')} title="Enter PRISM CAVERNS: crystalline data quarry and cyan cathedral">
-            <span className="kt-ascii-label">◇ DIAMOND://CARBON·PRISM · LAPIS.EXE</span>
-            <span className="kt-scene-tag">DIAMOND // PRISM CAVERNS</span>
-            <div className="kt-diamond-stage">
-              <pre className="kt-diamond">{renderDiamondFrame(asciiTick)}</pre>
-            </div>
-          </button>
-          <button type="button" className="kt-ascii-card kt-tesseract-card" onClick={() => enterWorldScene('winter')} title="Enter CRIMSON HYPERCUBE: impossible 4D reactor labyrinth">
-            <span className="kt-ascii-label">🜔 TESSERACT://4D·HYPERCUBE · SEAL.EXE</span>
-            <span className="kt-scene-tag">TESSERACT // RED LABYRINTH</span>
-            <div className="kt-tesseract-stage">
-              <pre className="kt-tesseract-face">{renderTesseractFrame(asciiTick, isPlaying ? ritualIntensity : 24)}</pre>
-            </div>
-          </button>
-          <button type="button" className="kt-ascii-card kt-moon-card" onClick={() => enterWorldScene('dark')} title="Enter LUNAR OUTPOST: moon surface, craters, lander and Earth horizon">
-            <span className="kt-ascii-label">☽ MOON://CRATER·ORBIT · SELENE.EXE</span>
-            <span className="kt-scene-tag">MOON // LUNAR OUTPOST</span>
-            <div className="kt-moon-stage">
-              <pre className="kt-moon">{renderMoonFrame(asciiTick)}</pre>
-            </div>
-          </button>
-          <button type="button" className="kt-ascii-card kt-rocket-card" onClick={() => enterWorldScene('light')} title="Enter K-01 ORBITAL: walkable space station with docking ring and observation deck">
-            <span className="kt-ascii-label">△ ROCKET://ASCENT·VECTOR · APOLLO.EXE</span>
-            <span className="kt-scene-tag">ROCKET // K-01 STATION</span>
-            <div className="kt-rocket-stage">
-              <pre className="kt-rocket">{renderRocketFrame(asciiTick)}</pre>
-            </div>
-          </button>
+        <div className="kt-status">
+          <span>[SYSTEM ONLINE]</span>
+          <span>[AUTO DJ {autoDj ? 'ON' : 'OFF'}]</span>
+          <span>[{audioZoneLabel(worldAudioZone || audio.zone)}]</span>
+          <span role="status">[{audioStatus}]{currentTrack && ` ${currentTrack.title}`}</span>
         </div>
-
-        {/* CLI console — intentionally directly beneath the projection deck */}
         <div className="kt-cli-console">
         {/* Terminal */}
         <div className="kt-terminal" ref={terminalRef}>
@@ -1442,20 +1388,20 @@ Sequential Playback: ON (no overlap)`);
 
         {/* Input */}
         <div className="kt-input-line">
-          <span className="kt-prompt"><span className="kt-bashrc"><span className="kt-bashrc-mark">⌐▀͡ ̯ʖ▀)︻̷┻̿═━一</span> <span className="kt-bashrc-k">k</span><span className="kt-bashrc-at">@</span><span className="kt-bashrc-the">the</span><span className="kt-bashrc-emrld">emrld</span></span><span className="kt-shell-op">$</span></span>
+          <span className="kt-prompt"><span className="kt-bashrc"><span className="kt-bashrc-mark">⌐▀͡ ̯ʖ▀)︻̷┻̿═━一</span> <span className="kt-bashrc-k">k</span><span className="kt-bashrc-at">@</span><span className="kt-bashrc-the">defied_</span><span className="kt-bashrc-emrld">stars</span></span><span className="kt-shell-op">$</span></span>
           <input
             ref={inputRef}
             type="text"
             className="kt-input"
             aria-label="K Terminal command"
             placeholder="play a song name"
+            autoCapitalize="none"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             onKeyUp={(e) => e.stopPropagation()}
             onKeyPress={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
-            autoFocus
             autoComplete="off"
             spellCheck={false}
           />
@@ -1478,6 +1424,54 @@ Sequential Playback: ON (no overlap)`);
           trackTitle={currentTrack?.title}
           enabled={bandEnabled}
         />
+
+        <h2 className="kt-portals-title">World portals <span>Choose a place to walk through</span></h2>
+        {/* Living ASCII sigils / world portals */}
+        <div className={`kt-ascii-deck ${ritualEnabled ? "kt-ritual-on" : "kt-ritual-off"} ${isPlaying ? "kt-ritual-playing" : "kt-ritual-idle"}`} style={{ ["--ritual-power" as any]: ritualIntensity / 100 }} aria-label="audio-reactive animated world portals">
+          <button type="button" className="kt-ascii-card kt-taino-card" aria-label="Enter Tropical Temple" onClick={() => enterWorldScene('spring')} title="Enter SOL//TROPICAL: sunlit jungle coast and temple ruins">
+            <span className="kt-ascii-label">☉ TAINO://PETROGLYPH·SOL · RELIEF.EXE</span>
+            <span className="kt-scene-tag">SOL // TROPICAL TEMPLE</span>
+            <div className="kt-taino-stage" aria-hidden="true">
+              {!isPlaying && <pre className="kt-taino-noise">{renderIdleHashFrame(asciiTick)}</pre>}
+              <pre className="kt-taino-symbol">{renderTainoFrame(asciiTick)}</pre>
+            </div>
+          </button>
+          <button type="button" className="kt-ascii-card kt-globe-card" aria-label="Enter Emerald Halo" onClick={() => enterWorldScene('summer')} title="Enter EMERALD HALO: circular bio-cyber garden and ring habitat">
+            <span className="kt-ascii-label">☿ TORUS://ORBIT·RING · MUNDUS.EXE</span>
+            <span className="kt-scene-tag">TORUS // EMERALD HALO</span>
+            <div className="kt-globe-stage" aria-hidden="true">
+              <pre className="kt-globe">{renderTorusFrame(asciiTick)}</pre>
+            </div>
+          </button>
+          <button type="button" className="kt-ascii-card kt-diamond-card" aria-label="Enter Prism Caverns" onClick={() => enterWorldScene('autumn')} title="Enter PRISM CAVERNS: crystalline data quarry and cyan cathedral">
+            <span className="kt-ascii-label">◇ DIAMOND://CARBON·PRISM · LAPIS.EXE</span>
+            <span className="kt-scene-tag">DIAMOND // PRISM CAVERNS</span>
+            <div className="kt-diamond-stage" aria-hidden="true">
+              <pre className="kt-diamond">{renderDiamondFrame(asciiTick)}</pre>
+            </div>
+          </button>
+          <button type="button" className="kt-ascii-card kt-tesseract-card" aria-label="Enter Red Labyrinth" onClick={() => enterWorldScene('winter')} title="Enter CRIMSON HYPERCUBE: impossible 4D reactor labyrinth">
+            <span className="kt-ascii-label">🜔 TESSERACT://4D·HYPERCUBE · SEAL.EXE</span>
+            <span className="kt-scene-tag">TESSERACT // RED LABYRINTH</span>
+            <div className="kt-tesseract-stage" aria-hidden="true">
+              <pre className="kt-tesseract-face">{renderTesseractFrame(asciiTick, isPlaying ? ritualIntensity : 24)}</pre>
+            </div>
+          </button>
+          <button type="button" className="kt-ascii-card kt-moon-card" aria-label="Enter Lunar Outpost" onClick={() => enterWorldScene('dark')} title="Enter LUNAR OUTPOST: moon surface, craters, lander and Earth horizon">
+            <span className="kt-ascii-label">☽ MOON://CRATER·ORBIT · SELENE.EXE</span>
+            <span className="kt-scene-tag">MOON // LUNAR OUTPOST</span>
+            <div className="kt-moon-stage" aria-hidden="true">
+              <pre className="kt-moon">{renderMoonFrame(asciiTick)}</pre>
+            </div>
+          </button>
+          <button type="button" className="kt-ascii-card kt-rocket-card" aria-label="Enter K-01 Station" onClick={() => enterWorldScene('light')} title="Enter K-01 ORBITAL: walkable space station with docking ring and observation deck">
+            <span className="kt-ascii-label">△ ROCKET://ASCENT·VECTOR · APOLLO.EXE</span>
+            <span className="kt-scene-tag">ROCKET // K-01 STATION</span>
+            <div className="kt-rocket-stage" aria-hidden="true">
+              <pre className="kt-rocket">{renderRocketFrame(asciiTick)}</pre>
+            </div>
+          </button>
+        </div>
 
         {/* Visualizer */}
         <div className="kt-visualizer-container" style={{ display: visualizerEnabled ? 'block' : 'none' }}>
@@ -1588,6 +1582,7 @@ Sequential Playback: ON (no overlap)`);
           color: #00ff41;
           font-family: 'Share Tech Mono', monospace;
           height: 100vh;
+          height: 100dvh;
           overflow: hidden;
           position: relative;
         }
@@ -1646,29 +1641,8 @@ Sequential Playback: ON (no overlap)`);
           90% { opacity: 0.91513; } 95% { opacity: 0.15313; } 100% { opacity: 0.16754; }
         }
 
-        .kt-boot-overlay {
-          position: fixed;
-          top: 0; left: 0;
-          width: 100%; height: 100%;
-          background: #0d0208;
-          z-index: 100;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          font-family: 'VT323', monospace;
-        }
-        .kt-boot-text {
-          font-size: 20px;
-          max-width: 600px;
-          width: 90%;
-          color: #00ff41;
-          line-height: 1.8;
-        }
-
         .kt-container {
-          height: 100dvh;
-          min-height: 100vh;
+          height: 100%;
           display: flex;
           flex-direction: column;
           padding: 20px 58px;
@@ -1734,49 +1708,6 @@ Sequential Playback: ON (no overlap)`);
           opacity:.72;
         }
 
-        .kt-header {
-          border-bottom: 2px solid #00ff41;
-          padding-bottom: 10px;
-          margin-bottom: 20px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 10px;
-        }
-        .kt-title {
-          font-size: 24px;
-          text-shadow: 0 0 10px #00ff41;
-          animation: kt-pulse 2s infinite;
-        }
-        @keyframes kt-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
-        .kt-artist-badge {
-          display: inline-block;
-          background: rgba(0, 255, 255, 0.1);
-          border: 1px solid #00ffff;
-          color: #00ffff;
-          padding: 2px 8px;
-          margin-left: 10px;
-          font-size: 12px;
-          text-transform: uppercase;
-        }
-        .kt-status { font-size: 14px; color: #008f11; }
-        .kt-gallery-exit { background:rgba(176,0,255,.08); border:1px solid #b000ff; color:#d7a8ff; padding:4px 8px; font:inherit; font-size:12px; cursor:pointer; text-shadow:0 0 7px rgba(176,0,255,.7); }
-        .kt-gallery-exit:hover { background:rgba(176,0,255,.22); color:#fff; }
-        .kt-audio-success { color: #00ff41; }
-        .kt-audio-warning { color: #ffaa00; }
-        .kt-audio-error { color: #ff3333; }
-
-        .kt-glitch {
-          position: relative;
-          animation: kt-glitch-skew 1s infinite;
-        }
-        @keyframes kt-glitch-skew {
-          0% { transform: skew(0deg); } 20% { transform: skew(-2deg); }
-          40% { transform: skew(2deg); } 60% { transform: skew(0deg); }
-          80% { transform: skew(1deg); } 100% { transform: skew(0deg); }
-        }
-
         .kt-ascii-deck { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:10px; min-height:128px; flex:0 0 auto; }
         .kt-ascii-card { appearance:none; width:100%; padding:0; margin:0; color:inherit; font:inherit; text-align:left; cursor:pointer; position:relative; overflow:hidden; border:1px solid #008f11; background:radial-gradient(circle at 50% 50%,rgba(0,255,65,.08),rgba(13,2,8,.94) 68%); min-height:128px; transition:transform .14s ease,border-color .14s ease,filter .14s ease,box-shadow .14s ease; }
         .kt-ascii-card:hover,.kt-ascii-card:focus-visible { transform:translateY(-2px); filter:brightness(1.16); border-color:#00ffff; outline:none; box-shadow:inset 0 0 22px rgba(0,255,65,.12),0 0 14px rgba(0,255,255,.22); }
@@ -1784,7 +1715,7 @@ Sequential Playback: ON (no overlap)`);
         .kt-ascii-card { box-shadow:inset 0 0 22px rgba(0,255,65,.08),0 0 9px rgba(255,0,255,.08); }
         .kt-ascii-card::before { content:'☉  ☽  ☿  ♀  ♂  ♃  ♄  🜍  🜔'; position:absolute; left:0; right:0; bottom:3px; text-align:center; font-size:8px; letter-spacing:.18em; color:#00ffff; opacity:.32; text-shadow:0 0 6px #00ffff; animation:kt-sigil-stream 5s steps(16) infinite; }
         .kt-ascii-label { position:absolute; top:5px; left:8px; z-index:4; color:#008f11; font-size:10px; letter-spacing:.12em; max-width:72%; }
-        .kt-scene-tag { position:absolute; right:6px; bottom:13px; z-index:5; padding:2px 4px; border:1px solid rgba(0,255,255,.24); background:rgba(3,5,9,.82); color:#00ffff; font-size:7px; letter-spacing:.08em; text-shadow:0 0 6px rgba(0,255,255,.45); }
+        .kt-scene-tag { position:absolute; right:6px; bottom:13px; z-index:5; padding:2px 4px; border:1px solid rgba(0,255,255,.24); background:rgba(3,5,9,.82); color:#00ffff; font-size:12px; letter-spacing:.03em; text-shadow:0 0 6px rgba(0,255,255,.45); }
         .kt-taino-card .kt-ascii-label,.kt-taino-card .kt-scene-tag{color:#ffb000;border-color:rgba(255,176,0,.5);text-shadow:0 0 7px rgba(255,176,0,.72)}
         .kt-globe-card .kt-ascii-label,.kt-globe-card .kt-scene-tag{color:#00ff91;border-color:rgba(0,255,145,.5);text-shadow:0 0 7px rgba(0,255,145,.72)}
         .kt-diamond-card .kt-ascii-label,.kt-diamond-card .kt-scene-tag{color:#00ffff;border-color:rgba(0,255,255,.5);text-shadow:0 0 7px rgba(0,255,255,.72)}
@@ -1820,7 +1751,7 @@ Sequential Playback: ON (no overlap)`);
         @keyframes kt-binary-flash { 0%,45%{opacity:.12} 46%,100%{opacity:.42} }
         @keyframes kt-tesseract-pulse { 0%,100%{transform:scale(.96);filter:brightness(.92) contrast(1.08)} 50%{transform:scale(1.045);filter:brightness(1.35) contrast(1.22)} }
         .kt-ritual-off .kt-ascii-card * { animation-play-state:paused !important; }
-        .kt-ritual-idle .kt-ascii-card { opacity:.58; filter:saturate(.55) brightness(.72); }
+        .kt-ritual-idle .kt-ascii-card { filter:saturate(.9) brightness(.95); }
         .kt-ritual-playing .kt-taino-symbol { animation-duration:calc(2s - (var(--ritual-power) * .9s)); text-shadow:0 0 calc(7px + var(--ritual-power) * 16px) rgba(255,176,0,.92),0 0 15px rgba(0,255,65,.3); }
         .kt-ritual-playing .kt-globe { animation-duration:calc(6.5s - (var(--ritual-power) * 2.8s)); }\n        .kt-ritual-playing .kt-diamond { animation-duration:calc(4s - (var(--ritual-power) * 2s)); }
         .kt-ritual-playing .kt-tesseract-face { animation-duration:calc(2.2s - (var(--ritual-power) * 1.0s)); text-shadow:0 0 calc(7px + var(--ritual-power) * 16px) rgba(255,59,59,.98),0 0 calc(12px + var(--ritual-power) * 20px) rgba(255,0,90,.48); }
@@ -1828,7 +1759,13 @@ Sequential Playback: ON (no overlap)`);
         .kt-ritual-playing .kt-rocket { animation-duration:calc(2.0s - (var(--ritual-power) * .8s)); }
         .kt-ritual-playing .kt-eye { text-shadow:0 0 calc(7px + var(--ritual-power) * 15px) rgba(255,0,255,.9); }
         .kt-ascii-card::after { content:''; position:absolute; inset:0; pointer-events:none; opacity:.28; background-image:radial-gradient(circle,rgba(0,255,65,.65) 0 1px,transparent 1px); background-size:4px 4px; mix-blend-mode:screen; box-shadow:inset 0 0 0 1px rgba(255,176,0,.08); }
-        @media(max-width:768px){ .kt-ascii-deck{grid-template-columns:1fr 1fr;grid-auto-rows:188px;min-height:0;flex:none}.kt-ascii-card{min-height:188px;height:188px;flex:none}.kt-ascii-label{font-size:9px;line-height:1.25;max-width:68%}.kt-scene-tag{font-size:6px;bottom:12px}.kt-taino-symbol{font-size:7px}.kt-taino-noise{font-size:6px}.kt-moon,.kt-rocket{font-size:7px}.kt-tesseract-face{font-size:8px;line-height:.9} }
+        @media(max-width:768px){
+          .kt-ascii-deck { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+          .kt-ascii-card { min-height:108px; }
+          .kt-ascii-label, .kt-ascii-card::before { display:none; }
+          .kt-ascii-card > div { inset:0 0 22px; transform:scale(.78); }
+          .kt-scene-tag { left:0; right:0; bottom:0; text-align:center; font-size:clamp(10px,2.8vw,12px); letter-spacing:0; }
+        }
         @media(prefers-reduced-motion:reduce){ .kt-taino-symbol,.kt-taino-noise,.kt-tesseract-face,.kt-globe,.kt-diamond,.kt-moon,.kt-rocket,.kt-ascii-card::before{animation:none} }
 
         .kt-cli-console {
@@ -1857,8 +1794,8 @@ Sequential Playback: ON (no overlap)`);
           flex-shrink: 0;
         }
         @media (max-width: 768px) {
-          .kt-cli-console { min-height: 126px; max-height: 24vh; }
-          .kt-cli-console .kt-terminal { min-height: 72px; max-height: 15vh; }
+          .kt-cli-console { min-height: 154px; max-height: max(154px, 24vh); }
+          .kt-cli-console .kt-terminal { min-height: 92px; }
         }
 
         .kt-visualizer-container {
@@ -1978,8 +1915,9 @@ Sequential Playback: ON (no overlap)`);
           }
           .kt-track-plays { font-size: 12px; }
           .kt-container { padding: 10px; }
-          .kt-title { font-size: 18px; }
-          .kt-terminal { padding: 10px; font-size: 13px; }
+          .kt-cli-console .kt-terminal { padding: 8px; font-size: 14px; line-height: 1.3; }
+          .kt-input-line .kt-input { min-width:0; font-size:16px; }
+          .kt-input-line .kt-bashrc-mark { display:none; }
           .kt-click-play { padding: 10px; }
           .kt-visualizer-container { height: 80px; }
         }
