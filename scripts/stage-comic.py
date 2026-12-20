@@ -185,6 +185,17 @@ def stage(manifest_path, archive, candidate, media, receipt_path, expected_head,
     commands.git(candidate, 'merge-base', '--is-ancestor', original_head, 'HEAD')
     current_path = candidate / 'src/data/comic-current-editions.json'
     current = json.loads(current_path.read_text())
+    companion = {}
+    if m['id'] == 'ixiv-phone-r3-a802c46007f1':
+        # Registration alone cannot grant eligibility. The controller also
+        # blocks every mutation until the owner's iPhone review is complete.
+        eligibility = checks.joined(candidate, 'src/lib/comicReleaseEligibility.ts')
+        need("  'ixiv-phone-r3-a802c46007f1'," in eligibility.read_text().splitlines(),
+             'Phone R3 held pending reader eligibility review')
+        from phone_r3 import migrate
+        current, companion = migrate(candidate, current, m)
+        for name in companion:
+            checks.joined(candidate, name)
     branch = 'publisher/media/' + m['id']
     existing = commands.optional_ref(branch)
     # Validate metadata before any external write; existing source is verified below.
@@ -231,10 +242,12 @@ def stage(manifest_path, archive, candidate, media, receipt_path, expected_head,
                 need(commands.optional_ref(branch) is None, 'Another media staging appeared; inspect before retrying')
                 cas_push(commands, media, branch, '')
             need(commands.optional_ref(branch) == media_commit, 'Immutable media ref readback mismatch')
+        for name, data in companion.items():
+            (candidate / name).write_text(data, encoding='utf8')
         current_path.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + '\n')
         commands.git(candidate, 'config', 'user.name', 'github-actions[bot]')
         commands.git(candidate, 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
-        commands.git(candidate, 'add', '--', 'src/data/comic-current-editions.json')
+        commands.git(candidate, 'add', '--', 'src/data/comic-current-editions.json', *companion)
         if commands.git(candidate, 'diff', '--cached', '--name-only'):
             commands.git(candidate, 'commit', '-m', 'Bind verified comic source ' + m['id'])
         need(commands.api(f'pulls/{m["target"]["pr"]}')['head']['sha'] == original_head,
