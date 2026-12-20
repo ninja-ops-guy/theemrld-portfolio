@@ -128,6 +128,7 @@ function startLatestMusic(force=false){
    log('No dated @defied_stars releases available. The archive remains selectable, but is not current. Open the SoundCloud profile to hear recent uploads.','error');
    $('audio-next').textContent='Latest uploads unavailable — open @defied_stars on SoundCloud.';
    $('current-title').textContent='LATEST UPLOADS UNAVAILABLE';
+   if(hostTerminalVisible)parentMessage({type:'k-world:latest-unavailable'});
    toast('Latest uploads could not be verified. Use the SoundCloud profile link.');
   }
  })();

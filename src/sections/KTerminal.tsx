@@ -675,7 +675,7 @@ export default function KTerminal({
     duration: audio.duration,
     plays: tracks.find((track) => track.url === audio.current?.url)?.plays ?? 0,
   } : null;
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 768px), (pointer: coarse)').matches);
   const [gameOpen, setGameOpen] = useState(false);
   const playbackRate = audio.rate;
   const [visualizerEnabled, setVisualizerEnabled] = useState(true);
@@ -714,10 +714,11 @@ export default function KTerminal({
   useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tracks)); } catch (_) {} }, [tracks]);
   useEffect(() => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ volume, visualizerEnabled, visualizerBars, visualizerFps, playbackRate, ritualEnabled, ritualIntensity, ritualFps, bandEnabled, autoDj })); } catch (_) {} }, [volume, visualizerEnabled, visualizerBars, visualizerFps, playbackRate, ritualEnabled, ritualIntensity, ritualFps, bandEnabled, autoDj]);
 
-  // Detect mobile on mount
   useEffect(() => {
-    const mobile = /iPhone|iPad|iPod|Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    setIsMobile(mobile);
+    const mobile = window.matchMedia('(max-width: 768px), (pointer: coarse)');
+    const update = () => setIsMobile(mobile.matches);
+    mobile.addEventListener('change', update);
+    return () => mobile.removeEventListener('change', update);
   }, []);
 
   // Low-FPS terminal art clock: intentionally stepped to preserve the retro CRT feel.
@@ -1304,10 +1305,13 @@ Sequential Playback: ON (no overlap)`);
     );
   }
 
-  const resumeAudio = audio.status === 'paused' && !!currentTrack;
-  const loading = audio.status === 'loading';
+  const needsTap = audio.current?.provider === 'soundcloud' && audio.status === 'paused' && !audio.pausedByUser;
+  const retry = audio.status === 'error' && !!currentTrack;
+  const resumeAudio = (audio.status === 'paused' || retry) && !!currentTrack;
+  const loading = audio.status === 'loading' || audio.status === 'ready';
   const ListenIcon = isPlaying ? Pause : resumeAudio ? Play : Headphones;
-  const listenLabel = isPlaying ? 'Pause' : loading ? 'Loading…' : resumeAudio ? 'Resume' : 'Listen';
+  const listenLabel = isPlaying ? 'Pause' : loading ? 'Loading…' : needsTap ? 'Open player' :
+    retry ? 'Retry' : resumeAudio ? 'Resume' : 'Listen';
 
   return (
     <div className="kt-body">
@@ -1354,7 +1358,7 @@ Sequential Playback: ON (no overlap)`);
           <p className="kt-welcome">Welcome to K Terminal. The music, memories and worlds of <strong>TechOps Hero</strong>.</p>
           <nav className="kt-launch" aria-label="Start here">
             <button type="button" disabled={loading}
-              onClick={() => executeCommand(isPlaying ? 'pause' : resumeAudio ? 'resume' : 'latest', [])}>
+              onClick={() => needsTap ? music.openSoundCloud() : executeCommand(isPlaying ? 'pause' : resumeAudio ? 'resume' : 'latest', [])}>
               <ListenIcon aria-hidden="true" size={20} />{listenLabel}
             </button>
             <Link to="/comic"><BookOpen aria-hidden="true" size={20} />Read the story</Link>
@@ -1394,7 +1398,7 @@ Sequential Playback: ON (no overlap)`);
             type="text"
             className="kt-input"
             aria-label="K Terminal command"
-            placeholder="play a song name"
+            placeholder={isMobile ? 'latest' : 'play a song name'}
             autoCapitalize="none"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}

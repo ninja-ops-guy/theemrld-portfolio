@@ -34,6 +34,7 @@ def check_terminal_entry(browser):
     context = browser.new_context(viewport={'width': 320, 'height': 568}, is_mobile=True, has_touch=True)
     try:
         context.route('https://w.soundcloud.com/**', lambda route: route.abort())
+        context.route('**/latest-releases.json*', lambda route: route.abort())
         page = context.new_page()
         page.add_init_script("""
           if (window === window.top) {
@@ -61,6 +62,10 @@ def check_terminal_entry(browser):
             assert target.bounding_box()['height'] >= 44
         record('TERMINAL-MOBILE-ENTRY', page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         page.screenshot(path=str(OUT / 'terminal-mobile.png'))
+        launch.locator('button').tap()
+        expect(page.locator('.k-session-error')).to_contain_text('latest releases are unavailable', timeout=15000)
+        page.get_by_role('button', name='Dismiss music notice').tap()
+        record('TERMINAL-LISTEN-OFFLINE', True)
         launch.locator('a[href$="#/comic"]').tap()
         expect(page.get_by_role('dialog', name='Parental advisory')).to_be_visible(timeout=30000)
         page.go_back()
@@ -98,7 +103,7 @@ def check_terminal_seek(browser):
               options.callback();
               if (options.auto_play) widget.play();
             },
-            play() { paused = false; emit('PLAY', { currentPosition: position }); },
+            play() { if (!window.blockPlay) { paused = false; emit('PLAY', { currentPosition: position }); } },
             pause() { paused = true; emit('PAUSE', { currentPosition: position }); },
             getCurrentSound(callback) { callback({ permalink_url: url, duration: 90000 }); },
             getDuration(callback) { callback(90000); },
@@ -156,6 +161,16 @@ def check_terminal_seek(browser):
         expect(stage.get_by_text('Phrase start at 45.000 s.', exact=True)).to_have_count(0)
         expect(stage.get_by_label('Beat offset (ms)')).to_have_value('185')
         record('TERMINAL-PHRASE-START-PERSISTS', True)
+        page.locator('iframe.k-session-frame').evaluate('frame => { frame.contentWindow.blockPlay = true; }')
+        page.locator('.kt-track-item', has_text='Ghost town').first.click()
+        listen = page.locator('.kt-launch button')
+        expect(listen).to_have_text('Open player', timeout=12000)
+        listen.click()
+        player = page.frame_locator('iframe.k-session-frame-provider')
+        expect(player.locator('iframe[title^="SoundCloud player"]')).to_have_count(1)
+        player.get_by_role('button', name='Close SoundCloud player').click()
+        expect(page.locator('iframe.k-session-frame-provider')).to_have_count(0)
+        record('TERMINAL-SOUNDCLOUD-TAP-RECOVERY', True)
     finally:
         page.close()
 
