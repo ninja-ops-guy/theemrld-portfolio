@@ -69,7 +69,8 @@ try {
       const page=await context.newPage();
       const advisoryRequired=m.edition==='ixiv';
       const clarity=m.id==='ixiv-chapter-clarity-61a1d4c397a2';
-      const samplePages=clarity?[1,5,6,7,28,49,64,95,96,185,263,552]:advisoryRequired?[1,377,m.page_count]:[1,m.page_count];
+      const phoneR3=m.id==='ixiv-phone-r3-a802c46007f1';
+      const samplePages=phoneR3?[1,3,4,9,10,11,12,216,251,262,302,364,397,547,548,572,576,577]:clarity?[1,5,6,7,28,49,64,95,96,185,263,552]:advisoryRequired?[1,377,m.page_count]:[1,m.page_count];
       const visits=[...new Set(samplePages)].map((n,i)=>({n, target:page, visit:i?'same-session':'first', expectation:advisoryRequired?(i?'already-acknowledged':'fresh'):'legacy'}));
       const freshLast=advisoryRequired?await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,...(privateAssets?{serviceWorkers:'block'}:{})}):null;
       if(freshLast) await mountPrivateImages(freshLast);
