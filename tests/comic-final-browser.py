@@ -72,7 +72,10 @@ try:
         publication = json.load(response)
     assert publication['earlierEditionsPublic'] is False
     assert [(b['id'], b['pageCount']) for b in publication['books']] == list(BOOK_COUNTS.items())
-    assert publication['books'][0]['label'] == 'Full collection'
+    assert publication['books'][0]['label'] == 'Volumes I–XII'
+    for published in publication['books']:
+        for field in ('label', 'title'):
+            assert published[field] == LABELS[published['id']][field]
     if os.environ.get('GITHUB_SHA'):
         assert publication['sourceCommit'] == os.environ['GITHUB_SHA'], publication
     checked('exact-commit public manifest and registered book counts')
@@ -130,7 +133,7 @@ try:
             expect(advisory).to_have_count(0)
             checked(f'{name}: advisory gates the collection and Escape cannot acknowledge it')
             expect(page.locator('.comic-current-card')).to_have_count(len(ORDER))
-            expect(page.locator('.comic-current-card').nth(ORDER.index('g'))).to_contain_text('Full collection')
+            expect(page.locator('.comic-current-card').nth(ORDER.index('g'))).to_contain_text('Original collection')
             expect(page.locator('.comic-current-card').nth(ORDER.index('g'))).to_contain_text('Volumes I–XII')
             body = page.locator('main').inner_text()
             assert not re.search(r'Earlier Revision|legacy readers|LATEST CORRECTED|REVISED NOVEMBER|The corrected collection', body)
@@ -139,6 +142,33 @@ try:
             page.screenshot(path=str(OUT / f'{name}-library.png'), full_page=False)
             checked(f'{name}: exact registered current books, final labels and loaded covers')
 
+            page.goto(BASE + '#/comic', wait_until='domcontentloaded')
+            first_book = MANIFEST['books'][ORDER[0]]
+            first_story = next(s['start'] for s in first_book['sections'] if s['kind'] == 'volume')
+            page.get_by_role('button', name='Start Chapter One', exact=True).click()
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value(str(first_story))
+            expect(page.get_by_label('Choose book')).to_have_value(ORDER[0])
+            page_image(page)
+            if name == 'mobile-touch':
+                box = page.locator('.comic-stage').bounding_box()
+                assert box['height'] >= settings['viewport']['height'] * 0.70, box
+                width = page.locator('.comic-page-image').bounding_box()['width']
+                assert width >= settings['viewport']['width'] * 0.95, width
+                expect(page.locator('.comic-download')).to_be_in_viewport()
+                expect(page.get_by_role('button', name='Next page')).to_be_in_viewport()
+                page.screenshot(path=str(OUT / 'mobile-first-chapter.png'))
+                page.locator('.comic-music-details summary').tap()
+                expect(page.get_by_label('Soundtrack volume')).to_be_visible()
+                page.locator('.comic-music-details summary').tap()
+                checked(f'{name}: chapter opens at {width:.0f}px with soundtrack and page controls accessible')
+            page.get_by_role('button', name='Next page', exact=True).click()
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value(str(first_story + 1))
+            page_image(page)
+            page.get_by_role('button', name='Library', exact=True).click()
+            expect(page.locator('.comic-primary').first).to_contain_text(f'Resume · p. {first_story + 1}')
+            expect(page.get_by_role('button', name='Start Chapter One', exact=True)).to_be_visible()
+            checked(f'{name}: first visit opens the story, returning visitors can resume or restart')
+            page.goto(reader_url(), wait_until='domcontentloaded')
             page.emulate_media(reduced_motion='no-preference')
             page.locator('.comic-current-card').nth(ORDER.index('xiii-r')).get_by_role('button').click()
             opening = page.get_by_role('dialog', name='Volume XIII opening animation')
@@ -186,6 +216,9 @@ try:
                 page.get_by_role('button', name='Previous page', exact=True).click()
                 expect(page.get_by_label('Jump to page', exact=True)).to_have_value('1')
                 target = str(book['scenes'][1]['page'])
+                if name == 'mobile-touch':
+                    expect(page.get_by_label('Jump to scene', exact=True)).to_be_hidden()
+                    page.get_by_role('button', name='Jump', exact=True).tap()
                 page.get_by_label('Jump to scene', exact=True).select_option(target)
                 expect(page.get_by_label('Jump to page', exact=True)).to_have_value(target)
                 page.get_by_label('Jump to page', exact=True).select_option(str(book['pageCount']))
@@ -252,6 +285,8 @@ try:
             expect(page.get_by_label('Jump to volume')).to_have_value(str(end_page + 1))
             page.get_by_role('button', name='Previous page', exact=True).click()
             expect_reading_image(page, end_page)
+            if name == 'mobile-touch':
+                page.get_by_role('button', name='Jump', exact=True).tap()
             page.get_by_label('Jump to volume').select_option('87')
             expect_reading_image(page, 87)
             page.goto(reader_url(), wait_until='domcontentloaded')

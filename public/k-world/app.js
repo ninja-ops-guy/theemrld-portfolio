@@ -125,9 +125,10 @@ function startLatestMusic(force=false){
   if(music.startZone('latest'))log('LATEST / '+music.state.current.title+'\nNewest tracks in the verified catalogue play first; room changes queue without interrupting.');
   else{
    // Never silently substitute a years-old room track and call it the latest release.
-   log('No dated @raikouno releases available. The archive remains selectable, but is not current. Open the SoundCloud profile to hear recent uploads.','error');
-   $('audio-next').textContent='Latest uploads unavailable — open @raikouno on SoundCloud.';
+   log('No dated @defied_stars releases available. The archive remains selectable, but is not current. Open the SoundCloud profile to hear recent uploads.','error');
+   $('audio-next').textContent='Latest uploads unavailable — open @defied_stars on SoundCloud.';
    $('current-title').textContent='LATEST UPLOADS UNAVAILABLE';
+   if(hostTerminalVisible)parentMessage({type:'k-world:latest-unavailable'});
    toast('Latest uploads could not be verified. Use the SoundCloud profile link.');
   }
  })();
@@ -157,7 +158,7 @@ function navigate(id,{returning=false,arm=false,position=null,yaw=null}={}){
  if(returning&&id==='city'){camera.position=[0,1.7,14];camera.yaw=0;}
  music.setZone(zoneForWorld(id));if(arm&&!guided.enabled&&!music.state.armed&&!music.state.pausedByUser)music.arm();
  $('room-title').textContent=scene.title;$('room-subtitle').textContent=scene.subtitle;$('arrival-title').textContent=scene.title;$('arrival-kicker').textContent=id==='gallery'?'AN ARCHIVE YOU CAN WALK THROUGH':id==='city'?'THE SYSTEMS BEHIND THE WORK':'PORTAL WORLD / ALWAYS RETURN';$('arrival-detail').textContent=scene.subtitle;$('arrival').classList.remove('faded');clearTimeout(arrivalTimer);arrivalTimer=setTimeout(()=>$('arrival').classList.add('faded'),7000);
- $('special-controls').hidden=id!=='station';$('drive-dash').hidden=true;document.title=scene.title+' — K // THE EMRLD';
+ $('special-controls').hidden=id!=='station';$('drive-dash').hidden=true;document.title=scene.title+' — K Terminal · Defied Stars';
  historyReplace();$('scene').focus({preventScroll:true});updateMusicUI();
 }
 function historyReplace(){const hash=activeId;try{window.history.replaceState(null,'','#'+hash);}catch{}}
@@ -182,7 +183,7 @@ function rotateArtworkWhenUnseen(interaction){
 function showArt(i){artIndex=((i%ART.length)+ART.length)%ART.length;const piece=ART[artIndex];$('art-title').textContent=piece.letter+' / '+piece.title;$('art-image').src=globalThis.__K_EMBEDDED_ASSETS__?.[piece.src]||piece.src;$('art-image').alt=piece.title+' — user supplied artwork';if(!$('art-dialog').open)openDialog('art');}
 function toggleFlight(){if(activeId!=='station'){toast('EVA is available inside K-01 Orbital.');return;}clearInput();if(!flight){flightHome={position:[...camera.position],yaw:camera.yaw};flight=true;camera.position[1]=Math.max(2.4,camera.position[1]);music.setZone('flight');toast('EVA engaged. Space / + climbs; C / − descends. F lands safely.');}else{flight=false;camera.position=[...flightHome.position];camera.yaw=flightHome.yaw;flightHome=null;music.setZone('light');toast('Airlock reentry. Position restored safely.');}$('special-toggle').textContent=flight?'F / LAND':'F / EVA';}
 function manualNext(delta){++transportIntent;guided.cancelForManual();if(music.state.mode==='auto'&&delta>0){music.skip();return;}const index=library.findIndex(t=>t.url===music.state.current?.url);if(library.length)selectTrack(library[index<0?(delta<0?library.length-1:0):(index+delta+library.length)%library.length]);}
-function command(raw){const tokens=raw.trim().match(/"[^"]*"|'[^']*'|\S+/g)?.map(s=>s.replace(/^['"]|['"]$/g,''))||[];if(!tokens.length)return;const [cmd,...args]=tokens;log('k@theemrld $ '+raw,'command-line');const key=cmd.toLowerCase();try{switch(key){
+function command(raw){const tokens=raw.trim().match(/"[^"]*"|'[^']*'|\S+/g)?.map(s=>s.replace(/^['"]|['"]$/g,''))||[];if(!tokens.length)return;const [cmd,...args]=tokens;log('k@defied_stars $ '+raw,'command-line');const key=cmd.toLowerCase();try{switch(key){
  case 'help': log('MUSIC\nplay <number|title|SoundCloud URL> · Tab to autocomplete (arrows or tap to choose) · pause · resume · next · prev · stop\nsync [latest] · latest · background on|off|status\nguided on|off|status · guided edit · comment\nauto on|off · queue · nowplaying · songs · volume 0–100\nspeed 0.5–2 (local audio only) · faster · slower\nvisualizer on|off · visualizer bars 8–128 · visualizer style bars|wave|ring\nvisualizer theme emerald|violet|amber · band on|off\n\nWORLD\ngallery · city · sol · torus · prism · tesseract · moon · station\natlas · art <number> · view ascii|phosphor · residual · techopshero (game) · comic (read TechOps Hero) · botbs (private Borders of the Black Sky reader) · clear\n\nSync refreshes the catalogue without interrupting. Background keeps music playing in the comic. Guided follows your edition/page song cues. Comment opens project feedback.');break;
  case 'sync':if(args.length>1||(args.length&&args[0]!=='latest'))throw Error('Usage: sync or sync latest. Use latest to play the newest song.');void refreshLibrary();break;
  case 'background':{const mode=args[0]||'status';if(!['on','off','status'].includes(mode)||args.length>1)throw Error('Usage: background on|off|status');if(mode!=='status')setBackground(mode==='on');log('BACKGROUND / '+(background?'ON — music continues in the comic and other site pages.':'OFF — music pauses when you leave a terminal.'));break;}

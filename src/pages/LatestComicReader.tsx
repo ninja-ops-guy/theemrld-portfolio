@@ -39,6 +39,13 @@ function bookmark(book: Book) {
 }
 
 let advisorySeen = false;
+const compactLayout = '(max-width: 1040px), (max-height: 540px)';
+const landscapeLayout = '(orientation: landscape) and (max-height: 540px)';
+
+function readerLayout() {
+  if (window.matchMedia(landscapeLayout).matches) return 'landscape';
+  return window.matchMedia(compactLayout).matches ? 'compact' : 'desktop';
+}
 
 export default function LatestComicReader() {
   const [ready, setReady] = useState(() => {
@@ -82,7 +89,12 @@ function ComicReader() {
   const fromWorld = params.get('from') === 'world';
   const section = book.sections.find(s => page>=s.start && page<=s.end) ?? book.sections[0];
   const saved = bookmark(book);
-  const [zoomedPage, setZoomedPage] = useState('');
+  const [layout, setLayout] = useState(readerLayout);
+  const smallScreen = layout !== 'desktop';
+  const compact = smallScreen && page > 0;
+  const [jumpOpen, setJumpOpen] = useState(false);
+  const jumpButton = useRef<HTMLButtonElement>(null);
+  const [alternateFitPage, setAlternateFitPage] = useState('');
   const [failure, setFailure] = useState('');
   const [readingImageFailure, setReadingImageFailure] = useState('');
   const [originalFailure, setOriginalFailure] = useState('');
@@ -95,12 +107,17 @@ function ComicReader() {
   const stage = useRef<HTMLDivElement>(null);
   const swipe = useRef<{x:number;y:number}|null>(null);
   const key = `${id}-${page}`;
-  const zoom = zoomedPage === key;
+  // Fitting a whole portrait page to a short landscape screen makes the lettering tiny.
+  // In landscape, open at reading width and allow the reader to switch to fit-page.
+  const landscape = layout === 'landscape';
+  const zoom = landscape ? alternateFitPage !== key : alternateFitPage === key;
   const original = imageUrl(book, page);
   const readingImage = readingImageUrl(book, page, section);
   const hasReadingImage = readingImage !== original && readingImageFailure !== key;
   const showReadingImage = hasReadingImage && (!zoom || originalFailure === key);
   const volumes = id === 'g' || id === 'ixiv' ? book.sections.filter(s => s.kind === 'volume') : [];
+  const firstChapter = volumes[0];
+  const startLabel = firstChapter ? 'Start Chapter One' : `Read ${book.label}`;
   const describe = (n:number) => { const s=book.sections.find(s=>n>=s.start && n<=s.end); return `${s?.label ?? book.label} · ${s?.title ?? book.title}`; };
   const go = useCallback((target:number, edition=id) => {
     const openingFromLibrary = !page && target === 1 && edition === 'xiii-r' && !playedOnLanding.current;
@@ -110,12 +127,24 @@ function ComicReader() {
     setReadingImageFailure('');
     setOriginalFailure('');
     setRetry(0);
-    setZoomedPage('');
+    setAlternateFitPage('');
+    setJumpOpen(false);
     const q = new URLSearchParams({edition});
     if (fromWorld) q.set('from','world');
     if (target) q.set('page',String(target));
     setParams(q,{replace:page>0 && target>0 && edition===id});
   },[fromWorld,id,page,setParams]);
+  useEffect(() => {
+    const layouts = [compactLayout, landscapeLayout].map(query => window.matchMedia(query));
+    const update = () => {
+      setLayout(readerLayout());
+      setJumpOpen(false);
+      setAlternateFitPage('');
+      stage.current?.scrollTo(0, 0);
+    };
+    layouts.forEach(m => m.addEventListener('change', update));
+    return () => layouts.forEach(m => m.removeEventListener('change', update));
+  }, []);
   useEffect(() => {
     const modal = dialog.current;
     if (!showIntro || !modal) return;
@@ -137,7 +166,7 @@ function ComicReader() {
     return ()=>{document.title=previous;};
   },[book.label,page]);
   useEffect(() => {
-    setZoomedPage('');
+    setAlternateFitPage('');
     stage.current?.scrollTo(0,0);
     if (!page || showIntro) return;
     const onKey=(e:KeyboardEvent)=>{
@@ -168,7 +197,15 @@ function ComicReader() {
     setRetry(attempt => attempt + 1);
   };
   const next = getNextComicEdition(editionOrder, id);
-  return <main className={'comic-shell comic-current '+(page?'comic-reading':'')}>
+  const libraryButton = <button onClick={()=>go(0)}><BookOpen size={17}/> Library</button>;
+  const zoomButton = <button aria-pressed={zoom} onClick={() => {
+    setAlternateFitPage(alternateFitPage === key ? '' : key);
+    stage.current?.scrollTo(0, 0);
+  }}>
+    {zoom?<Minimize2 size={16}/>:<Maximize2 size={16}/>} {zoom?'Fit page':'Enlarge'}
+  </button>;
+  const pdfLabel = `${book.label} · Complete ${book.pageCount}-page PDF`;
+  return <main className={'comic-shell comic-current'+(page?' comic-reading':'')+(compact?' comic-compact':'')}>
     {showIntro && <dialog ref={dialog} className="comic-reel" aria-label={volumeIntro ? 'Volume XIII opening animation' : 'Tech Ops Hero introduction'} onCancel={()=>setIntro(false)}>
       {volumeIntro ? <video
         aria-label="Volume XIII opening animation"
@@ -184,18 +221,32 @@ function ComicReader() {
     </dialog>}
     <header className="comic-mast">
       <Link to={fromWorld?'/k/terminal':'/terminal'}><ArrowLeft size={16}/> K Terminal</Link>
-      <span className="comic-imprint">THE EMRLD <i>/</i> COMICS</span>
+      {compact && libraryButton}
+      {!smallScreen && <span className="comic-imprint">DEFIED STARS <i>/</i> COMICS</span>}
       <a href={`${import.meta.env.BASE_URL}privacy.html`}>Privacy</a>
-      <nav className="comic-downloads" aria-label="PDF downloads"><a className="comic-download" href={book.pdfUrl} target="_blank" rel="noopener noreferrer"><BookOpen size={16}/> {book.label} · Complete {book.pageCount}-page PDF</a></nav>
+      <nav className="comic-downloads" aria-label="PDF downloads">
+        <a className="comic-download" aria-label={pdfLabel} href={book.pdfUrl} target="_blank" rel="noopener noreferrer">
+          {smallScreen ? 'PDF' : <><BookOpen size={16}/> {pdfLabel}</>}
+        </a>
+      </nav>
+      {compact && zoomButton}
     </header>
-    <ComicMusicBar edition={id} page={failure===key || (volumeIntro && showIntro)?0:page} revision={book.revision}/>
+    <ComicMusicBar compact={compact} edition={id} page={failure===key || (volumeIntro && showIntro)?0:page} revision={book.revision}/>
     {!page ? <>
       <section className="comic-hero" style={{'--dock':`url("${base}dock.webp")`} as CSSProperties}>
         <div className="comic-hero-art" aria-hidden="true"/>
         <button className="comic-reel-toggle" onClick={()=>setIntro(true)}>Replay intro</button>
-        <div className="comic-hero-copy"><p className="comic-overline"><span/> THE FULL COLLECTION</p>
+        <div className="comic-hero-copy"><p className="comic-overline"><span/> {smallScreen ? 'DEFIED STARS' : 'THE FULL COLLECTION'}</p>
           <h1 aria-label="TECH OPS HERO">{['TECH OPS','HERO'].map((line,row)=><span className="comic-title-line" aria-hidden="true" key={line}>{[...line].map((c,i)=><b key={i} style={{'--i':row*7+i} as CSSProperties}>{c===' '?'\u00a0':c}</b>)}</span>)}</h1>
-          <p className="comic-byline">By Mike Olivares</p><div className="comic-actions"><button className="comic-primary" onClick={()=>go(saved>1?saved:1)}>{saved>1?`Resume · p. ${saved}`:`Read ${book.label}`} <ArrowRight size={18}/></button><span>{book.pageCount} pages <i>/</i> {book.title}</span></div>
+          <p className="comic-byline">By Mike Olivares</p>
+          <div className="comic-actions">
+            <button className="comic-primary" onClick={()=>go(saved>1?saved:firstChapter?.start ?? 1)}>
+              {saved>1?`Resume · p. ${saved}`:startLabel} <ArrowRight size={18}/>
+            </button>
+            {saved>1 && firstChapter && saved!==firstChapter.start &&
+              <button className="comic-restart" onClick={()=>go(firstChapter.start)}>{startLabel}</button>}
+            <span>{book.pageCount} pages <i>/</i> {book.title}</span>
+          </div>
         </div>
       </section>
       <section className="comic-library" aria-label="Comic library">
@@ -221,9 +272,13 @@ function ComicReader() {
         <div className="comic-current-toc">{book.scenes.map((scene,i)=><button key={`${scene.page}-${i}`} onClick={()=>go(scene.page)}><span>{scene.title}</span><small>p. {scene.page}</small></button>)}</div>
       </section>
     </> : <>
-      <div className="comic-reader-head"><button onClick={()=>go(0)}><BookOpen size={17}/> Library</button><h1>Tech Ops Hero <span>/</span> <small>{section.label} · {section.title}</small></h1><button aria-pressed={zoom} onClick={() => setZoomedPage(zoom ? '' : key)}>{zoom?<Minimize2 size={16}/>:<Maximize2 size={16}/>} {zoom?'Fit page':'Enlarge'}</button></div>
+      <div className={compact ? 'sr-only' : 'comic-reader-head'}>
+        {!compact && libraryButton}
+        <h1>Tech Ops Hero <span>/</span> <small>{section.label} · {section.title}</small></h1>
+        {!compact && zoomButton}
+      </div>
       <div className={'comic-stage'+(zoom?' is-enlarged':'')} ref={stage}
-        onTouchStart={e=>{swipe.current=!zoom && e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;}}
+        onTouchStart={e=>{swipe.current=(!zoom || landscape) && e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;}}
         onTouchCancel={()=>{swipe.current=null;}}
         onTouchEnd={e=>{const start=swipe.current;swipe.current=null;if(!start||e.touches.length||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x;const dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)<55||Math.abs(dx)<1.6*Math.abs(dy))return;go(Math.min(book.pageCount,Math.max(1,page+(dx<0?1:-1))));}}>
         {failure===key?<div className="comic-current-error" role="alert"><p>This page could not load.</p><button onClick={retryPage}>Retry page</button> <a href={book.pdfUrl}>Open the complete PDF</a></div>:<div className="comic-sheet" data-native-page={nativePage ? 'true' : undefined} style={nativePage ? {'--native-page-ratio':pageWidth/pageHeight} as CSSProperties : undefined}>
@@ -238,12 +293,18 @@ function ComicReader() {
         <button className="comic-turn" aria-label="Previous page" disabled={page===1} onClick={()=>go(page-1)}><ChevronLeft/></button>
         <label>Page <select aria-label="Jump to page" value={page} onChange={e=>go(Number(e.target.value))}>{Array.from({length:book.pageCount},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}</select> / {book.pageCount}</label>
         <button className="comic-turn" aria-label="Next page" disabled={page===book.pageCount} onClick={()=>go(page+1)}><ChevronRight/></button>
-        <select aria-label="Jump to scene" className="comic-scenes" value="" onChange={e=>go(Number(e.target.value))}><option value="" disabled>Jump to scene</option>{book.scenes.map((scene,i)=><option key={`${scene.page}-${i}`} value={scene.page}>{scene.page} · {scene.title}</option>)}</select>
-        {volumes.length > 0 && <select aria-label="Jump to volume" value={section.kind === 'volume' ? section.start : ''} onChange={e => go(Number(e.target.value))}>
-          <option value="" disabled>Jump to volume</option>
-          {volumes.map(volume => <option key={volume.start} value={volume.start}>{volume.label} · {volume.title}</option>)}
-        </select>}
-        <label className="comic-current-edition">Book <select aria-label="Choose book" value={id} onChange={e=>go(1,e.target.value)}>{editionOrder.map(eid=><option key={eid} value={eid}>{books[eid].label}</option>)}</select></label>
+        {compact && <button className="comic-jump-toggle" ref={jumpButton} aria-controls="comic-jumps"
+          aria-expanded={jumpOpen} onClick={() => setJumpOpen(open => !open)}>Jump</button>}
+        <div id="comic-jumps" className="comic-jumps" hidden={compact && !jumpOpen}
+          onKeyDown={e => { if (compact && e.key === 'Escape') { setJumpOpen(false); jumpButton.current?.focus(); } }}
+          onChange={() => jumpButton.current?.focus()}>
+          <select aria-label="Jump to scene" className="comic-scenes" value="" onChange={e=>go(Number(e.target.value))}><option value="" disabled>Jump to scene</option>{book.scenes.map((scene,i)=><option key={`${scene.page}-${i}`} value={scene.page}>{scene.page} · {scene.title}</option>)}</select>
+          {volumes.length > 0 && <select aria-label="Jump to volume" value={section.kind === 'volume' ? section.start : ''} onChange={e => go(Number(e.target.value))}>
+            <option value="" disabled>Jump to volume</option>
+            {volumes.map(volume => <option key={volume.start} value={volume.start}>{volume.label} · {volume.title}</option>)}
+          </select>}
+          <label className="comic-current-edition">Book <select aria-label="Choose book" value={id} onChange={e=>go(1,e.target.value)}>{editionOrder.map(eid=><option key={eid} value={eid}>{books[eid].label}</option>)}</select></label>
+        </div>
         <span className="sr-only" aria-live="polite">Page {page} of {book.pageCount}. {describe(page)}</span>
       </nav>
       {page===book.pageCount && next && <div className="comic-current-continue"><button className="comic-primary" onClick={()=>go(1,next)}>Continue with {books[next].label}<ArrowRight size={18}/></button></div>}
