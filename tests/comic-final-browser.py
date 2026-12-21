@@ -136,7 +136,7 @@ try:
             checked(f'{name}: one current PDF, latest title art, ordered shelf and named interlude')
 
             opening = page.get_by_role('dialog', name='Volume XIII opening animation', exact=True)
-            volume_xiii = page.locator('.comic-current-card').filter(has_text=re.compile(r'Volume XIII\b')).get_by_role('button')
+            volume_xiii = cards.filter(has=page.get_by_alt_text('The Last Launch title page', exact=True)).get_by_role('button')
             page.goto(reader_url('ixiv',363), wait_until='domcontentloaded')
             page.emulate_media(reduced_motion='no-preference')
             expect(opening).to_have_count(0)
