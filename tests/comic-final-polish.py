@@ -20,13 +20,17 @@ try:
         for width in [320,390,768,1440]:
             context=browser.new_context(viewport={'width':width,'height':900},reduced_motion='reduce',is_mobile=width<500,has_touch=width<500)
             page=context.new_page()
-            page.goto(BASE+'#/comic?edition=g',wait_until='domcontentloaded')
+            page.goto(BASE+'#/comic?edition=ixiv',wait_until='domcontentloaded')
             warning=page.get_by_role('dialog',name='Parental advisory',exact=True)
             expect(warning).to_be_visible()
             expect(page.locator('.comic-current-card')).to_have_count(0)
             expect(warning.get_by_role('button',name='Continue to comic',exact=True)).to_be_in_viewport()
             warning.get_by_role('button',name='Continue to comic',exact=True).click()
-            expect(page.locator('.comic-current-card')).to_have_count(len(IDS))
+            expect(page.locator('.comic-current-card')).to_have_count(sum(s['kind']=='volume' for s in BOOKS['ixiv']['sections']))
+            for image in page.locator('.comic-current-card img').all():
+                image.scroll_into_view_if_needed()
+                expect(image).to_be_visible(timeout=60000)
+            page.evaluate('window.scrollTo(0,0)')
             page.wait_for_function("() => [...document.querySelectorAll('.comic-current-card img')].every(i=>i.complete&&i.naturalWidth>0)",timeout=60000)
             geometry=page.evaluate("""() => ({
               viewport:innerWidth, document:document.documentElement.scrollWidth,

@@ -115,7 +115,7 @@ def open_reader(context, base_url, number, block_playback=False, delay_load=Fals
             body='<button onclick="parent.__recoverSoundCloud()">Play</button>',
         ),
     )
-    page.goto(urljoin(base_url, f"#/comic?edition=g&page={number}"), wait_until="domcontentloaded")
+    page.goto(urljoin(base_url, f"#/comic?edition=ixiv&page={number}"), wait_until="domcontentloaded")
     advisory = page.get_by_role("dialog", name="Parental advisory", exact=True)
     page_picker = page.get_by_role("combobox", name="Jump to page")
     expect(advisory.or_(page_picker)).to_be_visible()
@@ -166,20 +166,20 @@ def widget_progress(page, position):
 
 
 def check_escape_and_quiet(context, base_url, touch):
-    page, music = open_reader(context, base_url, 52)
+    page, music = open_reader(context, base_url, 96)
     try:
         music.get_by_role("button", name="Guided off", exact=True).click()
         expect_music(page, None, status="idle")
         for number, title in (
-            (53, "Function 2"),
-            (54, "Time Crumbles"),
-            (55, "Time Crumbles"),
-            (56, "RIDE OR DIE"),
-            (57, "Somewhere Deep Down Below"),
+            (97, "Function 2"),
+            (98, "Time Crumbles"),
+            (99, "Time Crumbles"),
+            (100, "RIDE OR DIE"),
+            (101, "Somewhere Deep Down Below"),
         ):
             next_page(page, number, touch)
-            expect_music(page, title, position=750 if number == 55 else None)
-            if number == 54:
+            expect_music(page, title, position=750 if number == 99 else None)
+            if number == 98:
                 widget_progress(page, 750)
                 expect_music(page, title, position=750)
         loads = page.locator(PLAYER_FRAME).evaluate(
@@ -197,7 +197,7 @@ def check_escape_and_quiet(context, base_url, touch):
         )
         assert play_calls == [item["url"] for item in loads], play_calls
 
-        for number in range(58, 62):
+        for number in range(102, 106):
             next_page(page, number, touch)
         expect(music.locator("summary")).to_contain_text("30-second minimum")
         widget_progress(page, 29999)
@@ -205,37 +205,37 @@ def check_escape_and_quiet(context, base_url, touch):
         widget_progress(page, 30000)
         expect_music(page, "Technical Decimal")
 
-        jump_to(page, 135)
+        jump_to(page, 179)
         expect_music(page, "The Tape Ran Out")
-        next_page(page, 136, touch)
+        next_page(page, 180, touch)
         expect_music(page, None, status="idle")
         music.locator("summary").click()
         expect(music.get_by_role("region", name="Optional tracks for this scene")).to_have_count(0)
-        next_page(page, 137, touch)
+        next_page(page, 181, touch)
         expect_music(page, "The Mercy I Buried")
     finally:
         page.close()
 
 
 def check_manual_and_guided(context, base_url, touch):
-    page, music = open_reader(context, base_url, 49)
+    page, music = open_reader(context, base_url, 91)
     try:
         music.get_by_role("button", name="Guided off", exact=True).click()
         expect_music(page, "Down there again")
         music.locator("summary").click()
         music.get_by_role("button", name="Play Hot sauce", exact=True).click()
         expect_music(page, "Hot sauce", guided=False)
-        for number in range(50, 55):
+        for number in range(92, 99):
             next_page(page, number, touch)
         expect_music(page, "Hot sauce", guided=False)
         expect(music.get_by_role("button", name="Play Hot sauce")).to_have_count(0)
         music.get_by_role("button", name="Guided off", exact=True).click()
         expect_music(page, "Time Crumbles")
 
-        jump_to(page, 121)
+        jump_to(page, 165)
         music.get_by_role("button", name="Play Maybe", exact=True).click()
         expect_music(page, "Maybe", guided=False)
-        jump_to(page, 136)
+        jump_to(page, 180)
         expect_music(page, "Maybe", guided=False)
         music.get_by_role("button", name="Guided off", exact=True).click()
         expect_music(page, None, status="idle")
@@ -244,7 +244,7 @@ def check_manual_and_guided(context, base_url, touch):
 
 
 def check_blocked_autoplay(context, base_url):
-    page, music = open_reader(context, base_url, 49, block_playback=True)
+    page, music = open_reader(context, base_url, 91, block_playback=True)
     try:
         music.locator("summary").click()
         music.get_by_role("button", name="Play Hot sauce", exact=True).click()
@@ -264,7 +264,7 @@ def check_blocked_autoplay(context, base_url):
 
 
 def check_quiet_before_provider_ready(context, base_url, touch):
-    page, music = open_reader(context, base_url, 135, delay_load=True)
+    page, music = open_reader(context, base_url, 179, delay_load=True)
     try:
         music.get_by_role("button", name="Guided off", exact=True).click()
         expect_music(page, "The Tape Ran Out", status="loading")
@@ -274,7 +274,7 @@ def check_quiet_before_provider_ready(context, base_url, touch):
             """() => document.querySelector('iframe.k-session-frame')
                   ?.contentWindow.__soundCloudLoads.length === 1"""
         )
-        next_page(page, 136, touch)
+        next_page(page, 180, touch)
         expect_music(page, None, status="idle")
         paused = page.locator(PLAYER_FRAME).evaluate(
             """async frame => {

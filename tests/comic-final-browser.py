@@ -16,14 +16,12 @@ BASE = os.environ.get('COMIC_BASE_URL', 'http://127.0.0.1:4173/').rstrip('/') + 
 OUT = Path(os.environ.get('COMIC_QA_DIR', 'qa/comic-final'))
 OUT.mkdir(parents=True, exist_ok=True)
 MANIFEST = json.loads((ROOT / 'src/data/comic-current-editions.json').read_text(encoding='utf-8'))
-LABELS = json.loads((ROOT / 'src/data/comic-display-labels.json').read_text(encoding='utf-8'))
 SERVING = json.loads((ROOT / 'src/data/comic-collection-serving.json').read_text(encoding='utf-8'))
 LEGACY_COUNTS = {'g': 318, 'xiii-r': 52, 'xiv': 133}
 IXIV_RELEASE = 'ixiv-chapter-clarity-61a1d4c397a2-recovery'
 BOOK_COUNTS = dict(LEGACY_COUNTS)
 if MANIFEST['books'].get('ixiv', {}).get('publisherRelease') == IXIV_RELEASE:
     BOOK_COUNTS['ixiv'] = 552
-ORDER = ['ixiv', *LEGACY_COUNTS] if 'ixiv' in BOOK_COUNTS else list(LEGACY_COUNTS)
 COLLECTION = MANIFEST['books']['g']
 COLLECTION_PATH = f"{SERVING['directory']}/{COLLECTION['mediaCommit']}/"
 CHECKS = []
@@ -33,24 +31,8 @@ def checked(name):
     CHECKS.append(name)
     print('PASS:', name, flush=True)
 
-def reader_url(edition='g', page=None, extra=''):
+def reader_url(edition='ixiv', page=None, extra=''):
     return BASE + '#/comic?edition=' + edition + (f'&page={page}' if page else '') + extra
-
-def collection_image(number):
-    section = next(s for s in COLLECTION['sections'] if s['start'] <= number <= s['end'])
-    return COLLECTION_PATH + SERVING['folders'][section['label']] + f'/{number:03}.webp'
-
-def expect_reading_image(page, number):
-    image = page_image(page)
-    page.wait_for_function(
-        "([url, width]) => {"
-        "const i=document.querySelector('.comic-page-image');"
-        "return i.currentSrc === url && i.complete && i.naturalWidth === width;"
-        "}",
-        arg=[BASE + collection_image(number), SERVING['width']],
-        timeout=60000,
-    )
-    return image
 
 def page_image(page):
     image = page.locator('.comic-page-image')
@@ -129,177 +111,152 @@ try:
             advisory.get_by_role('button', name='Continue to comic', exact=True).click()
             expect(advisory).to_have_count(0)
             checked(f'{name}: advisory gates the collection and Escape cannot acknowledge it')
-            expect(page.locator('.comic-current-card')).to_have_count(len(ORDER))
-            expect(page.locator('.comic-current-card').nth(ORDER.index('g'))).to_contain_text('Full collection')
-            expect(page.locator('.comic-current-card').nth(ORDER.index('g'))).to_contain_text('Volumes I–XII')
+            book = MANIFEST['books']['ixiv']
+            volumes = [section for section in book['sections'] if section['kind'] == 'volume']
+            cards = page.locator('.comic-current-card')
+            expect(cards).to_have_count(len(volumes))
+            expect(cards.nth(0)).to_contain_text('Volume I')
+            expect(cards.nth(1)).to_contain_text('Volume II')
+            expect(cards.nth(2)).to_contain_text('Iona’s Revenge')
+            expect(cards.nth(3)).to_contain_text('Volume III')
+            expect(cards.last).to_contain_text('Volume XIV')
+            expect(page.locator('.comic-mast a.comic-download')).to_have_attribute('href', book['pdfUrl'])
+            expect(page.locator('a[href$=".pdf"]')).to_have_count(1)
             body = page.locator('main').inner_text()
-            assert not re.search(r'Earlier Revision|legacy readers|LATEST CORRECTED|REVISED NOVEMBER|The corrected collection', body)
-            expect(page).to_have_title('TechOps Hero · Full collection')
-            page.wait_for_function("() => [...document.querySelectorAll('.comic-current-card img')].every(i=>i.complete&&i.naturalWidth>0)", timeout=60000)
+            assert not re.search(r'CH\d+-P\d+|Earlier Revision|legacy readers|LATEST CORRECTED|REVISED NOVEMBER', body)
+            for index, volume in enumerate(volumes):
+                art = cards.nth(index).locator('img')
+                expect(art).to_have_attribute('src', book['imageBase'] + f"{volume['start']:03}.webp")
+                art.scroll_into_view_if_needed()
+                page.wait_for_function("(url) => [...document.images].some(i=>i.src===url&&i.complete&&i.naturalWidth>0)", arg=book['imageBase'] + f"{volume['start']:03}.webp", timeout=60000)
             page.screenshot(path=str(OUT / f'{name}-library.png'), full_page=False)
-            checked(f'{name}: exact registered current books, final labels and loaded covers')
+            cards.nth(2).get_by_role('button').click()
+            page_image(page)
+            expect(page.get_by_label('Jump to page')).to_have_value('131')
+            checked(f'{name}: one current PDF, latest title art, ordered shelf and named interlude')
 
+            opening = page.get_by_role('dialog', name='Volume XIII opening animation', exact=True)
+            volume_xiii = page.locator('.comic-current-card').filter(has_text=re.compile(r'Volume XIII\b')).get_by_role('button')
+            page.goto(reader_url('ixiv',363), wait_until='domcontentloaded')
             page.emulate_media(reduced_motion='no-preference')
-            page.locator('.comic-current-card').nth(ORDER.index('xiii-r')).get_by_role('button').click()
-            opening = page.get_by_role('dialog', name='Volume XIII opening animation')
+            expect(opening).to_have_count(0)
+            page_image(page)
+            page.get_by_role('button', name='Library').click()
+            page.get_by_role('button', name='Resume · p. 363', exact=False).click()
+            expect(opening).to_have_count(0)
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('363')
+            page.get_by_role('button', name='Library').click()
+            volume_xiii.click()
             expect(opening).to_be_visible()
             page.wait_for_function("""() => {
                 const video = document.querySelector('dialog video');
-                return video && video.currentTime > 0 && video.videoWidth === 512 && video.muted;
-            }""")
+                return video && video.currentTime > 0 && video.videoWidth === 512 && video.muted && video.controls && video.playsInline;
+            }""", timeout=20000)
+            expect(opening.locator('video')).to_have_attribute('src', re.compile(r'/volume-xiii-opening\.mp4$'))
             opening.get_by_role('button', name='Skip intro').click()
             expect(opening).to_have_count(0)
-            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('1')
-            page.reload()
-            expect(opening).to_be_visible()
-            expect(opening).to_have_count(0, timeout=30000)
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('363')
+
+            for completion in ['Escape', 'ended', 'error']:
+                page.get_by_role('button', name='Library').click()
+                if completion == 'error':
+                    page.route('**/volume-xiii-opening.mp4', lambda route: route.abort())
+                volume_xiii.click()
+                if completion == 'Escape':
+                    expect(opening).to_be_visible()
+                    page.keyboard.press(completion)
+                elif completion == 'ended':
+                    expect(opening).to_be_visible()
+                    opening.locator('video').evaluate('(v) => v.dispatchEvent(new Event("ended"))')
+                expect(page.get_by_label('Jump to page', exact=True)).to_have_value('363')
+                expect(opening).to_have_count(0)
+                if completion == 'error':
+                    page.unroute('**/volume-xiii-opening.mp4')
+
+            page.get_by_role('button', name='Library').click()
             page.emulate_media(reduced_motion='reduce')
-            page.reload()
-            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('1')
+            volume_xiii.click()
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('363')
             expect(opening).to_have_count(0)
-            checked(f'{name}: Volume XIII opening plays, skips, ends, and respects reduced motion')
+            page.goto(reader_url('xiii-r',1), wait_until='domcontentloaded')
+            page.emulate_media(reduced_motion='no-preference')
+            volume_xiii.click()
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('363')
+            expect(opening).to_have_count(0)
+            page.emulate_media(reduced_motion='reduce')
+            checked(f'{name}: intentional XIII opener; muted inline playback, skip/Escape/end/error, direct/resume/retired/reduced-motion bypass and page 363 readback')
 
-            for retired, expected_id in [('f','g'), ('legacy','g'), ('xiii','xiii-r'), ('unknown','g')]:
+
+            for retired in ['f','g','legacy','xiii','xiii-r','xiv','chorus','unknown']:
                 page.goto(reader_url(retired,34,'&from=world'), wait_until='domcontentloaded')
-                expect(page.locator('.comic-current-card')).to_have_count(len(ORDER))
-                expect(page).to_have_url(re.compile(r'edition=' + re.escape(expected_id) + r'(?:&|$)'))
+                expect(page.get_by_role('status').filter(has_text='That older edition is no longer listed.')).to_be_visible()
                 query = parse_qs(urlsplit(page.url).fragment.split('?',1)[1])
-                assert query.get('page') is None
-                assert query['from'] == ['world']
+                assert query == {'retired': ['1'], 'from': ['world']}, query
                 expect(page.locator('.comic-mast a').first).to_have_attribute('href', '#/k/terminal')
-                expect(page.locator('.comic-previous-edition')).to_have_count(0)
+                expect(page.locator('.comic-page-image')).to_have_count(0)
             page.goto(BASE + '#/comic?page=34', wait_until='domcontentloaded')
-            expect(page).to_have_url(re.compile(r'edition=g$'))
-            checked(f'{name}: all retired and page-only routes go to current contents')
+            expect(page).to_have_url(re.compile(r'retired=1$'))
+            checked(f'{name}: unmapped links recover the current shelf without substituting a page number')
 
-            for id, book in MANIFEST['books'].items():
-                page.goto(reader_url(id,1), wait_until='domcontentloaded')
-                page_image(page)
-                expect(page.get_by_role('button', name='Previous page', exact=True)).to_be_disabled()
-                expect(page.locator('.comic-download')).to_have_attribute('href', book['pdfUrl'])
-                expect(page.get_by_label('Choose book')).to_have_value(id)
-                options = page.get_by_label('Choose book').locator('option').all_text_contents()
-                assert options == [LABELS[edition]['label'] for edition in ORDER], options
-                page.get_by_role('button', name='Next page', exact=True).click()
-                expect(page.get_by_label('Jump to page', exact=True)).to_have_value('2')
-                page_image(page)
-                page.get_by_role('button', name='Previous page', exact=True).click()
-                expect(page.get_by_label('Jump to page', exact=True)).to_have_value('1')
-                target = str(book['scenes'][1]['page'])
-                page.get_by_label('Jump to scene', exact=True).select_option(target)
-                expect(page.get_by_label('Jump to page', exact=True)).to_have_value(target)
-                page.get_by_label('Jump to page', exact=True).select_option(str(book['pageCount']))
-                page_image(page)
-                expect(page.get_by_role('button', name='Next page', exact=True)).to_be_disabled()
-                if id in ('g', 'xiii-r'):
-                    expected_next = 'xiii-r' if id == 'g' else 'xiv'
-                    page.locator('.comic-current-continue button').click()
-                    expect(page.get_by_label('Choose book')).to_have_value(expected_next)
-                    expect(page.get_by_label('Jump to page', exact=True)).to_have_value('1')
-                    page_image(page)
-                else:
-                    expect(page.locator('.comic-current-continue')).to_have_count(0)
-                checked(f'{name}: {id} PDF link, loaded pages, navigation, scenes, ending and continuation')
+            page.goto(reader_url('ixiv',1), wait_until='domcontentloaded')
+            page_image(page)
+            expect(page.get_by_role('button', name='Previous page', exact=True)).to_be_disabled()
+            expect(page.get_by_label('Choose book', exact=True)).to_have_count(0)
+            page.get_by_role('button', name='Next page', exact=True).click()
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('2')
+            page.get_by_role('button', name='Previous page', exact=True).click()
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('1')
+            page.get_by_label('Jump to scene', exact=True).select_option(str(book['scenes'][1]['page']))
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value(str(book['scenes'][1]['page']))
+            page.get_by_label('Jump to volume').select_option('415')
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('415')
+            page.goto(reader_url('ixiv',552), wait_until='domcontentloaded')
+            page_image(page)
+            expect(page.get_by_role('button', name='Next page', exact=True)).to_be_disabled()
+            expect(page.locator('.comic-current-continue')).to_have_count(0)
+            page.goto(reader_url(), wait_until='domcontentloaded')
+            page.get_by_role('button', name='Resume · p. 552', exact=False).click()
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('552')
+            checked(f'{name}: valid deep links, controls, terminal coda and exact last-page resume')
 
-            migrations = json.loads((ROOT / 'src/data/comic-bookmark-migrations.json').read_text())
-            for edition, old_page in [('g',314), ('xiii-r',24), ('ixiv',319)]:
-                migration = migrations[edition]
-                expected_page = migration['pages'][str(old_page)]
-                page.evaluate('''([edition, migration, oldPage]) => {
-                    localStorage.removeItem(`techops-hero:${edition}:${migration.toRevision}:page`);
-                    localStorage.setItem(`techops-hero:${edition}:${migration.fromRevision}:page`, String(oldPage));
-                }''', [edition, migration, old_page])
-                page.goto(reader_url(edition), wait_until='domcontentloaded')
+            migration = json.loads((ROOT / 'src/data/comic-bookmark-migrations.json').read_text())['ixiv']
+            for prior in [migration] + migration.get('legacy', []):
+                old_page = '343'
+                expected_page = prior['pages'][old_page]
+                page.evaluate("""([migration, revision, oldPage]) => {
+                  for (const source of [migration, ...(migration.legacy ?? [])]) {
+                    localStorage.removeItem(`techops-hero:ixiv:${source.fromRevision}:page`);
+                  }
+                  localStorage.removeItem(`techops-hero:ixiv:${migration.toRevision}:page`);
+                  localStorage.setItem(`techops-hero:ixiv:${revision}:page`, oldPage);
+                }""", [migration, prior['fromRevision'], old_page])
+                page.goto(reader_url(), wait_until='domcontentloaded')
                 page.get_by_role('button', name=f'Resume · p. {expected_page}', exact=False).click()
                 expect(page.get_by_label('Jump to page', exact=True)).to_have_value(str(expected_page))
                 page_image(page)
-            checked(f'{name}: prior-edition bookmarks resume at the same story beats')
+            checked(f'{name}: all reviewed same-book bookmark migrations preserved')
 
-            for edition in ['xiii-r', 'ixiv']:
-                migration = migrations[edition]
-                for legacy in migration.get('legacy', []):
-                    old_page = 24 if edition == 'xiii-r' else 343
-                    expected_page = legacy['pages'][str(old_page)]
-                    page.evaluate('''([edition, migration, legacy, oldPage]) => {
-                        localStorage.removeItem(`techops-hero:${edition}:${migration.toRevision}:page`);
-                        for (const source of [migration, ...(migration.legacy ?? [])]) {
-                            localStorage.removeItem(`techops-hero:${edition}:${source.fromRevision}:page`);
-                        }
-                        localStorage.setItem(`techops-hero:${edition}:${legacy.fromRevision}:page`, String(oldPage));
-                    }''', [edition, migration, legacy, old_page])
-                    page.goto(reader_url(edition), wait_until='domcontentloaded')
-                    page.get_by_role('button', name=f'Resume · p. {expected_page}', exact=False).click()
-                    expect(page.get_by_label('Jump to page', exact=True)).to_have_value(str(expected_page))
-                    page_image(page)
-            checked(f'{name}: older bookmarks migrate through both editorial reorderings')
-
-            collection_requests = []
-            def record_artwork(request):
-                if request.resource_type == 'image' and (
-                    request.url.startswith(BASE + COLLECTION_PATH)
-                    or request.url.startswith(COLLECTION['imageBase'])
-                ):
-                    collection_requests.append(request.url)
-            page.on('request', record_artwork)
-
-            first_volume = next(section for section in COLLECTION['sections'] if section['label'] == 'Vol. I')
-            end_page = first_volume['end']
-            page.goto(reader_url('g',end_page), wait_until='domcontentloaded')
-            expect_reading_image(page, end_page)
-            assert collection_requests == [BASE + collection_image(end_page)], collection_requests
-            page.get_by_role('button', name='Next page', exact=True).click()
-            expect_reading_image(page, end_page + 1)
-            expect(page.get_by_label('Jump to volume')).to_have_value(str(end_page + 1))
-            page.get_by_role('button', name='Previous page', exact=True).click()
-            expect_reading_image(page, end_page)
-            page.get_by_label('Jump to volume').select_option('87')
-            expect_reading_image(page, 87)
-            page.goto(reader_url(), wait_until='domcontentloaded')
-            page.get_by_role('button', name=re.compile(r'Vol\. III · The Return Signal')).click()
-            expect_reading_image(page, 142)
-            checked(f'{name}: volume folders, direct jumps and no prefetch across the volume boundary')
-
-            page.goto(reader_url('g',12), wait_until='domcontentloaded')
-            expect_reading_image(page, 12)
-            page.goto(reader_url(), wait_until='domcontentloaded')
-            page.get_by_role('button', name='Resume · p. 12', exact=False).click()
-            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('12')
+            page.goto(reader_url('ixiv',12), wait_until='domcontentloaded')
+            page_image(page)
             page.get_by_role('button', name='Enlarge', exact=False).click()
             expect(page.locator('.comic-stage')).to_have_class(re.compile('is-enlarged'))
-            original = COLLECTION['imageBase'] + '012.webp'
-            page.wait_for_function(
-                "([url, width]) => {"
-                "const i=document.querySelector('.comic-page-image');"
-                "return i.currentSrc === url && i.complete && i.naturalWidth === width;"
-                "}",
-                arg=[original, COLLECTION['width']],
-                timeout=60000,
-            )
             page.get_by_role('button', name='Fit page', exact=False).click()
-            expect_reading_image(page, 12)
             if name == 'mobile-touch':
                 swipe(page)
-                expect(page.get_by_label('Jump to page', exact=True)).to_have_value('13')
             else:
                 page.locator('body').click(position={'x':2,'y':2})
                 page.keyboard.press('ArrowRight')
-                expect(page.get_by_label('Jump to page', exact=True)).to_have_value('13')
-            checked(f'{name}: saved position, zoom and swipe/keyboard controls')
+            expect(page.get_by_label('Jump to page', exact=True)).to_have_value('13')
+            checked(f'{name}: zoom and swipe/keyboard controls')
 
-            broken = BASE + collection_image(8) + '*'
-            original = COLLECTION['imageBase'] + '008.webp*'
-            page.route(broken, lambda route: route.abort())
-            page.goto(reader_url('g',8), wait_until='domcontentloaded')
-            expect(page_image(page)).to_have_attribute('src', original[:-1])
-            page.route(original, lambda route: route.abort())
-            page.reload(wait_until='domcontentloaded')
+            media = book['imageBase'] + '008.webp'
+            page.route(media + '*', lambda route: route.abort())
+            page.goto(reader_url('ixiv',8), wait_until='domcontentloaded')
             expect(page.get_by_role('alert')).to_contain_text('This page could not load.', timeout=60000)
-            page.unroute(broken)
-            page.unroute(original)
+            page.unroute(media + '*')
             page.get_by_role('button', name='Retry page', exact=True).click()
-            page_image(page)
-            expect(page.locator('.comic-page-image')).to_have_attribute('src', '/' + collection_image(8) + '?retry=1')
-            checked(f'{name}: missing reading copy falls back to the original and retry recovers correctly')
+            expect(page_image(page)).to_have_attribute('src', media + '?retry=1')
+            checked(f'{name}: pinned page failure offers retry and exact current PDF')
             page.screenshot(path=str(OUT / f'{name}-reader.png'), full_page=False)
             assert not errors, errors
             checked(f'{name}: no uncaught browser errors')

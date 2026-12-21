@@ -23,10 +23,11 @@ test('reader-facing labels contain only registered books', async () => {
 });
 test('reader removes earlier-edition links and production wording', async () => {
   const text = await read('src/pages/LatestComicReader.tsx');
-  assert.ok(text.includes('comic-display-labels.json'));
+  assert.ok((await read('src/pages/TechOpsComic.tsx')).includes('comic-display-labels.json'));
   assert.ok(!/Earlier Revision|legacy readers|LATEST CORRECTED|REVISED NOVEMBER|edition=f/.test(text));
   assert.ok(text.includes('TechOps Hero · Full collection'));
-  assert.ok(text.includes('aria-label="Choose book"'));
+  assert.ok(!text.includes('aria-label="Choose book"'));
+  assert.ok(!text.includes('item.pdfUrl'));
 });
 test('retirement precisely separates earlier assets from current and shared artwork', () => {
   for (const name of ['001.webp', 'revision-f/034.webp', 'volume-xiii/040.webp', 'volume-v/001.webp', 'volume-v/TechOps-Hero-Volume-5.pdf', 'TechOps-Hero-Revision-11.pdf', 'TechOps-Hero-Revision-11.1.pdf', 'TechOps-Hero-Revision-F-Complete.pdf', 'TechOps-Hero-Revision-F-Annotation-Update-315-Pages.pdf']) assert.equal(isRetiredComicAsset(name), true, name);

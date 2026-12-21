@@ -16,9 +16,9 @@ import '../../public/k-world/play-autocomplete.css';
 
 // Match the public reader's release gate; unreleased books are never resume targets.
 const { defaultEdition } = getComicReleaseEligibility(comicSource.books);
-const resumeBook = comicSource.books[defaultEdition];
+const resumeBook = defaultEdition ? comicSource.books[defaultEdition] : null;
 function savedComicTarget() {
-  try { return comicResumeTarget(resumeBook, comicMigrations, localStorage); }
+  try { return resumeBook ? comicResumeTarget(resumeBook, comicMigrations, localStorage) : null; }
   catch { return null; }
 }
 

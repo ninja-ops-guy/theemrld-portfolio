@@ -25,7 +25,7 @@ test('Volume XIII pacing release preserves the grandfather correction and exact 
   assert.equal(book.pdfSha256,m.pdf.sha256);
   assertExactReleasePdfUrl(book,m.source.tag,m.pdf.filename);
   const reader=readFileSync(new URL('../src/pages/LatestComicReader.tsx',import.meta.url),'utf8');
-  assert.ok(reader.includes("book.revision === 'corrected-85c2fbd8c80b' && page === 29"));
+  assert.ok(!reader.includes("corrected-85c2fbd8c80b"), "archive-only artwork override is not part of the public reader");
 });
 
 test('G PDF URL binding rejects wrong tags and filenames and preserves legacy fallback',()=>{
@@ -43,7 +43,7 @@ test('G PDF URL binding rejects wrong tags and filenames and preserves legacy fa
 test('every source page is covered once by ordered sections',()=>{for(const b of Object.values(manifest.books)){const pages=b.sections.flatMap(s=>Array.from({length:s.end-s.start+1},(_,i)=>s.start+i));assert.deepEqual(pages,Array.from({length:b.pageCount},(_,i)=>i+1));}});
 test('contents links and bookmarks stay within each edition',()=>{for(const b of Object.values(manifest.books)){for(const s of b.scenes)assert.ok(s.page>=1&&s.page<=b.pageCount);for(const [page,links]of Object.entries(b.links)){assert.ok(Number(page)>=1&&Number(page)<=b.pageCount);for(const l of links){assert.ok(l.page>=1&&l.page<=b.pageCount);assert.ok(l.rect.every(v=>Number.isFinite(v)&&v>=-0.01&&v<=100.01));assert.ok(l.rect[2]>l.rect[0]&&l.rect[3]>l.rect[1]);}}}});
 test('soundtrack registrations match corrected editions without remapping old cues',()=>{for(const [id,b]of Object.entries(manifest.books)){assert.equal(GUIDED_EDITIONS[id].revision,b.revision);assert.equal(GUIDED_EDITIONS[id].pageCount,b.pageCount);assert.equal(resolveGuidedCue(emptyGuidedScore(),{edition:id,page:1,revision:b.revision}),null);}assert.equal(GUIDED_EDITIONS.f.pageCount,316);assert.equal(GUIDED_EDITIONS.xiii.pageCount,40);});
-test('retired routes redirect rather than expose superseded readers',()=>{const text=readFileSync(new URL('../src/pages/TechOpsComic.tsx',import.meta.url),'utf8');assert.ok(!text.includes('LegacyTechOpsComic'));assert.ok(text.includes('<Navigate replace'));assert.ok(text.includes("edition === 'xiii' ? 'xiii-r' : 'g'"));assert.ok(text.includes("params.get('from') === 'world'"));assert.ok(!text.includes('comic-revision-f.json'));});
+test('retired routes redirect rather than expose superseded readers',()=>{const text=readFileSync(new URL('../src/pages/TechOpsComic.tsx',import.meta.url),'utf8');assert.ok(!text.includes('LegacyTechOpsComic'));assert.ok(text.includes('<Navigate replace'));assert.ok(text.includes("retiredComicLink(params, defaultEdition)"));assert.ok(text.includes("params.get('from') === 'world'"));assert.ok(!text.includes('comic-revision-f.json'));});
 
 
 test('combined I-XIV soundtrack and PDF pins stay within the approved release',()=> {
