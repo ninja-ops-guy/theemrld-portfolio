@@ -288,9 +288,10 @@ def main():
 
         archive = page.evaluate("window.__K_WORLD_QA__.archive()")
         frames = page.evaluate("window.__K_WORLD_QA__.frameState()")
-        record("ARCHIVE-SIZE", len(archive) >= 41, str(len(archive)))
-        record("TWELVE-PHYSICAL-FRAMES", len(frames) == 12, str(len(frames)))
-        record("INITIAL-FRAMES-UNIQUE", len({f["art"] for f in frames}) == 12, json.dumps(frames))
+        record("ARCHIVE-SIZE", len(archive) >= 40, str(len(archive)))
+        record("ELEVEN-INTERACTIVE-FRAMES", len(frames) == 11, str(len(frames)))
+        record("INITIAL-FRAMES-UNIQUE", len({f["art"] for f in frames}) == 11, json.dumps(frames))
+        record("RETIRED-ART-ABSENT", all(p["id"] != "death-eater" and "death-eater" not in p["src"] for p in archive) and all(f["art"] != "death-eater" for f in frames), json.dumps(frames))
 
         # Repeatedly rotate every frame. This is a deterministic harness entry to the
         # same production function that fires when the visitor looks away.
@@ -301,6 +302,7 @@ def main():
                 record(f"ROTATE-{round_no+1}-{slot}", bool(changed) and changed["after"] != changed["before"], json.dumps(changed))
                 visible = page.evaluate("window.__K_WORLD_QA__.frameState()")
                 record(f"VISIBLE-UNIQUE-{round_no+1}-{slot}", len({x["art"] for x in visible}) == len(visible), json.dumps(visible))
+                record(f"RETIRED-ART-NOT-ROTATED-{round_no+1}-{slot}", all(x["art"] != "death-eater" for x in visible), json.dumps(visible))
 
         # Inspector must follow current frame metadata, not its original assignment.
         current = page.evaluate("window.__K_WORLD_QA__.frameState()[0]")
