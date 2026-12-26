@@ -7,7 +7,7 @@
 .comic-music-transport, .comic-music-options { display: flex; align-items: center; gap: 6px; }
 .comic-music button { min-height: 34px; border: 1px solid #3a5748; border-radius: 4px; padding: 5px 9px; color: #c8eedb; white-space: nowrap; }
 .comic-music button:hover, .comic-music button[aria-pressed=true] { background: #1a3828; border-color: #68be91; color: #eefff5; }
-.comic-music .comic-music-play { min-width: 78px; background: #7fe5b0; border-color: #7fe5b0; color: #072315; font-weight: 700; }
+.comic-music .comic-music-play { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 78px; background: #7fe5b0; border-color: #7fe5b0; color: #072315; font-weight: 700; }
 .comic-music-volume { display: flex; align-items: center; gap: 6px; margin-left: 6px; }
 .comic-music-volume input { width: 76px; accent-color: #7fe5b0; }
 .comic-music-details { border-top: 1px solid #23372b; }
@@ -33,3 +33,35 @@
   .comic-music-options button { flex: 1; }
 }
 .comic-music .comic-music-scene-track { white-space: normal; text-align: left; }
+
+/* On small screens, keep transport and the soundtrack disclosure on one line. */
+.comic-compact .comic-music { position: relative; }
+.comic-compact .comic-music-row {
+  padding: 2px 66px 2px 8px;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.comic-compact .comic-music-track { min-width: 0; }
+.comic-compact .comic-music-track > span { display: none; }
+.comic-compact .comic-music-track strong { max-width: none; font-size: 12px; }
+.comic-compact .comic-music-options { flex-basis: auto; }
+.comic-compact .comic-music button { min-height: 44px; min-width: 0; padding-inline: 6px; }
+.comic-compact .comic-music-volume { display: flex; min-height: 44px; }
+.comic-compact .comic-music-volume input { width: 110px; }
+.comic-compact .comic-music-details { border: 0; }
+.comic-compact .comic-music-details summary {
+  position: absolute;
+  inset: 2px 6px auto auto;
+  width: 54px;
+  padding: 13px 0;
+  text-align: center;
+  font-size: 12px;
+  color: #a1ffca;
+}
+.comic-compact .comic-music-detail-body {
+  max-height: 35dvh;
+  border-top: 1px solid #304438;
+  overflow-wrap: anywhere;
+}
+.comic-compact .comic-music-detail-body :is(label, select, button) { max-width: 100%; white-space: normal; }
+.comic-compact .comic-music-detail-body select { min-height: 44px; font-size: 16px; color: #e3f6ec; background: #162e22; border: 1px solid #3a5748; }

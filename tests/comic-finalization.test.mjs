@@ -13,20 +13,22 @@ test('reader-facing labels contain only registered books', async () => {
   if (manifest.books.ixiv) {
     assert.equal(manifest.books.ixiv.pageCount, 552);
     assert.equal(labels.ixiv?.label, 'Volumes I–XIV');
+    assert.equal(labels.ixiv?.title, 'Complete collection');
     expected.push('ixiv');
   }
   assert.deepEqual(Object.keys(labels), expected);
-  assert.equal(labels.g.label, 'Full collection');
-  assert.equal(labels.g.title, 'Volumes I–XII');
+  assert.equal(labels.g.label, 'Volumes I–XII');
+  assert.equal(labels.g.title, 'Original collection');
   assert.equal(labels['xiii-r'].label, 'Volume XIII');
   assert.equal(labels.xiv.label, 'Volume XIV');
 });
 test('reader removes earlier-edition links and production wording', async () => {
   const text = await read('src/pages/LatestComicReader.tsx');
-  assert.ok(text.includes('comic-display-labels.json'));
+  assert.ok((await read('src/pages/TechOpsComic.tsx')).includes('comic-display-labels.json'));
   assert.ok(!/Earlier Revision|legacy readers|LATEST CORRECTED|REVISED NOVEMBER|edition=f/.test(text));
   assert.ok(text.includes('TechOps Hero · Full collection'));
-  assert.ok(text.includes('aria-label="Choose book"'));
+  assert.ok(!text.includes('aria-label="Choose book"'));
+  assert.ok(!text.includes('item.pdfUrl'));
 });
 test('retirement precisely separates earlier assets from current and shared artwork', () => {
   for (const name of ['001.webp', 'revision-f/034.webp', 'volume-xiii/040.webp', 'volume-v/001.webp', 'volume-v/TechOps-Hero-Volume-5.pdf', 'TechOps-Hero-Revision-11.pdf', 'TechOps-Hero-Revision-11.1.pdf', 'TechOps-Hero-Revision-F-Complete.pdf', 'TechOps-Hero-Revision-F-Annotation-Update-315-Pages.pdf']) assert.equal(isRetiredComicAsset(name), true, name);

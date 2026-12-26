@@ -25,6 +25,7 @@
   .comic-current .comic-current-edition{width:100%;justify-content:center}
   .comic-current .comic-reader-head{gap:8px}
   .comic-current .comic-reader-head button{font-size:12px}
+  .comic-current .comic-hero{min-height:clamp(380px,calc(100dvh - 200px),510px)}
   .comic-current .comic-hero-copy{min-width:0;width:calc(100% - 44px);max-width:calc(100% - 44px);margin-inline:22px}
   .comic-current .comic-hero h1{font-size:clamp(40px,13.5vw,82px)}
   .comic-current .comic-actions{flex-wrap:wrap;align-items:flex-start;gap:14px}
@@ -44,3 +45,66 @@
 
 .comic-current .comic-sheet[data-native-page]{aspect-ratio:var(--native-page-ratio)}
 .comic-current .comic-stage:not(.is-enlarged) .comic-sheet[data-native-page]{width:min(100cqw,calc(100cqh * var(--native-page-ratio)))}
+
+.comic-current .comic-actions { flex-wrap: wrap; }
+.comic-restart { min-height: 44px; color: var(--gold); text-decoration: underline; text-underline-offset: .25em; }
+.comic-jumps:not([hidden]) { display: contents; }
+
+/* Keep the page, the player and both page turns in one viewport. */
+.comic-compact {
+  min-height: 0;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+.comic-compact .comic-mast {
+  padding: env(safe-area-inset-top) clamp(6px, 2vw, 20px) 0;
+  min-height: 44px;
+  gap: 4px;
+  font-size: 13px;
+}
+.comic-compact .comic-mast :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  gap: 4px;
+}
+.comic-compact .comic-mast button { color: var(--gold); }
+.comic-compact .comic-stage { padding: 0; overscroll-behavior: contain; }
+.comic-compact .comic-current-error { align-self: safe center; }
+.comic-compact .comic-stage:not(.is-enlarged) { touch-action: pan-y pinch-zoom; }
+.comic-compact .comic-controls {
+  min-height: 0;
+  flex-wrap: wrap;
+  padding: 5px 6px max(5px,env(safe-area-inset-bottom));
+  gap: 6px clamp(5px, 2vw, 20px);
+}
+.comic-compact .comic-controls select { min-height: 44px; font-size: 16px; }
+.comic-compact .comic-controls label { gap: 4px; }
+.comic-jump-toggle {
+  padding: 0 10px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--gold);
+  border: 1px solid #60584a;
+}
+.comic-jump-toggle[aria-expanded=true] { background: var(--gold); color: var(--ink); }
+.comic-compact .comic-jumps:not([hidden]) {
+  display: grid;
+  flex-basis: min(100%, 760px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 6px;
+  max-height: 30dvh;
+  overflow: auto;
+  padding: 6px;
+}
+.comic-compact .comic-jumps select { min-width: 0; width: 100%; max-width: none; }
+.comic-compact .comic-current-continue { padding: 4px 0 max(4px,env(safe-area-inset-bottom)); }
+@media (max-width: 379px) {
+  .comic-compact .comic-mast svg { display: none; }
+  .comic-compact .comic-mast, .comic-compact .comic-controls label { font-size: 12px; }
+}
+@media (orientation: landscape) {
+  /* Enlarging a phone page should only require vertical scrolling in landscape. */
+  .comic-compact .comic-stage.is-enlarged .comic-sheet { width: min(100%, 900px); }
+}

@@ -13,7 +13,7 @@ async function loadHelper(name) {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 }
 const { readComicBookmark, comicResumeTarget } = await loadHelper('comicBookmarks');
-const { APPROVED_COMBINED_COMIC_RELEASES, getComicReleaseEligibility, getNextComicEdition } = await loadHelper('comicReleaseEligibility');
+const { APPROVED_COMBINED_COMIC_RELEASES, getComicReleaseEligibility, retiredComicLink, getComicVolumeShelf, isPublicComicScene, shouldPlayComicVolumeOpening, VOLUME_XIII_OPENING_PAGE } = await loadHelper('comicReleaseEligibility');
 const book = { id: 'ixiv', revision: 'current', pageCount: 552 };
 const storage = values => ({ getItem: key => values[key] ?? null });
 const key = revision => `techops-hero:ixiv:${revision}:page`;
@@ -76,8 +76,10 @@ const approved = [
 ];
 const manifest = JSON.parse(readFileSync(new URL('../src/data/comic-current-editions.json', import.meta.url))).books;
 const maps = JSON.parse(readFileSync(new URL('../src/data/comic-bookmark-migrations.json', import.meta.url)));
-const selectResume = (books, values) =>
-  comicResumeTarget(books[getComicReleaseEligibility(books).defaultEdition], maps, storage(values));
+const selectResume = (books, values) => {
+  const id = getComicReleaseEligibility(books).defaultEdition;
+  return id ? comicResumeTarget(books[id], maps, storage(values)) : null;
+};
 const savedKey = (edition, revision) => `techops-hero:${edition}:${revision}:page`;
 
 test('shared approval list exactly matches the owner-approved snapshot', () => {
@@ -89,25 +91,25 @@ test('each approved combined release keeps the reader order and terminal default
   for (const publisherRelease of approved) {
     const books = { ...manifest, ixiv: { ...manifest.ixiv, publisherRelease } };
     const eligibility = getComicReleaseEligibility(books);
-    assert.deepEqual(eligibility, { editionOrder: ['ixiv', 'g', 'xiii-r', 'xiv'], defaultEdition: 'ixiv' }, publisherRelease);
+    assert.deepEqual(eligibility, { editionOrder: ['ixiv'], defaultEdition: 'ixiv' }, publisherRelease);
   }
 });
 
-test('missing or non-exact combined registrations keep the legacy public editions only', () => {
+test('missing or non-exact combined registrations fail closed rather than expose legacy editions', () => {
   const { ixiv, ...legacy } = manifest;
   for (const publisherRelease of [undefined, null, '', 'ixiv-next-unapproved',
     ...approved.flatMap(id => [id.toUpperCase(), `${id}-draft`, ` ${id}`])]) {
     assert.deepEqual(getComicReleaseEligibility({ ...legacy, ixiv: { ...ixiv, publisherRelease } }),
-      { editionOrder: ['g', 'xiii-r', 'xiv'], defaultEdition: 'g' });
+      { editionOrder: [], defaultEdition: null });
   }
-  assert.deepEqual(getComicReleaseEligibility(legacy), { editionOrder: ['g', 'xiii-r', 'xiv'], defaultEdition: 'g' });
+  assert.deepEqual(getComicReleaseEligibility(legacy), { editionOrder: [], defaultEdition: null });
 });
 
 test('unknown, retired and unpublished edition ids never enter the public order', () => {
   const extra = { ...manifest.ixiv, publisherRelease: approved[4] };
   const books = { ...manifest, chorus: extra, 'good-dogs': extra, f: extra, xiii: extra };
-  assert.deepEqual(getComicReleaseEligibility(books).editionOrder, ['ixiv', 'g', 'xiii-r', 'xiv']);
-  assert.deepEqual(getComicReleaseEligibility({ ...books, ixiv: undefined }).editionOrder, ['g', 'xiii-r', 'xiv']);
+  assert.deepEqual(getComicReleaseEligibility(books).editionOrder, ['ixiv']);
+  assert.deepEqual(getComicReleaseEligibility({ ...books, ixiv: undefined }).editionOrder, []);
 });
 
 test('actual approved manifest selects the current edition and exact saved page', () => {
@@ -127,52 +129,87 @@ test('actual primary and legacy migration maps resume only after edition selecti
   }
 });
 
-test('unpublished combined bookmarks and migrations cannot override approved G fallback', () => {
+test('legacy or unpublished bookmarks cannot reopen a retired book', () => {
   const { ixiv, g } = manifest;
   const books = { ...manifest, ixiv: { ...ixiv, publisherRelease: 'ixiv-next-unapproved' } };
-  const [oldPage] = Object.entries(maps.ixiv.pages)[0];
-  const values = {
-    [savedKey('ixiv', ixiv.revision)]: '42',
-    [savedKey('ixiv', maps.ixiv.fromRevision)]: oldPage,
-    [savedKey('chorus', 'draft')]: '5',
-  };
+  const values = { [savedKey('ixiv', ixiv.revision)]: '42', [savedKey('g', g.revision)]: '17', [savedKey('chorus', 'draft')]: '5' };
   assert.equal(selectResume(books, values), null);
-  assert.deepEqual(selectResume(books, { ...values, [savedKey('g', g.revision)]: '17' }),
-    { page: 17, href: '/comic?edition=g&page=17' });
-  const [oldG, newG] = Object.entries(maps.g.pages)[0];
-  assert.deepEqual(selectResume(books, { ...values, [savedKey('g', maps.g.fromRevision)]: oldG }),
-    { page: newG, href: `/comic?edition=g&page=${newG}` });
 });
 
-test('end-of-edition continuation preserves legacy order without restarting IXIV', () => {
-  for (const books of [manifest, { ...manifest, ixiv: undefined }]) {
-    const { editionOrder } = getComicReleaseEligibility(books);
-    assert.equal(getNextComicEdition(editionOrder, 'g'), 'xiii-r');
-    assert.equal(getNextComicEdition(editionOrder, 'xiii-r'), 'xiv');
-    for (const id of ['xiv', 'ixiv', 'chorus', 'unknown']) {
-      assert.equal(getNextComicEdition(editionOrder, id), undefined, id);
+test('late direct links remain intact, and unmapped old links go to the current shelf', () => {
+  for (const raw of ['', 'edition=ixiv&page=552', 'edition=ixiv&page=514&from=world']) {
+    assert.equal(retiredComicLink(new URLSearchParams(raw), 'ixiv'), null);
+  }
+  for (const raw of ['edition=g&page=34','edition=xiii-r&page=29','edition=xiv&page=133','edition=chorus&page=5','edition=xv&page=1','page=34']) {
+    const shelf = retiredComicLink(new URLSearchParams(raw+'&from=world'), 'ixiv');
+    assert.equal(shelf.toString(), 'retired=1&from=world');
+  }
+});
+
+test('latest-only shelf shows source-pinned volume starts and named interlude without production markers', () => {
+  const { ixiv } = manifest;
+  const shelf = getComicVolumeShelf(ixiv.sections);
+  assert.deepEqual(shelf.map(e=>e.start), [5,96,131,186,209,219,264,277,290,303,316,334,347,363,415]);
+  assert.deepEqual(shelf.map(e=>e.label), ['Volume I','Volume II','Interlude','Volume III','Volume IV','Volume V','Volume VI','Volume VII','Volume VIII','Volume IX','Volume X','Volume XI','Volume XII','Volume XIII','Volume XIV']);
+  assert.equal(shelf[2].title, 'Iona’s Revenge');
+  const registered = JSON.parse(readFileSync(new URL(`../publishing/releases/${ixiv.publisherRelease}.json`, import.meta.url)));
+  for (const entry of shelf) {
+    const file = String(entry.start).padStart(3, '0') + '.webp';
+    const indexed = registered.images.find(image => image.path.endsWith('/' + file));
+    assert.match(indexed.sha256, /^[a-f0-9]{64}$/);
+    assert.ok(indexed.bytes > 0 && indexed.width > 0 && indexed.height > 0);
+  }
+
+  assert.equal(ixiv.pageCount, 552);
+  assert.ok(ixiv.scenes.some(scene=>!isPublicComicScene(scene.title)));
+  assert.ok(ixiv.scenes.some(scene=>scene.page===552 && scene.title==='To be continued' && isPublicComicScene(scene.title)));
+});
+
+test('route and terminal share approval while the reader renders only the admitted collection', () => {
+  const read = path => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
+  const terminal = read('sections/KTerminal.tsx'), reader = read('pages/LatestComicReader.tsx'), route = read('pages/TechOpsComic.tsx');
+  for (const source of [terminal, reader, route]) for (const release of approved) assert.ok(!source.includes(release), release);
+  assert.ok(terminal.includes('getComicReleaseEligibility(comicSource.books)'));
+  assert.ok(route.includes('getComicReleaseEligibility(source.books)'));
+  assert.ok(route.includes('source.books[defaultEdition]'));
+  assert.ok(!reader.includes('Choose book'));
+  assert.ok(!reader.includes('Continue with'));
+  assert.ok(!reader.includes('item.pdfUrl'));
+  assert.ok(reader.includes('volumes.map'));
+  assert.ok(reader.includes('book.pdfUrl'));
+  assert.ok(reader.includes("page===book.pageCount"));
+  assert.ok(reader.includes('role="status"'));
+});
+
+test('approved XIII opener requires current-edition intent, never a direct or saved page entry', () => {
+  assert.equal(VOLUME_XIII_OPENING_PAGE, 363);
+  assert.equal(shouldPlayComicVolumeOpening('ixiv', 363, true, false, false), true);
+  for (const args of [
+    ['ixiv', 363, false, false, false], // direct, resume, pagination, scene and volume select
+    ['ixiv', 363, true, true, false],   // retired link
+    ['ixiv', 363, true, false, true],   // reduced motion
+    ['ixiv', 364, true, false, false],  // later page
+    ['ixiv', 552, true, false, false],  // final page
+    ['g', 363, true, false, false],     // not the approved collection
+    ['xiii-r', 1, true, false, false],  // archived edition
+  ]) assert.equal(shouldPlayComicVolumeOpening(...args), false, args.join('/'));
+  const reader = readFileSync(new URL('../src/pages/LatestComicReader.tsx', import.meta.url), 'utf8');
+  assert.match(reader, /volume-xiii-opening\.mp4/);
+  assert.match(reader, /autoPlay muted playsInline controls/);
+  assert.match(reader, /onEnded=\{closeIntro\}/);
+  assert.match(reader, /onError=\{closeIntro\}/);
+  assert.match(reader, /onCancel=\{closeIntro\}/);
+  assert.match(reader, /page=\{failure===key \|\| showVolumeOpening \? 0 : page\}/);
+  assert.equal((reader.match(/go\(volume\.start, true\)/g) || []).length, 1);
+});
+
+// The 577-page migration has a separate physical-device release gate. Even a
+// stale approved release ID cannot admit an incorrect page count.
+test('approved publisher ids admit exactly 552 pages', () => {
+  for (const publisherRelease of approved) {
+    for (const pageCount of [552, 577, 510, 0, undefined, null, '552', 551, 553]) {
+      const books = { ...manifest, ixiv: { ...manifest.ixiv, publisherRelease, pageCount } };
+      assert.deepEqual(getComicReleaseEligibility(books), { editionOrder: pageCount === 552 ? ['ixiv'] : [], defaultEdition: pageCount === 552 ? 'ixiv' : null });
     }
   }
-});
-
-test('terminal, reader and route all consume shared eligibility rather than local release lists', () => {
-  const read = path => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
-  const terminal = read('sections/KTerminal.tsx');
-  const reader = read('pages/LatestComicReader.tsx');
-  const route = read('pages/TechOpsComic.tsx');
-  for (const source of [terminal, reader, route]) {
-    assert.match(source, /import \{ getComicReleaseEligibility(?:, getNextComicEdition)? \} from '\.\.\/lib\/comicReleaseEligibility';/);
-    for (const release of approved) assert.ok(!source.includes(release), release);
-  }
-  assert.match(terminal, /const \{ defaultEdition \} = getComicReleaseEligibility\(comicSource\.books\)/);
-  assert.match(terminal, /const resumeBook = comicSource\.books\[defaultEdition\]/);
-  assert.match(reader, /const \{ editionOrder, defaultEdition \} = getComicReleaseEligibility\(source\.books\)/);
-  assert.match(reader, /editionOrder\.includes\(requested\) \? requested : defaultEdition/);
-  assert.match(reader, /const next = getNextComicEdition\(editionOrder, id\)/);
-  assert.doesNotMatch(reader, /\blegacyEditions\b/);
-  assert.match(route, /const \{ editionOrder \} = getComicReleaseEligibility\(source\.books\)/);
-  assert.match(route, /edition !== null && editionOrder\.includes\(edition\)/);
-  // Unrecognized deep links must not transfer their page to a fallback edition.
-  assert.match(route, /const query = new URLSearchParams\(\{ edition: destination \}\)/);
-  assert.ok(!route.includes("query.set('page'"));
 });
