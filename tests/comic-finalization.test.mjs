@@ -13,11 +13,12 @@ test('reader-facing labels contain only registered books', async () => {
   if (manifest.books.ixiv) {
     assert.equal(manifest.books.ixiv.pageCount, 552);
     assert.equal(labels.ixiv?.label, 'Volumes I–XIV');
+    assert.equal(labels.ixiv?.title, 'Complete collection');
     expected.push('ixiv');
   }
   assert.deepEqual(Object.keys(labels), expected);
-  assert.equal(labels.g.label, 'Full collection');
-  assert.equal(labels.g.title, 'Volumes I–XII');
+  assert.equal(labels.g.label, 'Volumes I–XII');
+  assert.equal(labels.g.title, 'Original collection');
   assert.equal(labels['xiii-r'].label, 'Volume XIII');
   assert.equal(labels.xiv.label, 'Volume XIV');
 });

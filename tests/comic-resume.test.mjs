@@ -202,3 +202,14 @@ test('approved XIII opener requires current-edition intent, never a direct or sa
   assert.match(reader, /page=\{failure===key \|\| showVolumeOpening \? 0 : page\}/);
   assert.equal((reader.match(/go\(volume\.start, true\)/g) || []).length, 1);
 });
+
+// The 577-page migration has a separate physical-device release gate. Even a
+// stale approved release ID cannot admit an incorrect page count.
+test('approved publisher ids admit exactly 552 pages', () => {
+  for (const publisherRelease of approved) {
+    for (const pageCount of [552, 577, 510, 0, undefined, null, '552', 551, 553]) {
+      const books = { ...manifest, ixiv: { ...manifest.ixiv, publisherRelease, pageCount } };
+      assert.deepEqual(getComicReleaseEligibility(books), { editionOrder: pageCount === 552 ? ['ixiv'] : [], defaultEdition: pageCount === 552 ? 'ixiv' : null });
+    }
+  }
+});

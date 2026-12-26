@@ -15,6 +15,7 @@ export type MusicState = {
 };
 const INITIAL_AUDIO: MusicState = { current: null, status: 'idle', position: 0, duration: 0, volume: 55, mode: 'auto', rate: 1, zone: null, pendingZone: null, pausedByUser: false, error: null };
 const PREVIEW_KEY = 'k-world:guided-preview:v1';
+const LATEST_UNAVAILABLE = 'The latest releases are unavailable. Choose a track from the list or try again.';
 type SessionMessage = { type: string; [key: string]: unknown };
 type MusicContextValue = {
   audio: MusicState; catalogue: MusicTrack[]; catalogueStatus: string;
@@ -148,12 +149,16 @@ export default function AsciiCityWorld({ children }: { children: ReactNode }) {
           break;
         case 'k-world:state':
           if (data.audio && typeof data.audio.status === 'string') setAudio(data.audio);
+          if (data.audio?.status === 'loading') setSessionError(error => error === LATEST_UNAVAILABLE ? '' : error);
           setBackground(data.background === true); setGuided(data.guided === true);
           if (typeof data.guidedNotice === 'string') setGuidedNotice(data.guidedNotice);
           break;
         case 'k-world:catalogue':
           if (Array.isArray(data.tracks)) setCatalogue(data.tracks);
           if (typeof data.status === 'string') setCatalogueStatus(data.status);
+          break;
+        case 'k-world:latest-unavailable':
+          setSessionError(LATEST_UNAVAILABLE);
           break;
         case 'k-world:provider-close': setProviderOpen(false); break;
         case 'k-world:comment': setCommentsOpen(true); break;
@@ -194,10 +199,10 @@ export default function AsciiCityWorld({ children }: { children: ReactNode }) {
   }, [post]);
 
   const isComic = location.pathname === '/comic';
-  const providerVisible = isComic && providerOpen;
+  const providerVisible = (isComic || terminalVisible) && providerOpen;
   useEffect(() => {
-    if (!isComic) setProviderOpen(false);
-  }, [isComic]);
+    setProviderOpen(false);
+  }, [location.pathname]);
   useEffect(() => {
     if (ready) post({ type: 'k-world:provider', open: providerVisible });
   }, [ready, providerVisible, post]);
@@ -207,7 +212,7 @@ export default function AsciiCityWorld({ children }: { children: ReactNode }) {
     {children}
     {started && <iframe
       ref={frame} src={source}
-      title={providerVisible ? 'SoundCloud soundtrack controls' : 'K // THE EMRLD — shared world and music player'}
+      title={providerVisible ? 'SoundCloud soundtrack controls' : 'K World — shared world and music player'}
       allow="autoplay; fullscreen" referrerPolicy="strict-origin-when-cross-origin"
       tabIndex={worldVisible || providerVisible ? 0 : -1} aria-hidden={!worldVisible && !providerVisible} inert={!worldVisible && !providerVisible}
       className={worldVisible ? 'k-session-frame' : providerVisible ? 'k-session-frame k-session-frame-provider' : 'k-session-frame k-session-frame-background'}
@@ -219,7 +224,7 @@ export default function AsciiCityWorld({ children }: { children: ReactNode }) {
       <button onClick={() => sendCommand('background off')}>Stop background</button>
       <Link to="/terminal">K Terminal</Link>
     </aside>}
-    <ProjectCommentDialog open={commentsOpen} onClose={() => setCommentsOpen(false)} context={isComic ? `TechOps Hero · ${readerRef.current?.edition ?? 'collection'}${readerRef.current?.page ? ` · page ${readerRef.current.page}` : ''}` : 'K Terminal / THE EMRLD project'} />
+    <ProjectCommentDialog open={commentsOpen} onClose={() => setCommentsOpen(false)} context={isComic ? `TechOps Hero · ${readerRef.current?.edition ?? 'collection'}${readerRef.current?.page ? ` · page ${readerRef.current.page}` : ''}` : 'K Terminal / Defied Stars'} />
     <GuidedScoreDialog open={scoreOpen} onClose={() => setScoreOpen(false)} onApply={applyScore} onUsePublished={usePublishedScore} initialScore={score} />
   </MusicContext.Provider>;
 }

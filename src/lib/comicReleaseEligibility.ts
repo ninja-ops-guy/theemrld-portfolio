@@ -1,4 +1,4 @@
-type ReleaseBooks = Readonly<Record<string, { publisherRelease?: string } | undefined>>;
+type ReleaseBooks = Readonly<Record<string, { publisherRelease?: string; pageCount?: number } | undefined>>;
 
 // These are the existing owner-approved combined-edition releases. Registering
 // source or adding a book to the manifest does not, by itself, approve it.
@@ -11,7 +11,7 @@ export const APPROVED_COMBINED_COMIC_RELEASES = Object.freeze([
 ]);
 
 export function getComicReleaseEligibility(books: ReleaseBooks) {
-  const ixivReady = APPROVED_COMBINED_COMIC_RELEASES.includes(books.ixiv?.publisherRelease ?? '');
+  const ixivReady = books.ixiv?.pageCount === 552 && APPROVED_COMBINED_COMIC_RELEASES.includes(books.ixiv?.publisherRelease ?? '');
   return {
     editionOrder: ixivReady ? ['ixiv'] : [],
     defaultEdition: ixivReady ? 'ixiv' as const : null,

@@ -126,6 +126,20 @@ def open_reader(context, base_url, number, block_playback=False, delay_load=Fals
     return page, page.get_by_role("region", name="Comic soundtrack")
 
 
+def open_music_options(music):
+    details = music.locator(".comic-music-details")
+    if details.get_attribute("open") is None:
+        details.locator("summary").click()
+
+
+def enable_guided(music):
+    toggle = music.get_by_role("button", name="Guided off", exact=True)
+    if not toggle.is_visible():
+        open_music_options(music)
+    expect(toggle).to_be_visible()
+    toggle.click()
+
+
 def expect_music(page, title, guided=True, status="playing", position=None):
     try:
         page.wait_for_function(
@@ -168,7 +182,7 @@ def widget_progress(page, position):
 def check_escape_and_quiet(context, base_url, touch):
     page, music = open_reader(context, base_url, 96)
     try:
-        music.get_by_role("button", name="Guided off", exact=True).click()
+        enable_guided(music)
         expect_music(page, None, status="idle")
         for number, title in (
             (97, "Function 2"),
@@ -209,7 +223,7 @@ def check_escape_and_quiet(context, base_url, touch):
         expect_music(page, "The Tape Ran Out")
         next_page(page, 180, touch)
         expect_music(page, None, status="idle")
-        music.locator("summary").click()
+        open_music_options(music)
         expect(music.get_by_role("region", name="Optional tracks for this scene")).to_have_count(0)
         next_page(page, 181, touch)
         expect_music(page, "The Mercy I Buried")
@@ -220,16 +234,16 @@ def check_escape_and_quiet(context, base_url, touch):
 def check_manual_and_guided(context, base_url, touch):
     page, music = open_reader(context, base_url, 91)
     try:
-        music.get_by_role("button", name="Guided off", exact=True).click()
+        enable_guided(music)
         expect_music(page, "Down there again")
-        music.locator("summary").click()
+        open_music_options(music)
         music.get_by_role("button", name="Play Hot sauce", exact=True).click()
         expect_music(page, "Hot sauce", guided=False)
         for number in range(92, 99):
             next_page(page, number, touch)
         expect_music(page, "Hot sauce", guided=False)
         expect(music.get_by_role("button", name="Play Hot sauce")).to_have_count(0)
-        music.get_by_role("button", name="Guided off", exact=True).click()
+        enable_guided(music)
         expect_music(page, "Time Crumbles")
 
         jump_to(page, 165)
@@ -237,7 +251,7 @@ def check_manual_and_guided(context, base_url, touch):
         expect_music(page, "Maybe", guided=False)
         jump_to(page, 180)
         expect_music(page, "Maybe", guided=False)
-        music.get_by_role("button", name="Guided off", exact=True).click()
+        enable_guided(music)
         expect_music(page, None, status="idle")
     finally:
         page.close()
@@ -246,7 +260,7 @@ def check_manual_and_guided(context, base_url, touch):
 def check_blocked_autoplay(context, base_url):
     page, music = open_reader(context, base_url, 91, block_playback=True)
     try:
-        music.locator("summary").click()
+        open_music_options(music)
         music.get_by_role("button", name="Play Hot sauce", exact=True).click()
         expect_music(page, "Hot sauce", guided=False, status="paused")
         assert not page.evaluate("window.__readerMusic.audio.pausedByUser")
@@ -266,7 +280,7 @@ def check_blocked_autoplay(context, base_url):
 def check_quiet_before_provider_ready(context, base_url, touch):
     page, music = open_reader(context, base_url, 179, delay_load=True)
     try:
-        music.get_by_role("button", name="Guided off", exact=True).click()
+        enable_guided(music)
         expect_music(page, "The Tape Ran Out", status="loading")
         frame = page.frame_locator(PLAYER_FRAME)
         expect(frame.locator(SOUNDCLOUD_FRAME)).to_have_count(1)

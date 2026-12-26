@@ -30,6 +30,58 @@ def record(name, ok, detail=""):
     if not ok:
         raise AssertionError(f"{name}: {detail}")
 
+def check_terminal_entry(browser):
+    context = browser.new_context(viewport={'width': 320, 'height': 568}, is_mobile=True, has_touch=True)
+    try:
+        context.route('https://w.soundcloud.com/**', lambda route: route.abort())
+        context.route('**/latest-releases.json*', lambda route: route.abort())
+        page = context.new_page()
+        page.add_init_script("""
+          if (window === window.top) {
+            window.bootSamples = [];
+            new MutationObserver(() => {
+              const text = document.querySelector('.kt-boot-text')?.textContent;
+              if (text && text !== window.bootSamples.at(-1)) window.bootSamples.push(text);
+            }).observe(document, {subtree:true, childList:true, characterData:true});
+          }
+        """)
+        page.goto(BASE + '#/terminal', wait_until='domcontentloaded', timeout=90000)
+        launch = page.locator('.kt-launch')
+        expect(launch).to_be_visible(timeout=30000)
+        samples = page.evaluate('window.bootSamples')
+        record('TERMINAL-BOOT', bool(samples) and samples[-1].endswith('SYSTEM READY.')
+               and all('undefined' not in text for text in samples), str(samples[-1:]))
+        expect(page.locator('.kt-artist-badge')).to_contain_text('Defied Stars')
+        expect(page.locator('.kt-welcome')).to_contain_text('TechOps Hero')
+        expect(page.locator('.kt-input')).not_to_be_focused()
+        expect(page.locator('.kt-ascii-card[aria-label]')).to_have_count(6)
+        targets = launch.locator('button, a')
+        expect(targets).to_have_count(3)
+        for target in targets.all():
+            expect(target).to_be_in_viewport(ratio=1)
+            assert target.bounding_box()['height'] >= 44
+        record('TERMINAL-MOBILE-ENTRY', page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        page.screenshot(path=str(OUT / 'terminal-mobile.png'))
+        launch.locator('button').tap()
+        expect(page.locator('.k-session-error')).to_contain_text('latest releases are unavailable', timeout=15000)
+        page.get_by_role('button', name='Dismiss music notice').tap()
+        record('TERMINAL-LISTEN-OFFLINE', True)
+        launch.locator('a[href$="#/comic"]').tap()
+        expect(page.get_by_role('dialog', name='Parental advisory')).to_be_visible(timeout=30000)
+        page.go_back()
+        expect(launch).to_be_visible()
+        assert page.evaluate('window.bootSamples') == samples
+        launch.locator('a[href$="#/k/city"]').tap()
+        page.wait_for_url('**/#/k/city')
+        record('TERMINAL-STORY-AND-CITY', True)
+        page.emulate_media(reduced_motion='reduce')
+        page.goto(BASE + '#/terminal', wait_until='domcontentloaded')
+        page.reload(wait_until='domcontentloaded')
+        expect(launch).to_be_visible(timeout=30000)
+        record('TERMINAL-REDUCED-MOTION', page.evaluate('window.bootSamples.length === 0'))
+    finally:
+        context.close()
+
 def check_terminal_seek(browser):
     page = browser.new_page(viewport={'width': 1100, 'height': 900})
     try:
@@ -51,7 +103,7 @@ def check_terminal_seek(browser):
               options.callback();
               if (options.auto_play) widget.play();
             },
-            play() { paused = false; emit('PLAY', { currentPosition: position }); },
+            play() { if (!window.blockPlay) { paused = false; emit('PLAY', { currentPosition: position }); } },
             pause() { paused = true; emit('PAUSE', { currentPosition: position }); },
             getCurrentSound(callback) { callback({ permalink_url: url, duration: 90000 }); },
             getDuration(callback) { callback(90000); },
@@ -109,6 +161,16 @@ def check_terminal_seek(browser):
         expect(stage.get_by_text('Phrase start at 45.000 s.', exact=True)).to_have_count(0)
         expect(stage.get_by_label('Beat offset (ms)')).to_have_value('185')
         record('TERMINAL-PHRASE-START-PERSISTS', True)
+        page.locator('iframe.k-session-frame').evaluate('frame => { frame.contentWindow.blockPlay = true; }')
+        page.locator('.kt-track-item', has_text='Ghost town').first.click()
+        listen = page.locator('.kt-launch button')
+        expect(listen).to_have_text('Open player', timeout=12000)
+        listen.click()
+        player = page.frame_locator('iframe.k-session-frame-provider')
+        expect(player.locator('iframe[title^="SoundCloud player"]')).to_have_count(1)
+        player.get_by_role('button', name='Close SoundCloud player').click()
+        expect(page.locator('iframe.k-session-frame-provider')).to_have_count(0)
+        record('TERMINAL-SOUNDCLOUD-TAP-RECOVERY', True)
     finally:
         page.close()
 
@@ -244,6 +306,13 @@ def check_play_commands(browser, base, out, record):
             record(label+'-FITS-VIEWPORT', dimensions['left'] >= 0 and dimensions['right'] <= dimensions['width'], json.dumps(dimensions))
             record(label+'-TOUCH-TARGET', options.first.bounding_box()['height'] >= 44)
             page.screenshot(path=str(out / (label.lower()+'.png')), full_page=True)
+            if mode == 'classic':
+                # A fresh session must select the newest release through the shared player.
+                page.reload(wait_until='domcontentloaded')
+                expect(page.locator('.kt-track-item', has_text='Velvet Signal').first).to_be_attached(timeout=30000)
+                page.locator('.kt-launch button').click()
+                expect(current).to_have_text('Velvet Signal', timeout=30000)
+                record(label+'-LISTEN-LATEST', True)
             record(label+'-NO-PAGEERRORS', not errors, json.dumps(errors))
             context.close()
 
@@ -251,6 +320,7 @@ def main():
     console_errors, page_errors = [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+        check_terminal_entry(browser)
         check_botbs_reader(browser, BASE)
         check_play_commands(browser, BASE, OUT, record)
         check_terminal_seek(browser)
@@ -268,7 +338,7 @@ def main():
         terminal.fill("gallery")
         terminal.press("Enter")
         page.wait_for_function("location.hash.includes('/k/gallery')", timeout=30000)
-        world_host = page.locator('iframe[title*="K // THE EMRLD"]')
+        world_host = page.locator('iframe[title="K World — shared world and music player"]')
         world_host.wait_for(state="attached", timeout=30000)
         record("TERMINAL-GALLERY-HANDOFF", world_host.count() == 1, page.url)
 
