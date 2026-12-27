@@ -3,6 +3,14 @@ import argparse
 import json
 import re
 
+# Approved display identities; regression test binds these to comic-display-labels.json.
+APPROVED_DISPLAY = {
+    'g': ('Volumes I–XII', 'Original collection'),
+    'xiii-r': ('Volume XIII', 'The Last Launch'),
+    'xiv': ('Volume XIV', 'The System Is Healthy'),
+    'ixiv': ('Volumes I–XIV', 'Complete collection'),
+}
+
 
 def verify(receipt, live, commit):
     if not re.fullmatch(r'[a-f0-9]{40}', commit):
@@ -21,8 +29,9 @@ def verify(receipt, live, commit):
                 raise ValueError('Clarity recovery assets differ from the approved release')
         elif book.get('publisherRelease') != clarity_id:
             raise ValueError('The 552-page catalog requires the exact Clarity release')
-    if receipt['books'][0]['label'] != 'Full collection':
-        raise ValueError('Legacy collection label changed')
+    for book in receipt['books']:
+        if (book.get('label'), book.get('title')) != APPROVED_DISPLAY[book['id']]:
+            raise ValueError(f"Approved collection display changed: {book['id']}")
     if receipt['imageCount'] != sum(count for _, count in ids_and_counts):
         raise ValueError('Invalid image count in build receipt')
     for field in ('schemaVersion', 'publication', 'imageCount', 'books',
