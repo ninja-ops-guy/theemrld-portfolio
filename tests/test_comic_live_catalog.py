@@ -14,11 +14,13 @@ class CatalogTests(unittest.TestCase):
         self.receipt = dict(schemaVersion=1, publication='fixture', sourceCommit=self.commit,
                             earlierEditionsPublic=False, imageCount=498,
                             removedAssetCount=0, removedBytes=0,
-                            books=[dict(id=i, pageCount=n, label=l) for i, n, l in
-                                   [('g', 316, 'Full collection'), ('xiii-r', 49, 'XIII'), ('xiv', 133, 'XIV')]])
+                            books=[dict(id=i, pageCount=n, label=l, title=t) for i, n, l, t in
+                                   [('g', 316, 'Volumes I–XII', 'Original collection'),
+                                    ('xiii-r', 49, 'Volume XIII', 'The Last Launch'),
+                                    ('xiv', 133, 'Volume XIV', 'The System Is Healthy')]])
 
     def add_collection(self):
-        self.receipt['books'].append(dict(id='ixiv', pageCount=514, label='I–XIV', pdfSha256='b' * 64))
+        self.receipt['books'].append(dict(id='ixiv', pageCount=514, label='Volumes I–XIV', title='Complete collection', pdfSha256='b' * 64))
         self.receipt['imageCount'] = 1012
 
     def test_legacy_exact(self):
@@ -49,7 +51,7 @@ class CatalogTests(unittest.TestCase):
     def test_clarity_catalog_requires_exact_release_identity(self):
         self.receipt['books'][0]['pageCount'] = 318
         self.receipt['books'][1]['pageCount'] = 52
-        self.receipt['books'].append(dict(id='ixiv', pageCount=552, label='I–XIV',
+        self.receipt['books'].append(dict(id='ixiv', pageCount=552, label='Volumes I–XIV', title='Complete collection',
                                          publisherRelease='ixiv-chapter-clarity-61a1d4c397a2'))
         self.receipt['imageCount'] = 1055
         catalog.verify(self.receipt, copy.deepcopy(self.receipt), self.commit)
