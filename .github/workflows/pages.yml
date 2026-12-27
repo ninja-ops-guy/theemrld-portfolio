@@ -191,6 +191,10 @@ jobs:
           path: qa/production-linked-candidate/
           if-no-files-found: warn
           retention-days: 30
+      - name: Verify exact catalog before Pages upload
+        run: |
+          python3 -m unittest discover -s tests -p 'test_verify_comic_publication.py'
+          python3 scripts/verify-comic-publication.py comic-finalization-receipt.json dist/techops-comic/publication.json "$GITHUB_SHA"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
