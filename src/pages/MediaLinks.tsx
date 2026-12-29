@@ -63,6 +63,7 @@ export default function MediaLinks() {
             <nav className="media-list" aria-label="Art and music destinations">
               <Link to="/k/gallery"><Palette aria-hidden="true" size={20} /><span><strong>The 3D gallery</strong><small>Walk through the artwork.</small></span><ArrowRight aria-hidden="true" size={18} /></Link>
               <Link to="/terminal"><Terminal aria-hidden="true" size={20} /><span><strong>K Terminal</strong><small>Music, experiments, and an interactive terminal.</small></span><ArrowRight aria-hidden="true" size={18} /></Link>
+              <a href={`${import.meta.env.BASE_URL}music-videos/`}><Music2 aria-hidden="true" size={20} /><span><strong>Music videos</strong><small>Watch released Defied Stars films.</small></span><ArrowRight aria-hidden="true" size={18} /></a>
               <a href="https://soundcloud.com/raikouno/tracks"><Music2 aria-hidden="true" size={20} /><span><strong>Original music</strong><small>Listen on SoundCloud · @raikouno</small></span><ArrowUpRight aria-hidden="true" size={18} /></a>
             </nav>
           </section>
