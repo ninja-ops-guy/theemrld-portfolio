@@ -1351,6 +1351,7 @@ Sequential Playback: ON (no overlap)`);
                 if (embedded && onExitToCity) onExitToCity();
                 else navigate('/k/city');
               }}>[EXIT → CITY]</button>}
+              <a href={`${import.meta.env.BASE_URL}music-videos/`}>[MUSIC VIDEOS]</a>
               <a href={`${import.meta.env.BASE_URL}privacy.html`}>[PRIVACY]</a>
               <Link to="/">[PORTFOLIO]</Link>
             </div>

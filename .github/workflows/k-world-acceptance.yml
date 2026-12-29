@@ -5,11 +5,14 @@ on:
     branches: [main]
     paths:
       - 'public/k-world/**'
+      - 'public/music-videos/**'
       - 'src/App.tsx'
       - 'src/sections/KTerminal.tsx'
+      - 'src/pages/MediaLinks.tsx'
       - 'src/sections/AsciiCityWorld.tsx'
       - 'tests/k-world-*.test.mjs'
       - 'tests/k-world-acceptance.py'
+      - 'tests/music-video-library*'
       - '.github/workflows/k-world-acceptance.yml'
   workflow_dispatch:
 
@@ -37,7 +40,7 @@ jobs:
           npm run build
 
       - name: Run deterministic K World unit contracts
-        run: node --test tests/k-world-*.test.mjs
+        run: node --test tests/k-world-*.test.mjs tests/music-video-library.test.mjs
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -57,6 +60,7 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Start built portfolio
+        id: local_preview
         run: |
           nohup npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/k-world-preview.log 2>&1 &
           for i in {1..60}; do
@@ -75,6 +79,17 @@ jobs:
           K_WORLD_QA_DIR: qa/k-world-acceptance
         run: python tests/k-world-acceptance.py
 
+      - name: Music video library warm-session and mobile acceptance (synthetic media only)
+        if: ${{ !cancelled() && steps.local_preview.outcome == 'success' }}
+        env:
+          MUSIC_VIDEO_BASE_URL: http://127.0.0.1:4173/
+          MUSIC_VIDEO_QA_DIR: qa/music-video-library
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          ffmpeg -nostdin -v error -f lavfi -i color=c=black:s=160x90:r=12 -f lavfi -i anullsrc=r=48000:cl=mono -t 12 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart /tmp/music-video-silent-fixture.mp4
+          MUSIC_VIDEO_FIXTURE=/tmp/music-video-silent-fixture.mp4 python tests/music-video-library-browser.py
+
       - name: Retain acceptance receipt and screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,5 +99,6 @@ jobs:
             qa/k-world-acceptance/receipt.json
             qa/k-world-acceptance/gallery-desktop.png
             qa/k-world-acceptance/gallery-mobile.png
+            qa/music-video-library/receipt.json
           if-no-files-found: warn
           retention-days: 14
