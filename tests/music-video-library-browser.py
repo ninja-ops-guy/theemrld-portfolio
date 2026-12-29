@@ -244,6 +244,10 @@ OUT = Path(os.environ.get("MUSIC_VIDEO_QA_DIR", "qa/music-video-library"))
 OUT.mkdir(parents=True, exist_ok=True)
 assert FIXTURE and len(FIXTURE) < 2_000_000
 results = []
+PASSCODE = bytes([79, 114, 112, 104, 101, 117, 115]).decode("ascii")
+# Simple passcode is not a credential; never include entered text in evidence.
+def redact_error(error):
+    return str(error).replace(PASSCODE, "[redacted]")
 INIT = """
 (() => {
   const id = crypto.randomUUID();
@@ -344,7 +348,19 @@ def authorize_routes(context):
             requests.append("blocked-external")
             route.abort()
             return
+        if u.path == "/music-videos/catalog.mjs":
+            requests.append("screening-catalogue")
+        # Distinguish screening-room requests from the home page's existing artwork.
+        if u.path == "/terminal-media/despair-nights-dried.webp":
+            if urlsplit(route.request.frame.url).path == "/music-videos/":
+                requests.append("screening-poster")
+            # Local transparent synthetic pixel; no actual poster retrieval.
+            route.fulfill(status=200,content_type="image/png",body=base64.b64decode(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVd8AAAAASUVORK5CYII="))
+            return
         if u.path in ("/terminal-media/despair-nights-dried.mp4", "/music-videos/qa-silent-fixture.mp4"):
+            if urlsplit(route.request.frame.url).path == "/music-videos/":
+                requests.append("screening-media")
             requests.append("silent-fixture")
             # Full same-origin synthetic file. For native seeking, handle byte-range explicitly.
             raw = route.request.headers.get("range")
@@ -372,6 +388,92 @@ def authorize_routes(context):
     context.route("**/*", handle)
     return requests
 
+def assert_screening_locked(page, requests, before):
+    expect(page.get_by_role("heading",name="Enter screening room",exact=True)).to_be_visible()
+    expect(page.locator("#screening-content")).to_be_hidden()
+    expect(page.locator("#film-list video, #film-list source, #film-list iframe")).to_have_count(0)
+    assert page.evaluate("!!document.querySelector('#screening-passcode') && !document.querySelector('video[src],audio[src],iframe[src]')"), "media element leaked"
+    observed = [r for r in requests[before:] if r in ("screening-catalogue","screening-poster","screening-media")]
+    assert observed == [], "catalogue or media requested while locked"
+
+def unlock_screening(page):
+    field = page.get_by_label("Screening passcode",exact=True)
+    expect(field).to_be_enabled()
+    field.fill(PASSCODE)
+    field.press("Enter")
+    expect(page.get_by_role("heading",name="Screening library",exact=True)).to_be_visible()
+    expect(page.locator("#film-list video")).to_have_count(1)
+    assert page.locator("#film-list video").evaluate("v=>v.paused && v.controls && v.muted && v.preload==='none'")
+    assert page.evaluate("document.querySelector('#screening-passcode').value === ''"),"passcode retained in input"
+
+def check_screening(browser, label, mobile=False, storage_blocked=False):
+    ctx = browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1280,"height":900},
+                              is_mobile=mobile,has_touch=mobile,reduced_motion="reduce",service_workers="block")
+    requests = authorize_routes(ctx)
+    if storage_blocked:
+        ctx.add_init_script("""Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Blocked for QA','SecurityError')}})""")
+    page=ctx.new_page()
+    result={"scenario":label,"status":"HOLD","media":"local generated silent fixture only"}
+    try:
+        page.goto(BASE+"music-videos/",wait_until="networkidle",timeout=30000)
+        expect(page.get_by_role("heading",name="Music videos.",exact=True)).to_be_visible()
+        expect(page.get_by_text("UNDER CONSTRUCTION",exact=False).first).to_be_visible()
+        expect(page.locator('meta[name="robots"]')).to_have_attribute("content","noindex,nofollow,noarchive")
+        assert_screening_locked(page,requests,0)
+        field=page.get_by_label("Screening passcode",exact=True)
+        expect(field).to_be_enabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"locked viewport overflow"
+        assert field.get_attribute("name") is None,"passcode input has a form transmission field"
+        # Failed submission leaves focus at the password field, no media/catalogue request.
+        field.fill("wrong")
+        field.press("Enter")
+        expect(page.get_by_text("Passcode not accepted. Please try again.",exact=True)).to_be_visible()
+        assert_screening_locked(page,requests,0)
+        expect(field).to_be_focused()
+        expect(field).to_have_attribute("aria-invalid","true")
+        assert field.input_value()=='' and urlsplit(page.url).query==''
+        page.screenshot(path=str(OUT/(label+"-locked.png")),full_page=True)
+        unlock_screening(page)
+        expect(page.get_by_role("heading",name="Screening library",exact=True)).to_be_focused()
+        assert "screening-catalogue" in requests,"catalogue did not load after unlock"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"unlocked viewport overflow"
+        page.screenshot(path=str(OUT/(label+"-unlocked.png")),full_page=True)
+        if mobile:
+            for control in [page.get_by_role("button",name="[LOCK ROOM]",exact=True),page.get_by_role("button",name="Play video",exact=True)]:
+                assert control.bounding_box()["height"]>=44
+        if not storage_blocked:
+            page.reload(wait_until="domcontentloaded",timeout=30000)
+            expect(page.get_by_role("heading",name="Screening library",exact=True)).to_be_visible()
+            expect(page.locator("#film-list video")).to_have_count(1)
+            assert page.locator("#film-list video").evaluate("v=>v.paused && v.muted"),"reload started playback"
+        else:
+            before=len(requests)
+            page.reload(wait_until="networkidle",timeout=30000)
+            assert_screening_locked(page,requests,before)
+            unlock_screening(page)
+        # Relock a genuinely playing fixture; no detached active media or stale grant.
+        page.get_by_role("button",name="Play video",exact=True).click()
+        page.wait_for_function("const_dummy => {const v=document.querySelector('#film-list video');return v && !v.paused && v.currentTime>0}",arg=0,timeout=12000)
+        # Preserve reference in our test to check native pause and removal; do not mutate.
+        page.evaluate("window.__gateWitness=document.querySelector('#film-list video')")
+        page.get_by_role("button",name="[LOCK ROOM]",exact=True).click()
+        page.wait_for_function("window.__gateWitness.paused && !window.__gateWitness.hasAttribute('src') && !window.__gateWitness.isConnected")
+        expect(field).to_be_focused()
+        before=len(requests)
+        page.wait_for_timeout(300)
+        assert_screening_locked(page,requests,before)
+        page.reload(wait_until="networkidle",timeout=30000)
+        assert_screening_locked(page,requests,before)
+        result.update(status="PASS", storage="blocked document-only fallback" if storage_blocked else "session only",
+                      routed_request_counts={k:requests.count(k) for k in set(requests)},
+                      checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens paused player","session reload or blocked-storage fallback","normal play then relock detaches media","cold reload remains locked","no viewport overflow"])
+    except Exception as exc:
+        result["error"]=redact_error(exc)
+        raise RuntimeError(redact_error(exc)) from None
+    finally:
+        results.append(result)
+        ctx.close()
+
 def check(browser, label, mobile=False):
     ctx = browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1280,"height":900},
                               is_mobile=mobile,has_touch=mobile,reduced_motion="reduce",service_workers="block")
@@ -398,6 +500,8 @@ def check(browser, label, mobile=False):
         expect(page.get_by_role("heading",name="Music videos.")).to_be_visible()
         expect(page.locator('.brand')).to_contain_text('TECHOPS HERO')
         expect(page.get_by_role('link',name='Play the game',exact=True)).to_be_visible()
+        assert_screening_locked(page,requests,0)
+        unlock_screening(page)
         video = page.locator("#film-list video")
         expect(video).to_have_count(1)
         catalogue_doc = page.evaluate("window.__mvDocument")
@@ -474,27 +578,36 @@ def check(browser, label, mobile=False):
         result.update(status="PASS",documents={"terminal":terminal_doc,"catalogue":catalogue_doc,"returned":returned_doc},
                       event_ledger=rows, routed_request_counts={k:requests.count(k) for k in set(requests)})
     except Exception as exc:
-        result["error"]=str(exc)
+        result["error"]=redact_error(exc)
         try: result["event_ledger"]=ledger(page)
         except Exception: pass
-        raise
+        raise RuntimeError(redact_error(exc)) from None
     finally:
         results.append(result)
         ctx.close()
 
-try:
-    failures=[]
-    with sync_playwright() as pw:
-        with pw.chromium.launch(headless=True) as browser:
-            for name,mobile in (("desktop-warm-session",False),("portrait-warm-session",True)):
-                try:
-                    check(browser,name,mobile)
-                except Exception as error:
-                    failures.append(f"{name}: {error}")
-    if failures:
-        raise AssertionError("; ".join(failures))
-finally:
-    (OUT/"receipt.json").write_text(json.dumps({
-        "scope":"Actual built-site browser/fixture events; synthetic silent media, no external playback or physical/audible claim",
-        "checks":results,
-    },indent=2)+"\n",encoding="utf-8")
+def main():
+    try:
+        failures=[]
+        with sync_playwright() as pw:
+            with pw.chromium.launch(headless=True) as browser:
+                for name,mobile,storage_blocked in (("desktop-screening-room",False,False),("portrait-screening-room",True,False),("blocked-storage-screening-room",False,True)):
+                    try:
+                        check_screening(browser,name,mobile,storage_blocked)
+                    except Exception as error:
+                        failures.append(f"{name}: {redact_error(error)}")
+                for name,mobile in (("desktop-warm-session",False),("portrait-warm-session",True)):
+                    try:
+                        check(browser,name,mobile)
+                    except Exception as error:
+                        failures.append(f"{name}: {redact_error(error)}")
+        if failures:
+            raise AssertionError("; ".join(failures))
+    finally:
+        (OUT/"receipt.json").write_text(json.dumps({
+            "scope":"Actual built-site browser/fixture events; synthetic silent media, no external playback or physical/audible claim",
+            "checks":results,
+        },indent=2)+"\n",encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
