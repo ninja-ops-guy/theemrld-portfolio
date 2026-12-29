@@ -98,6 +98,8 @@ test('locked HTML has no media or catalogue preload, clear notice and noindex, n
   assert.match(page,/name="robots" content="noindex,nofollow,noarchive"/);
   assert.match(page,/UNDER CONSTRUCTION/);
   assert.match(page,/not secure access control/);
+  assert.match(page,/K TERMINAL \/\/ ACCESS NOTICE: This passcode discourages casual browsing\./);
+  assert.match(page,/clever operators may still reach site files directly\. 😏/u);
   assert.match(page,/id="screening-content"[^>]*hidden/);
   assert.match(page,/id="screening-passcode"[^>]*type="password"[^>]*disabled/);
   assert.doesNotMatch(page,/<(?:video|source|audio|iframe)\b|terminal-media|catalog\.mjs|name="passcode"/i);
