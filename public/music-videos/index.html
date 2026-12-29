@@ -3,35 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08100e">
-  <meta name="description" content="Defied Stars films and music videos, collected at K Terminal.">
+  <meta name="theme-color" content="#0d0208">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="K Terminal / Defied Stars screening room. Under construction; review versions may change.">
   <title>TechOps Hero · Music Videos · K Terminal</title>
   <link rel="stylesheet" href="./library.css">
 </head>
 <body>
-  <a class="skip" href="#film-library">Skip to films</a>
-  <header class="mast shell">
-    <a class="brand" href="../#/terminal"><span class="th-mark" aria-hidden="true">TH</span><span>TECHOPS HERO<small>K TERMINAL / DEFIED STARS</small></span></a>
-    <nav aria-label="K Terminal destinations">
-      <a href="../#/terminal">Terminal</a><a href="../#/comic">Read the comic</a><a href="../techops-hero/">Play the game</a><a href="../#/k/city">Explore</a>
-    </nav>
-  </header>
-  <main id="film-library" class="shell">
-    <section class="intro" aria-labelledby="heading">
-      <p class="eyebrow"><span aria-hidden="true">●</span> TECHOPS HERO / DEFIED STARS / FILM ARCHIVE</p>
-      <h1 id="heading">Music<br><em>videos.</em></h1>
-      <p>Enter the TechOps Hero universe through Defied Stars films. Music, memory and character stories connect the comic, game and K Terminal.</p>
-      <p class="small">Watch the released films here. A story order is shown only where the connection to the comic is established.</p>
-      <nav class="story-links" aria-label="Explore TechOps Hero"><a href="../#/comic">01 / Read the story →</a><a href="../techops-hero/">02 / Enter the game →</a></nav>
-    </section>
-    <section class="release-section" aria-labelledby="release-heading">
-      <div class="section-head"><h2 id="release-heading">Available to watch</h2><span id="release-count" aria-live="polite">Loading archive</span></div>
-      <div id="film-list" class="film-list"></div>
-      <noscript><p>JavaScript is disabled. The existing <a href="../terminal-media/despair-nights-dried.mp4">Despair Nights Dried album trailer</a> is available.</p></noscript>
-      <p class="small note">Additional music films will be added as they are released. Album trailers are identified separately from full music videos.</p>
-    </section>
-  </main>
-  <footer class="shell foot"><span>TECHOPS HERO / DEFIED STARS / K TERMINAL</span><a href="../#/links">All creative destinations ↗</a></footer>
+  <a class="skip" href="#film-library">Skip to screening room</a>
+  <div class="shell">
+    <header class="mast">
+      <div class="mast-row">
+        <a class="brand" href="../#/terminal"><span class="terminal-title">K Terminal<span class="cursor" aria-hidden="true"></span></span><small>TECHOPS HERO / ✦ DEFIED STARS</small></a>
+        <nav class="tool-links" aria-label="K Terminal destinations">
+          <a href="../#/terminal" aria-label="Terminal">[TERMINAL]</a>
+          <a href="../#/comic" aria-label="Read the comic">[COMIC]</a>
+          <a href="../techops-hero/" aria-label="Play the game">[GAME]</a>
+          <a href="../#/k/city" aria-label="Explore">[EXPLORE]</a>
+        </nav>
+      </div>
+      <p class="welcome">The music, memories and worlds of <strong>TechOps Hero</strong>.</p>
+      <nav class="story-links" aria-label="Explore TechOps Hero">
+        <a href="../#/terminal">Return to terminal</a>
+        <a href="../#/comic">Read the story</a>
+        <a href="../#/k/city">Explore the world</a>
+      </nav>
+    </header>
+    <p class="system-status"><span>[SYSTEM ONLINE]</span><span>[DEFIED STARS / FILM ARCHIVE]</span><span id="screening-status" role="status">[SCREENING ROOM LOCKED]</span></p>
+    <main id="film-library" tabindex="-1">
+      <section class="intro" aria-labelledby="heading">
+        <p class="eyebrow"><span aria-hidden="true">▸</span> TECHOPS HERO / SCREENING ROOM</p>
+        <h1 id="heading">Music videos.</h1>
+        <aside class="notice" aria-label="Under construction">
+          <strong>⚠ UNDER CONSTRUCTION</strong>
+          <p>Preview room for invited viewers. Films and their sequence may change while production, review and revisions continue. Please do not redistribute.</p>
+          <p class="privacy-note">A simple passcode discourages casual browsing. It is not secure access control; site files may still be reachable directly.</p>
+        </aside>
+      </section>
+      <section id="screening-gate" class="console-panel" aria-labelledby="gate-heading">
+        <div class="console-label"><span>FILM ARCHIVE :: ACCESS</span><span>[AWAITING INPUT]</span></div>
+        <div class="console-output">
+          <h2 id="gate-heading">Enter screening room</h2>
+          <p><span class="prompt">k@defied_stars <b>$</b></span> unlock screening-room</p>
+          <p class="muted">Enter the passcode provided by the creator to view the current cuts.</p>
+          <form id="screening-form" novalidate>
+            <label for="screening-passcode">Screening passcode</label>
+            <div class="console-input">
+              <input id="screening-passcode" type="password" maxlength="128" autocomplete="off" autocapitalize="none" spellcheck="false" required disabled aria-describedby="gate-feedback">
+              <button id="screening-submit" type="submit" disabled>[ENTER]</button>
+            </div>
+            <p id="gate-feedback" class="feedback" role="status" aria-live="polite"></p>
+          </form>
+          <noscript><p class="feedback">JavaScript is required for the screening-room passcode. <a href="../#/terminal">Return to K Terminal</a>.</p></noscript>
+        </div>
+      </section>
+      <section id="screening-content" class="release-section" aria-labelledby="release-heading" hidden>
+        <div class="section-head">
+          <div><p class="eyebrow">[ACCESS GRANTED]</p><h2 id="release-heading" tabindex="-1">Screening library</h2></div>
+          <button id="screening-lock" type="button">[LOCK ROOM]</button>
+        </div>
+        <p id="release-count" class="archive-status" aria-live="polite">Loading archive</p>
+        <div id="film-list" class="film-list"></div>
+        <p class="small note">Current cuts are screening versions. Album trailers are identified separately from full music videos.</p>
+      </section>
+    </main>
+    <footer class="foot"><span>TECHOPS HERO / DEFIED STARS / K TERMINAL</span><a href="../#/links">[ALL CREATIVE DESTINATIONS]</a></footer>
+  </div>
   <script type="module" src="./library.mjs"></script>
 </body>
 </html>
