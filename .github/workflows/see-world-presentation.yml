@@ -73,6 +73,16 @@ jobs:
             echo "Refusing native game mount: built root already supplies techops-hero" >&2
             exit 1
           fi
+          # The pinned native linked module imports the historical absolute companion URL.
+          # Serve the identical built bytes there as well as at the public custom-domain root.
+          if [[ -e web/theemrld-portfolio || -L web/theemrld-portfolio ]]; then
+            echo "Refusing legacy companion mount: built root already supplies theemrld-portfolio" >&2
+            exit 1
+          fi
+          ln -s "$PWD/portfolio/dist" web/theemrld-portfolio
+          test -f web/see-world/linked.mjs
+          test web/see-world/linked.mjs -ef web/theemrld-portfolio/see-world/linked.mjs
+          cmp -s portfolio/public/see-world/linked.mjs web/see-world/linked.mjs
           ln -s "$PWD/techops-hero" web/techops-hero
           nohup python -m http.server 8765 --bind 127.0.0.1 --directory web > evidence/server.log 2>&1 &
           for i in {1..30}; do

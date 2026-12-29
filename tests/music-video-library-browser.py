@@ -432,11 +432,16 @@ def check(browser, label, mobile=False):
         page.wait_for_function("document.querySelector('#film-list video').paused",timeout=3000)
         expect(page.get_by_role('button',name='Play video',exact=True)).to_be_visible()
         assert starts(ledger(page),"trailer-play")==1,"pause unexpectedly restarted trailer"
+        # paused changes synchronously on play(), while native play events are queued.
+        # The previous playback also left currentTime > 0; require fresh progress.
+        paused_time = video.evaluate("v => v.currentTime")
         page.get_by_role('button',name='Play video',exact=True).click()
-        page.wait_for_function("""() => {
+        page.wait_for_function("""pausedTime => {
           const v=document.querySelector('#film-list video');
-          return v && !v.paused && v.currentTime > 0;
-        }""",timeout=12000)
+          const rows=JSON.parse(sessionStorage.getItem('music-video-qa-ledger') || '[]');
+          return v && !v.paused && v.currentTime > pausedTime &&
+            rows.filter(r => r.kind==='trailer-play').length >= 2;
+        }""",arg=paused_time,timeout=12000)
         assert starts(ledger(page),"trailer-play")==2,"deliberate second trailer playback not exactly once"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"catalogue overflow"
         page.go_back(wait_until="domcontentloaded",timeout=30000)
