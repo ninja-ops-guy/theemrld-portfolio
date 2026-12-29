@@ -108,3 +108,24 @@ test('locked HTML has no media or catalogue preload, clear notice and noindex, n
   assert.match(module,/video\.removeAttribute\('src'\)/);
   assert.match(module,/video\.removeAttribute\('poster'\)/);
 });
+
+test('source-only Easter egg provides the exact case-sensitive key in a single HTML comment',async()=>{
+  const folder='../public/music-videos/';
+  const page=readFileSync(new URL(folder+'index.html',import.meta.url),'utf8');
+  const passphrase=String.fromCharCode(79,114,112,104,101,117,115);
+  const comments=[...page.matchAll(/<!--[\s\S]*?-->/g)];
+  const keyComments=comments.filter(match=>match[0].includes(passphrase));
+  assert.equal(keyComments.length,1);
+  assert.equal(page.split(passphrase).length-1,1);
+  assert.ok(keyComments[0][0].includes('K TERMINAL :: ARCHIVIST NOTE'));
+  assert.ok(keyComments[0][0].includes('case-sensitive screening key is '+passphrase+'.'));
+  // Strip HTML comments: the value must not appear in visible copy, attributes,
+  // inputs, inline code, resource locators or other client scripts/styles.
+  assert.equal(page.replace(/<!--[\s\S]*?-->/g,'').includes(passphrase),false);
+  for(const file of ['catalog.mjs','gate.mjs','library.mjs','library.css']){
+    const source=readFileSync(new URL(folder+file,import.meta.url),'utf8');
+    assert.equal(source.includes(passphrase),false);
+  }
+  assert.equal(await matchesPasscode(passphrase,webcrypto),true);
+  assert.equal(await matchesPasscode(passphrase.toLowerCase(),webcrypto),false);
+});
