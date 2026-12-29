@@ -418,6 +418,7 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         page.goto(BASE+"music-videos/",wait_until="networkidle",timeout=30000)
         expect(page.get_by_role("heading",name="Music videos.",exact=True)).to_be_visible()
         expect(page.get_by_text("UNDER CONSTRUCTION",exact=False).first).to_be_visible()
+        expect(page.locator(".flight-boot")).to_be_hidden()
         expect(page.locator('meta[name="robots"]')).to_have_attribute("content","noindex,nofollow,noarchive")
         assert_screening_locked(page,requests,0)
         field=page.get_by_label("Screening passcode",exact=True)
@@ -467,6 +468,48 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         result.update(status="PASS", storage="blocked document-only fallback" if storage_blocked else "session only",
                       routed_request_counts={k:requests.count(k) for k in set(requests)},
                       checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens paused player","session reload or blocked-storage fallback","normal play then relock detaches media","cold reload remains locked","no viewport overflow"])
+    except Exception as exc:
+        result["error"]=redact_error(exc)
+        raise RuntimeError(redact_error(exc)) from None
+    finally:
+        results.append(result)
+        ctx.close()
+
+def check_flight_boot(browser, label, mobile=False, dismiss=False):
+    ctx=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1280,"height":800},
+                            is_mobile=mobile,has_touch=mobile,reduced_motion="no-preference",service_workers="block")
+    requests=authorize_routes(ctx)
+    page=ctx.new_page()
+    result={"scenario":label,"status":"HOLD","media":"none requested"}
+    try:
+        page.goto(BASE+"music-videos/",wait_until="domcontentloaded",timeout=30000)
+        boot=page.locator(".flight-boot")
+        expect(boot).to_be_visible(timeout=1500)
+        expect(boot).to_have_attribute("aria-hidden","true")
+        assert boot.evaluate("el=>getComputedStyle(el).pointerEvents==='none'"),"boot intercepted normal controls"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"boot viewport overflow"
+        assert_screening_locked(page,requests,0)
+        field=page.get_by_label("Screening passcode",exact=True)
+        expect(field).to_be_enabled()
+        if dismiss:
+            # A genuine pointer/touch on the live field dismisses the decorative layer immediately.
+            if mobile:
+                field.tap()
+            else:
+                field.click()
+        else:
+            # Wait for the actual display animation to light the cockpit; capture one natural frame.
+            page.wait_for_function("""() => {
+              const e=document.querySelector('.flight-boot');
+              const a=e?.getAnimations().find(x=>x.animationName==='flight-handoff');
+              return a && a.currentTime>=1000 && a.currentTime<2100;
+            }""",timeout=2300)
+            page.screenshot(path=str(OUT/(label+"-lit.png")))
+        expect(boot).to_be_hidden(timeout=3200)
+        expect(field).to_be_enabled()
+        assert_screening_locked(page,requests,0)
+        assert not [r for r in requests if r in ("screening-media","screening-poster","screening-catalogue","blocked-external","blocked-other-media")]
+        result.update(status="PASS",checks=["actual boot displayed","pointer-transparent and aria-hidden","dismissal or natural finite handoff","existing locked input remains usable","zero locked-media/provider request","viewport fits"])
     except Exception as exc:
         result["error"]=redact_error(exc)
         raise RuntimeError(redact_error(exc)) from None
@@ -591,6 +634,11 @@ def main():
         failures=[]
         with sync_playwright() as pw:
             with pw.chromium.launch(headless=True) as browser:
+                for name,mobile,dismiss in (("desktop-flight-boot",False,False),("portrait-flight-boot-dismiss",True,True)):
+                    try:
+                        check_flight_boot(browser,name,mobile,dismiss)
+                    except Exception as error:
+                        failures.append(f"{name}: {redact_error(error)}")
                 for name,mobile,storage_blocked in (("desktop-screening-room",False,False),("portrait-screening-room",True,False),("blocked-storage-screening-room",False,True)):
                     try:
                         check_screening(browser,name,mobile,storage_blocked)

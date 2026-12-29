@@ -131,3 +131,57 @@ test('source-only Easter egg provides the exact case-sensitive key in a single H
   assert.equal(await matchesPasscode(passphrase,webcrypto),true);
   assert.equal(await matchesPasscode(passphrase.toLowerCase(),webcrypto),false);
 });
+
+test('AeroTech CRT is a silent decorative overlay, with bounded reduced-motion-safe handoff',()=>{
+  const folder='../public/music-videos/';
+  const page=readFileSync(new URL(folder+'index.html',import.meta.url),'utf8');
+  const css=readFileSync(new URL(folder+'library.css',import.meta.url),'utf8');
+  const module=readFileSync(new URL(folder+'flight-boot.mjs',import.meta.url),'utf8');
+  assert.match(page,/<div class="flight-boot" aria-hidden="true">/);
+  assert.equal((page.match(/class="flight-boot"/g)||[]).length,1);
+  assert.match(page,/AERO<span>TECH<\/span>/);
+  assert.match(page,/ONBOARD MEDIA TERMINAL/);
+  assert.match(page,/src="\.\/flight-boot\.mjs"/);
+  assert.match(css,/--phosphor:#b9ff32/);
+  assert.match(css,/position:fixed;inset:0;z-index:4/);
+  assert.match(css,/pointer-events:none;overflow:hidden/);
+  assert.match(css,/animation:flight-handoff 2\.5s ease-out both/);
+  assert.match(css,/100%\{opacity:0;visibility:hidden\}/);
+  assert.match(css,/@media\(prefers-reduced-motion:reduce\)\s*\{\s*\.flight-boot\s*\{display:none!important;animation:none!important\}/);
+  assert.doesNotMatch(module,/\b(?:fetch|localStorage|sessionStorage|Audio|HTMLVideoElement)\b|https?:\/\//i);
+});
+
+test('boot watcher dismisses exactly once on normal interaction, completion or bounded fallback',async()=>{
+  const {watchFlightBoot}=await import('../public/music-videos/flight-boot.mjs');
+  function fixture(reduce=false){
+    const target=()=>{const events=new Map();return {
+      dataset:{},events,
+      addEventListener:(type,fn)=>events.set(type,fn),
+      removeEventListener:(type,fn)=>{if(events.get(type)===fn)events.delete(type)},
+      fire:(type,event={})=>events.get(type)?.(event)
+    }};
+    const doc=target(),win=target(),boot=target();
+    doc.querySelector=()=>boot;win.matchMedia=()=>({matches:reduce});
+    let scheduled=null,clears=0;
+    win.setTimeout=(fn,ms)=>{assert.equal(ms,2700);scheduled=fn;return 7};
+    win.clearTimeout=id=>{assert.equal(id,7);clears++};
+    const hide=watchFlightBoot(doc,win);
+    return {doc,win,boot,hide,timeout:()=>scheduled?.(),clears:()=>clears};
+  }
+  const reduced=fixture(true);
+  assert.equal(reduced.boot.dataset.dismissed,'true');assert.equal(reduced.doc.events.size,0);
+  for(const fire of [
+    f=>f.doc.fire('pointerdown'), f=>f.doc.fire('focusin'),
+    f=>f.doc.fire('keydown',{key:'Escape'}), f=>f.win.fire('pagehide'),
+    f=>f.boot.fire('animationend',{target:f.boot,animationName:'flight-handoff'}),
+    f=>f.timeout()
+  ]){
+    const f=fixture();assert.equal(f.boot.dataset.dismissed,undefined);
+    f.doc.fire('keydown',{key:'Tab'});assert.equal(f.boot.dataset.dismissed,undefined);
+    f.boot.fire('animationend',{target:{},animationName:'flight-handoff'});
+    assert.equal(f.boot.dataset.dismissed,undefined);
+    fire(f);assert.equal(f.boot.dataset.dismissed,'true');assert.equal(f.clears(),1);
+    assert.equal(f.doc.events.size,0);assert.equal(f.win.events.size,0);assert.equal(f.boot.events.size,0);
+    f.hide();assert.equal(f.clears(),1);
+  }
+});
