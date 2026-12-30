@@ -98,7 +98,7 @@ function renderFilms(entries, formatRuntime) {
     meta.append(node('h3','',f.title),runtime,controls,node('p','',f.description));
     if (f.chronology !== null) meta.append(node('p','metadata',`Story order ${f.chronology}`));
     if (f.comicHref) {
-      const a = node('a','metadata','Read the related comic →');
+      const a = node('a','metadata',f.comicHref === '../#/comic' ? 'Explore the published comic →' : 'Read the related comic →');
       a.href = f.comicHref;
       meta.append(a);
     }

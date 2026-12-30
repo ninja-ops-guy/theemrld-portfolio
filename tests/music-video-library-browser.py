@@ -336,6 +336,52 @@ def active_terminal(page):
        return !!a && !a.paused && !a.ended;
     }""")
 
+# Exact selected verified review cuts plus existing trailer; use only silent synthetic fixtures.
+REVIEW_ROWS = [
+    ("erosion-r541","Erosion of the Self","R5.41"),
+    ("idle-r5-exact-audio","Idle (Price of Pain)","R5 (interim)"),
+    ("starstruck-blue-r918","Starstruck Blue","R9.18"),
+    ("sense-of-direction-r5c","Sense of Direction","R5C"),
+    ("worth-it-r61","Worth It","R6.1"),
+    ("nostalgia-r4","Feeling Like Nostalgia","R4"),
+]
+CARD_COUNT = 1 + len(REVIEW_ROWS)
+VIDEO_PATHS = {
+    "/terminal-media/despair-nights-dried.mp4",
+    "/music-videos/qa-silent-fixture.mp4",
+    *("/terminal-media/"+slug+".mp4" for slug,_,_ in REVIEW_ROWS),
+}
+POSTER_PATHS = {
+    "/terminal-media/despair-nights-dried.webp",
+    "/terminal-media/despair-nights-dried-cover.webp",
+    *("/terminal-media/"+slug+".webp" for slug,_,_ in REVIEW_ROWS),
+}
+
+def film_card(page,title):
+    return page.locator('#film-list article.film-card').filter(
+        has=page.get_by_role('heading',name=title,exact=True))
+
+def assert_all_screening_paused(page):
+    videos=page.locator("#film-list video")
+    expect(videos).to_have_count(CARD_COUNT)
+    assert videos.evaluate_all("vs=>vs.every(v=>v.paused && v.controls && v.muted && v.preload==='none' && !v.autoplay)"),"unexpected video playback or attributes"
+    assert videos.evaluate_all("vs=>vs.map(v=>v.getAttribute('src'))")==[
+        "../terminal-media/despair-nights-dried.mp4",
+        *("../terminal-media/"+slug+".mp4" for slug,_,_ in REVIEW_ROWS),
+    ]
+    assert videos.evaluate_all("vs=>vs.map(v=>v.getAttribute('poster'))")==[
+        "../terminal-media/despair-nights-dried.webp",
+        *("../terminal-media/"+slug+".webp" for slug,_,_ in REVIEW_ROWS),
+    ]
+    expect(page.locator("#film-list .film-meta .tag.review")).to_have_count(len(REVIEW_ROWS))
+    for slug,title,revision in REVIEW_ROWS:
+        card=film_card(page,title)
+        expect(card).to_have_count(1)
+        expect(card.locator('.tag.review')).to_contain_text(revision)
+        expect(card.get_by_role('link',name='Explore the published comic',exact=False)).to_have_attribute('href','../#/comic')
+    assert page.locator('#film-list').get_by_text('Story order',exact=False).count()==0
+    assert page.locator('#film-list').get_by_text('under-construction',exact=False).count()==len(REVIEW_ROWS)
+
 def authorize_routes(context):
     requests = []
     def handle(route):
@@ -351,14 +397,14 @@ def authorize_routes(context):
         if u.path == "/music-videos/catalog.mjs":
             requests.append("screening-catalogue")
         # Distinguish screening-room requests from the home page's existing artwork.
-        if u.path == "/terminal-media/despair-nights-dried.webp":
+        if u.path in POSTER_PATHS:
             if urlsplit(route.request.frame.url).path == "/music-videos/":
                 requests.append("screening-poster")
             # Local transparent synthetic pixel; no actual poster retrieval.
             route.fulfill(status=200,content_type="image/png",body=base64.b64decode(
                 "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVd8AAAAASUVORK5CYII="))
             return
-        if u.path in ("/terminal-media/despair-nights-dried.mp4", "/music-videos/qa-silent-fixture.mp4"):
+        if u.path in VIDEO_PATHS:
             if urlsplit(route.request.frame.url).path == "/music-videos/":
                 requests.append("screening-media")
             requests.append("silent-fixture")
@@ -379,6 +425,11 @@ def authorize_routes(context):
             else:
                 route.fulfill(status=200, content_type="video/mp4", headers=head, body=FIXTURE)
             return
+        # A mistakenly mounted terminal-media URL is a locked-room request violation too.
+        if u.path.startswith("/terminal-media/") and urlsplit(route.request.frame.url).path=="/music-videos/":
+            requests.append("unexpected-screening-asset")
+            route.abort()
+            return
         # No other media-file bytes are needed, even from the same origin.
         if re.search(r"\.(mp3|wav|ogg|m4a|aac|mp4|webm)$", u.path, re.I):
             requests.append("blocked-other-media")
@@ -393,7 +444,7 @@ def assert_screening_locked(page, requests, before):
     expect(page.locator("#screening-content")).to_be_hidden()
     expect(page.locator("#film-list video, #film-list source, #film-list iframe")).to_have_count(0)
     assert page.evaluate("!!document.querySelector('#screening-passcode') && !document.querySelector('video[src],audio[src],iframe[src]')"), "media element leaked"
-    observed = [r for r in requests[before:] if r in ("screening-catalogue","screening-poster","screening-media")]
+    observed = [r for r in requests[before:] if r in ("screening-catalogue","screening-poster","screening-media","unexpected-screening-asset")]
     assert observed == [], "catalogue or media requested while locked"
 
 def unlock_screening(page):
@@ -402,8 +453,7 @@ def unlock_screening(page):
     field.fill(PASSCODE)
     field.press("Enter")
     expect(page.get_by_role("heading",name="Screening library",exact=True)).to_be_visible()
-    expect(page.locator("#film-list video")).to_have_count(1)
-    assert page.locator("#film-list video").evaluate("v=>v.paused && v.controls && v.muted && v.preload==='none'")
+    assert_all_screening_paused(page)
     assert page.evaluate("document.querySelector('#screening-passcode').value === ''"),"passcode retained in input"
 
 def check_screening(browser, label, mobile=False, storage_blocked=False):
@@ -440,25 +490,39 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"unlocked viewport overflow"
         page.screenshot(path=str(OUT/(label+"-unlocked.png")),full_page=True)
         if mobile:
-            for control in [page.get_by_role("button",name="[LOCK ROOM]",exact=True),page.get_by_role("button",name="Play video",exact=True)]:
+            for control in [page.get_by_role("button",name="[LOCK ROOM]",exact=True),film_card(page,REVIEW_ROWS[0][1]).get_by_role("button",name="Play video",exact=True)]:
                 assert control.bounding_box()["height"]>=44
         if not storage_blocked:
             page.reload(wait_until="domcontentloaded",timeout=30000)
             expect(page.get_by_role("heading",name="Screening library",exact=True)).to_be_visible()
-            expect(page.locator("#film-list video")).to_have_count(1)
-            assert page.locator("#film-list video").evaluate("v=>v.paused && v.muted"),"reload started playback"
+            assert_all_screening_paused(page)
         else:
             before=len(requests)
             page.reload(wait_until="networkidle",timeout=30000)
             assert_screening_locked(page,requests,before)
             unlock_screening(page)
-        # Relock a genuinely playing fixture; no detached active media or stale grant.
-        page.get_by_role("button",name="Play video",exact=True).click()
-        page.wait_for_function("const_dummy => {const v=document.querySelector('#film-list video');return v && !v.paused && v.currentTime>0}",arg=0,timeout=12000)
-        # Preserve reference in our test to check native pause and removal; do not mutate.
-        page.evaluate("window.__gateWitness=document.querySelector('#film-list video')")
+        # Normal controls must allow one active film at a time. Exercise two different approved
+        # review-card entries with silent synthetic media, then relock while the second plays.
+        first=film_card(page,REVIEW_ROWS[0][1])
+        second=film_card(page,REVIEW_ROWS[1][1])
+        first.get_by_role("button",name="Play video",exact=True).click()
+        page.wait_for_function("""() => {
+          const a=document.querySelectorAll('#film-list video');
+          return a.length===7 && !a[1].paused && a[1].currentTime>0 &&
+            Array.from(a).filter(v=>!v.paused).length===1;
+        }""",timeout=12000)
+        second.get_by_role("button",name="Play video",exact=True).click()
+        page.wait_for_function("""() => {
+          const a=document.querySelectorAll('#film-list video');
+          return a.length===7 && a[1].paused && !a[2].paused && a[2].currentTime>0 &&
+            Array.from(a).filter(v=>!v.paused).length===1;
+        }""",timeout=12000)
+        expect(first.get_by_role("button",name="Play video",exact=True)).to_be_visible()
+        expect(second.get_by_role("button",name="Pause video",exact=True)).to_be_visible()
+        # Preserve references to all scoped real players to prove removal, no test-side mutation.
+        page.evaluate("window.__gateWitness=Array.from(document.querySelectorAll('#film-list video'))")
         page.get_by_role("button",name="[LOCK ROOM]",exact=True).click()
-        page.wait_for_function("window.__gateWitness.paused && !window.__gateWitness.hasAttribute('src') && !window.__gateWitness.isConnected")
+        page.wait_for_function("window.__gateWitness.length===7 && window.__gateWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.hasAttribute('poster') && !v.isConnected)")
         expect(field).to_be_focused()
         before=len(requests)
         page.wait_for_timeout(300)
@@ -467,7 +531,7 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         assert_screening_locked(page,requests,before)
         result.update(status="PASS", storage="blocked document-only fallback" if storage_blocked else "session only",
                       routed_request_counts={k:requests.count(k) for k in set(requests)},
-                      checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens paused player","session reload or blocked-storage fallback","normal play then relock detaches media","cold reload remains locked","no viewport overflow"])
+                      checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens 7 paused players","session reload or blocked-storage fallback","two ordinary plays pause the first, only one active; relock detaches all 7","cold reload remains locked","no viewport overflow"])
     except Exception as exc:
         result["error"]=redact_error(exc)
         raise RuntimeError(redact_error(exc)) from None
@@ -562,7 +626,9 @@ def check(browser, label, mobile=False):
         expect(page.get_by_role('link',name='Play the game',exact=True)).to_be_visible()
         assert_screening_locked(page,requests,0)
         unlock_screening(page)
-        video = page.locator("#film-list video")
+        assert_all_screening_paused(page)
+        trailer = film_card(page,"Despair Nights Dried")
+        video = trailer.locator("video")
         expect(video).to_have_count(1)
         catalogue_doc = page.evaluate("window.__mvDocument")
         assert catalogue_doc != terminal_doc,"not a distinct document"
@@ -572,7 +638,7 @@ def check(browser, label, mobile=False):
         assert any(r["kind"]=="top-pagehide" and r["id"]==terminal_doc for r in ledger(page)), "prior top document did not pagehide"
         # Actual accessible page controls, backed by native media APIs; no test-side play/mutate.
         assert video.evaluate('v=>v.controls && v.muted')
-        play=page.get_by_role('button',name='Play video',exact=True)
+        play=trailer.get_by_role('button',name='Play video',exact=True)
         expect(play).to_be_visible();play.click()
         page.wait_for_function("""() => {
           const v=document.querySelector('#film-list video');
@@ -581,25 +647,25 @@ def check(browser, label, mobile=False):
         assert starts(ledger(page),"trailer-play")==1,"unexpected trailer starts"
         assert page.locator("iframe.k-session-frame").count()==0
         assert starts(ledger(page),"terminal-play")==terminal_start
-        expect(page.get_by_role('button',name='Pause video',exact=True)).to_be_visible()
-        page.get_by_role('button',name='Unmute video',exact=True).click()
+        expect(trailer.get_by_role('button',name='Pause video',exact=True)).to_be_visible()
+        trailer.get_by_role('button',name='Unmute video',exact=True).click()
         page.wait_for_function("!document.querySelector('#film-list video').muted",timeout=3000)
-        expect(page.get_by_role('button',name='Mute video',exact=True)).to_be_visible()
+        expect(trailer.get_by_role('button',name='Mute video',exact=True)).to_be_visible()
         assert not video.evaluate("v=>v.paused")
-        page.get_by_role('button',name='Mute video',exact=True).click()
+        trailer.get_by_role('button',name='Mute video',exact=True).click()
         page.wait_for_function("document.querySelector('#film-list video').muted",timeout=3000)
-        expect(page.get_by_role('button',name='Unmute video',exact=True)).to_be_visible()
-        page.get_by_role('button',name='Unmute video',exact=True).click()
+        expect(trailer.get_by_role('button',name='Unmute video',exact=True)).to_be_visible()
+        trailer.get_by_role('button',name='Unmute video',exact=True).click()
         page.wait_for_function("!document.querySelector('#film-list video').muted",timeout=3000)
-        pause=page.get_by_role('button',name='Pause video',exact=True)
+        pause=trailer.get_by_role('button',name='Pause video',exact=True)
         pause.click()
         page.wait_for_function("document.querySelector('#film-list video').paused",timeout=3000)
-        expect(page.get_by_role('button',name='Play video',exact=True)).to_be_visible()
+        expect(trailer.get_by_role('button',name='Play video',exact=True)).to_be_visible()
         assert starts(ledger(page),"trailer-play")==1,"pause unexpectedly restarted trailer"
         # paused changes synchronously on play(), while native play events are queued.
         # The previous playback also left currentTime > 0; require fresh progress.
         paused_time = video.evaluate("v => v.currentTime")
-        page.get_by_role('button',name='Play video',exact=True).click()
+        trailer.get_by_role('button',name='Play video',exact=True).click()
         page.wait_for_function("""pausedTime => {
           const v=document.querySelector('#film-list video');
           const rows=JSON.parse(sessionStorage.getItem('music-video-qa-ledger') || '[]');
