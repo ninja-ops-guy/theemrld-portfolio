@@ -476,10 +476,17 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         ctx.close()
 
 def check_flight_boot(browser, label, mobile=False, dismiss=False):
+    # Retain the actual desktop startup motion for the creator, not generated artwork.
+    # The recording never opens the gate or plays anything: the route is isolated.
+    recording_options = ({"record_video_dir": str(OUT/"flight-recordings"),
+                          "record_video_size": {"width":1280,"height":800}}
+                         if not mobile else {})
     ctx=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1280,"height":800},
-                            is_mobile=mobile,has_touch=mobile,reduced_motion="no-preference",service_workers="block")
+                            is_mobile=mobile,has_touch=mobile,reduced_motion="no-preference",service_workers="block",
+                            **recording_options)
     requests=authorize_routes(ctx)
     page=ctx.new_page()
+    recording = page.video
     result={"scenario":label,"status":"HOLD","media":"none requested"}
     try:
         page.goto(BASE+"music-videos/",wait_until="domcontentloaded",timeout=30000)
@@ -514,8 +521,18 @@ def check_flight_boot(browser, label, mobile=False, dismiss=False):
         result["error"]=redact_error(exc)
         raise RuntimeError(redact_error(exc)) from None
     finally:
+        # Carry the exact visible end state briefly, then close to flush the recording.
+        if result["status"]=="PASS" and recording is not None:
+            page.wait_for_timeout(400)
         results.append(result)
         ctx.close()
+        if recording is not None:
+            actual = Path(recording.path())
+            assert actual.is_file() and actual.stat().st_size > 0, "startup recording missing"
+            final = OUT/"desktop-flight-boot.webm"
+            actual.replace(final)
+            result["recording"] = {"file":final.name,"bytes":final.stat().st_size,
+                                   "sha256":hashlib.sha256(final.read_bytes()).hexdigest()}
 
 def check(browser, label, mobile=False):
     ctx = browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1280,"height":900},
