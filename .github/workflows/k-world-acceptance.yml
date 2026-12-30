@@ -96,5 +96,7 @@ jobs:
             qa/k-world-acceptance/gallery-desktop.png
             qa/k-world-acceptance/gallery-mobile.png
             qa/music-video-library/receipt.json
+            qa/music-video-library/desktop-flight-boot-lit.png
+            qa/music-video-library/desktop-flight-boot.webm
           if-no-files-found: warn
           retention-days: 14

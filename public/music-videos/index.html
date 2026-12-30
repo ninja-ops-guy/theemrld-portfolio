@@ -12,6 +12,43 @@
 </head>
 <body>
   <a class="skip" href="#film-library">Skip to screening room</a>
+  <div class="flight-boot" aria-hidden="true">
+    <div class="flight-bezel">
+      <div class="flight-window">
+        <svg class="flight-horizon" viewBox="0 0 760 182" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <path class="flight-dim" d="M0 118H760M0 145H760M0 172H760M90 182l290-80 290 80M230 182l150-80 150 80M340 182l40-80 40 80"/>
+          <path class="flight-dim" d="M60 0l32 182M700 0l-32 182M374 0v55m0 76v51M386 0v55m0 76v51"/>
+          <path class="flight-glow" d="M20 104h190l32-11h276l32 11h190M298 76h52l30 16 30-16h52M380 63v-9m-8 46h16"/>
+          <path class="flight-dim" d="M260 38h240m-210-8v16m30-12v8m30-8v8m60-8v8m30-8v8m30-12v16"/>
+          <circle class="flight-dim" cx="380" cy="92" r="27"/>
+        </svg>
+        <span class="flight-window-label">AEROTECH / CABIN SYSTEMS</span>
+        <span class="flight-window-label flight-window-right">ONBOARD LINK • LOCAL</span>
+      </div>
+      <div class="flight-instruments">
+        <div class="flight-side flight-side-left"><span>LINK</span><b>◈</b><span>LOCAL</span><i></i><span>DATA BUS</span><span>[ STBY ]</span></div>
+        <div class="flight-crt">
+          <div class="flight-crt-inner">
+            <div class="flight-scan"></div>
+            <div class="flight-copy">
+              <div class="flight-id"><span>▸ AEROTECH</span><span>ARCHIVE / 01</span></div>
+              <div class="flight-wordmark">AERO<span>TECH</span><span class="flight-caret"></span></div>
+              <div class="flight-subtitle">ONBOARD MEDIA TERMINAL</div>
+              <div class="flight-boot-log">
+                <span>CALIBRATING PHOSPHOR <b>[ OK ]</b></span>
+                <span>CONNECTING DATA BUS <b>[ OK ]</b></span>
+                <span>ROUTING TO K TERMINAL <b>[ READY ]</b></span>
+              </div>
+              <div class="flight-meter"><i></i></div>
+              <div class="flight-bottom"><span>DEFIED STARS / FILM ARCHIVE</span><span>▸</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="flight-side flight-side-right"><span>ARCHIVE</span><b>▤</b><span>REC</span><i></i><span>MONITOR</span><span>[ ON ]</span></div>
+      </div>
+      <div class="flight-foot"><span>TECHOPS HERO</span><span>••• SYSTEM INITIALIZING •••</span><span>K TERMINAL</span></div>
+    </div>
+  </div>
   <div class="shell">
     <header class="mast">
       <div class="mast-row">
@@ -70,6 +107,7 @@
     </main>
     <footer class="foot"><span>TECHOPS HERO / DEFIED STARS / K TERMINAL</span><a href="../#/links">[ALL CREATIVE DESTINATIONS]</a></footer>
   </div>
+  <script type="module" src="./flight-boot.mjs"></script>
   <script type="module" src="./library.mjs"></script>
 </body>
 </html>
