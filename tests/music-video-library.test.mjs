@@ -47,17 +47,29 @@ test('public page uses same-origin entry points, no private artifact URLs or aut
 });
 
 test('screening list requires explicit upload evidence, full runtime and revision; public remains release-only',()=>{
-  assert.deepEqual(SCREENING_FILMS,[]);
-  const review={...f,id:'review-a',title:'Synthetic review A',state:'screening',screeningEvidence:'synthetic-test-only',runtimeSeconds:12,revision:'R1'};
+  assert.equal(SCREENING_FILMS.length,6);
+  assert.equal(screeningCatalogue(PUBLIC_FILMS,SCREENING_FILMS).length,7);
+  assert.deepEqual(SCREENING_FILMS.map(x=>x.id),["erosion-r541", "idle-r5-exact-audio", "starstruck-blue-r918", "sense-of-direction-r5c", "worth-it-r61", "nostalgia-r4"]);
+  assert.ok(SCREENING_FILMS.every(x=>x.kind==='Music video' && x.state==='screening' && x.chronology===null && x.comicHref==='../#/comic'));
+  assert.ok(SCREENING_FILMS.every(x=>x.description.includes('under-construction')));
+  const review={...f,id:'review-a',title:'Synthetic review A',state:'screening',screeningEvidence:'synthetic-test-only',runtimeSeconds:12,revision:'R1',
+    media:'../terminal-media/review-a.mp4',poster:'../terminal-media/review-a.webp',
+    mediaBytes:123,mediaSha256:'a'.repeat(64),posterBytes:42,posterSha256:'b'.repeat(64)};
   assert.deepEqual(publicCatalogue([review]),[]);
   assert.deepEqual(screeningCatalogue([f],[review]).map(x=>x.id),[f.id,review.id]);
   for(const bad of [
     {...review,state:'private'},{...review,state:'draft'},{...review,screeningEvidence:''},
     {...review,runtimeSeconds:null},{...review,revision:''},
     {...review,media:'https://private.example/a.mp4'},{...review,poster:'../terminal-media/../../private.webp'},
-    {...review,id:f.id},
+    {...review,id:f.id},{...review,media:'../terminal-media/other/review-a.mp4'},
+    {...review,media:'../terminal-media/review-a.mp4#fragment'},
+    {...review,poster:'../terminal-media/review-a.jpg'},
+    {...review,poster:'../terminal-media/review-b.webp'},
+    {...review,mediaBytes:0},{...review,mediaBytes:100*1024*1024+1},
+    {...review,mediaSha256:'a'.repeat(63)},{...review,posterBytes:null},{...review,posterSha256:'x'.repeat(64)},
+
   ]) assert.deepEqual(screeningCatalogue([f],[bad]),[f]);
-  const first={...review,chronology:1},second={...review,id:'second',chronology:1};
+  const first={...review,chronology:1},second={...review,id:'second',chronology:1,media:'../terminal-media/second.mp4',poster:'../terminal-media/second.webp'};
   assert.deepEqual(screeningCatalogue([f],[first,second]).map(x=>x.id),[first.id,f.id]);
 });
 test('comic link is canonical current public edition or generic reader; reject private and out-of-range links',()=>{
@@ -184,4 +196,15 @@ test('boot watcher dismisses exactly once on normal interaction, completion or b
     assert.equal(f.doc.events.size,0);assert.equal(f.win.events.size,0);assert.equal(f.boot.events.size,0);
     f.hide();assert.equal(f.clears(),1);
   }
+});
+
+// Exact approved scope: absence of prospective titles is intentional until separately qualified.
+test('exact selected review runtimes, revisions and media metadata; no private-source locators',()=>{
+  assert.deepEqual(SCREENING_FILMS.map(({revision,runtimeSeconds})=>[revision,runtimeSeconds]),[["R5.41", 241.7], ["R5 (interim)", 104.8], ["R9.18", 63.151995], ["R5C", 93.374981], ["R6.1", 185.333323], ["R4", 82.64]]);
+  assert.equal(new Set(SCREENING_FILMS.flatMap(f=>[f.media,f.poster])).size,12);
+  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes,0),152809632);
+  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes+f.posterBytes,0),153207914);
+  assert.deepEqual(publicCatalogue([...PUBLIC_FILMS,...SCREENING_FILMS]),PUBLIC_FILMS);
+  const data=JSON.stringify(SCREENING_FILMS);
+  assert.doesNotMatch(data,/libfile_|sandbox:|PRIVATE-REVIEW|https?:\/\//i);
 });

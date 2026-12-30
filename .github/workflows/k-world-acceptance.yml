@@ -13,6 +13,8 @@ on:
       - 'tests/k-world-*.test.mjs'
       - 'tests/k-world-acceptance.py'
       - 'tests/music-video-library*'
+      - 'scripts/music-video-screening-release-check.mjs'
+      - 'public/terminal-media/**'
       - '.github/workflows/k-world-acceptance.yml'
   workflow_dispatch:
 
@@ -40,7 +42,13 @@ jobs:
           npm run build
 
       - name: Run deterministic K World unit contracts
-        run: node --test tests/k-world-*.test.mjs tests/music-video-library.test.mjs
+        run: node --test tests/k-world-*.test.mjs tests/music-video-library.test.mjs tests/music-video-library-release.test.mjs
+
+      - name: Verify screening derivatives and preview build footprint
+        run: |
+          mkdir -p qa/music-video-library
+          node scripts/music-video-screening-release-check.mjs --public public --dist dist > qa/music-video-library/preview-capacity-receipt.json
+          cat qa/music-video-library/preview-capacity-receipt.json
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -96,6 +104,9 @@ jobs:
             qa/k-world-acceptance/gallery-desktop.png
             qa/k-world-acceptance/gallery-mobile.png
             qa/music-video-library/receipt.json
+            qa/music-video-library/preview-capacity-receipt.json
+            qa/music-video-library/*-locked.png
+            qa/music-video-library/*-unlocked.png
             qa/music-video-library/desktop-flight-boot-lit.png
             qa/music-video-library/desktop-flight-boot.webm
           if-no-files-found: warn
