@@ -1,12 +1,47 @@
 {
-  "verifiedAt": "2026-12-31T03:28:46Z",
+  "verifiedAt": "2026-12-31T18:27:21Z",
   "tracks": [
+    {
+      "id": "coming-back-home-and-i-dont",
+      "title": "Coming back home (And I don’t know how yet)",
+      "url": "https://soundcloud.com/raikouno/coming-back-home-and-i-dont",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-31T18:05:10Z"
+    },
+    {
+      "id": "memory-palace-2",
+      "title": "Feeling like Nostalgia 2",
+      "url": "https://soundcloud.com/raikouno/memory-palace-2",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-31T18:04:02Z"
+    },
+    {
+      "id": "wake-me-up",
+      "title": "Wake Me Up",
+      "url": "https://soundcloud.com/raikouno/wake-me-up",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-31T17:59:34Z"
+    },
+    {
+      "id": "paper-plan-wav",
+      "title": "Paper Plan",
+      "url": "https://soundcloud.com/raikouno/paper-plan-wav",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-31T12:31:27Z"
+    },
     {
       "id": "never-found-the-song",
       "title": "Never Found the Song",
       "url": "https://soundcloud.com/raikouno/never-found-the-song",
       "provider": "soundcloud",
       "createdAt": "2026-12-31T03:01:05Z"
+    },
+    {
+      "id": "i-owe-the-world-nothing",
+      "title": "I Owe The World Nothing",
+      "url": "https://soundcloud.com/raikouno/i-owe-the-world-nothing",
+      "provider": "soundcloud",
+      "createdAt": "2026-12-21T19:19:13Z"
     },
     {
       "id": "sense-of-direction",
