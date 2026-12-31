@@ -344,6 +344,11 @@ REVIEW_ROWS = [
     ("sense-of-direction-r5c","Sense of Direction","R5C"),
     ("worth-it-r61","Worth It","R6.1"),
     ("nostalgia-r4","Feeling Like Nostalgia","R4"),
+    ("enough-time-r6","I Didn’t Have Enough Time","R6"),
+    ("chariot-el-r2","The Chariot","El R2"),
+    ("when-we-were-together-r22","When We Were Together","R22"),
+    ("running-back-roads-r2","Running Back Roads","R2"),
+    ("where-did-the-time-go-r1","Where Did the Time Go","R1"),
 ]
 CARD_COUNT = 1 + len(REVIEW_ROWS)
 VIDEO_PATHS = {
@@ -504,17 +509,17 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         # Normal controls must allow one active film at a time. Exercise two different approved
         # review-card entries with silent synthetic media, then relock while the second plays.
         first=film_card(page,REVIEW_ROWS[0][1])
-        second=film_card(page,REVIEW_ROWS[1][1])
+        second=film_card(page,REVIEW_ROWS[-1][1])
         first.get_by_role("button",name="Play video",exact=True).click()
         page.wait_for_function("""() => {
           const a=document.querySelectorAll('#film-list video');
-          return a.length===7 && !a[1].paused && a[1].currentTime>0 &&
+          return a.length===12 && !a[1].paused && a[1].currentTime>0 &&
             Array.from(a).filter(v=>!v.paused).length===1;
         }""",timeout=12000)
         second.get_by_role("button",name="Play video",exact=True).click()
         page.wait_for_function("""() => {
           const a=document.querySelectorAll('#film-list video');
-          return a.length===7 && a[1].paused && !a[2].paused && a[2].currentTime>0 &&
+          return a.length===12 && a[1].paused && !a[11].paused && a[11].currentTime>0 &&
             Array.from(a).filter(v=>!v.paused).length===1;
         }""",timeout=12000)
         expect(first.get_by_role("button",name="Play video",exact=True)).to_be_visible()
@@ -522,7 +527,7 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         # Preserve references to all scoped real players to prove removal, no test-side mutation.
         page.evaluate("window.__gateWitness=Array.from(document.querySelectorAll('#film-list video'))")
         page.get_by_role("button",name="[LOCK ROOM]",exact=True).click()
-        page.wait_for_function("window.__gateWitness.length===7 && window.__gateWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.hasAttribute('poster') && !v.isConnected)")
+        page.wait_for_function("window.__gateWitness.length===12 && window.__gateWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.hasAttribute('poster') && !v.isConnected)")
         expect(field).to_be_focused()
         before=len(requests)
         page.wait_for_timeout(300)
@@ -531,7 +536,7 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         assert_screening_locked(page,requests,before)
         result.update(status="PASS", storage="blocked document-only fallback" if storage_blocked else "session only",
                       routed_request_counts={k:requests.count(k) for k in set(requests)},
-                      checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens 7 paused players","session reload or blocked-storage fallback","two ordinary plays pause the first, only one active; relock detaches all 7","cold reload remains locked","no viewport overflow"])
+                      checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens 12 paused players","session reload or blocked-storage fallback","two ordinary plays pause the first, only one active; relock detaches all 12","cold reload remains locked","no viewport overflow"])
     except Exception as exc:
         result["error"]=redact_error(exc)
         raise RuntimeError(redact_error(exc)) from None
