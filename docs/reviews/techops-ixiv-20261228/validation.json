@@ -1,0 +1,61 @@
+{
+  "review_date": "2026-12-28",
+  "source_pdf_sha256": "d1927410a5ab2c459620ae66eb88d63b4d6c47f21d6e17e483848fa675ad5baf",
+  "source_pdf_bytes": 543101690,
+  "source_checksum_matches_manifest": true,
+  "reviewed_pages": 552,
+  "contact_sheets_reviewed": 47,
+  "page_text_files_reviewed": 552,
+  "independent_ranges": [
+    "1–140",
+    "141–280",
+    "281–420",
+    "421–552"
+  ],
+  "findings": {
+    "editorial": 28,
+    "print": 2,
+    "reader": 1,
+    "editorial_severity": {
+      "P0": 0,
+      "P1": 4,
+      "P2": 18,
+      "P3": 6
+    }
+  },
+  "exact_source_quotes": {
+    "checked": 35,
+    "passed": 35,
+    "failed": 0
+  },
+  "annotated_pdf": {
+    "filename": "TechOps-Hero-I-XIV-Annotated-Review.pdf",
+    "bytes": 381052457,
+    "sha256": "ec49251a1c97510d7e321181531a94dfaf1004368169cc6e9be6457f1ef509f0",
+    "pages": 552,
+    "annotation_pages": 58,
+    "annotations_expected": 68,
+    "annotations_written": 68,
+    "annotations_reopened_and_matched": true,
+    "visible_annotation_spot_renders": [
+      2,
+      4,
+      53,
+      139,
+      387,
+      503,
+      532
+    ],
+    "visible_content_identical_with_annotations_hidden_on_samples": [
+      2,
+      11,
+      139,
+      387,
+      503,
+      532,
+      552
+    ],
+    "qpdf_check": "No syntax or stream encoding errors found",
+    "edit_scope": "Comment annotations only; no artwork, visible lettering, links, page order, or website source changed."
+  }
+}
