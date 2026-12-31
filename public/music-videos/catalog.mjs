@@ -215,6 +215,24 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaSha256": "7992eb9be7eedfe4102f04ae459254222cc333192d0afc5bb916bf61a58cdd5b",
     "posterBytes": 9976,
     "posterSha256": "783c8d37cb233563a84f6f095bec9fa0bae84adc495aa7bd61e52edda37df1f8"
+  }),
+  Object.freeze({
+    "id": "memory-palace-r88",
+    "title": "Memory Palace",
+    "kind": "Music video",
+    "state": "screening",
+    "media": "../terminal-media/memory-palace-r88.mp4",
+    "poster": "../terminal-media/memory-palace-r88.webp",
+    "description": "K and Iona find an old rhythm in a laundromat. An under-construction screening cut from Defied Stars.",
+    "runtimeSeconds": 166.4,
+    "chronology": null,
+    "comicHref": "../#/comic",
+    "revision": "R8.8",
+    "screeningEvidence": "creator-authorized-screening-2026-12-31-memory-palace",
+    "mediaBytes": 61122734,
+    "mediaSha256": "38d3b43bd2e088d202661a18aa67778268825c3e88d1684af0fded758b1e6e81",
+    "posterBytes": 36660,
+    "posterSha256": "5b27ce0cb3eb62abb10e705df77958c95a253446fa24f8b283ca6a89e117ec66"
   })
 ]);
 const localVideo = /^\.\.\/terminal-media\/[a-z0-9-]+\.mp4$/;

@@ -349,6 +349,7 @@ REVIEW_ROWS = [
     ("when-we-were-together-r22","When We Were Together","R22"),
     ("running-back-roads-r2","Running Back Roads","R2"),
     ("where-did-the-time-go-r1","Where Did the Time Go","R1"),
+    ("memory-palace-r88","Memory Palace","R8.8"),
 ]
 CARD_COUNT = 1 + len(REVIEW_ROWS)
 VIDEO_PATHS = {
@@ -513,13 +514,13 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         first.get_by_role("button",name="Play video",exact=True).click()
         page.wait_for_function("""() => {
           const a=document.querySelectorAll('#film-list video');
-          return a.length===12 && !a[1].paused && a[1].currentTime>0 &&
+          return a.length===13 && !a[1].paused && a[1].currentTime>0 &&
             Array.from(a).filter(v=>!v.paused).length===1;
         }""",timeout=12000)
         second.get_by_role("button",name="Play video",exact=True).click()
         page.wait_for_function("""() => {
           const a=document.querySelectorAll('#film-list video');
-          return a.length===12 && a[1].paused && !a[11].paused && a[11].currentTime>0 &&
+          return a.length===13 && a[1].paused && !a[12].paused && a[12].currentTime>0 &&
             Array.from(a).filter(v=>!v.paused).length===1;
         }""",timeout=12000)
         expect(first.get_by_role("button",name="Play video",exact=True)).to_be_visible()
@@ -527,7 +528,7 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         # Preserve references to all scoped real players to prove removal, no test-side mutation.
         page.evaluate("window.__gateWitness=Array.from(document.querySelectorAll('#film-list video'))")
         page.get_by_role("button",name="[LOCK ROOM]",exact=True).click()
-        page.wait_for_function("window.__gateWitness.length===12 && window.__gateWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.hasAttribute('poster') && !v.isConnected)")
+        page.wait_for_function("window.__gateWitness.length===13 && window.__gateWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.hasAttribute('poster') && !v.isConnected)")
         expect(field).to_be_focused()
         before=len(requests)
         page.wait_for_timeout(300)
@@ -536,7 +537,7 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         assert_screening_locked(page,requests,before)
         result.update(status="PASS", storage="blocked document-only fallback" if storage_blocked else "session only",
                       routed_request_counts={k:requests.count(k) for k in set(requests)},
-                      checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens 12 paused players","session reload or blocked-storage fallback","two ordinary plays pause the first, only one active; relock detaches all 12","cold reload remains locked","no viewport overflow"])
+                      checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens 13 paused players","session reload or blocked-storage fallback","two ordinary plays pause the first, only one active; relock detaches all 13","cold reload remains locked","no viewport overflow"])
     except Exception as exc:
         result["error"]=redact_error(exc)
         raise RuntimeError(redact_error(exc)) from None

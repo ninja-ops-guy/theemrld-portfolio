@@ -47,9 +47,9 @@ test('public page uses same-origin entry points, no private artifact URLs or aut
 });
 
 test('screening list requires explicit upload evidence, full runtime and revision; public remains release-only',()=>{
-  assert.equal(SCREENING_FILMS.length,11);
-  assert.equal(screeningCatalogue(PUBLIC_FILMS,SCREENING_FILMS).length,12);
-  assert.deepEqual(SCREENING_FILMS.map(x=>x.id),["erosion-r541", "idle-r5-exact-audio", "starstruck-blue-r918", "sense-of-direction-r5c", "worth-it-r61", "nostalgia-r4", "enough-time-r6", "chariot-el-r2", "when-we-were-together-r22", "running-back-roads-r2", "where-did-the-time-go-r1"]);
+  assert.equal(SCREENING_FILMS.length,12);
+  assert.equal(screeningCatalogue(PUBLIC_FILMS,SCREENING_FILMS).length,13);
+  assert.deepEqual(SCREENING_FILMS.map(x=>x.id),["erosion-r541", "idle-r5-exact-audio", "starstruck-blue-r918", "sense-of-direction-r5c", "worth-it-r61", "nostalgia-r4", "enough-time-r6", "chariot-el-r2", "when-we-were-together-r22", "running-back-roads-r2", "where-did-the-time-go-r1", "memory-palace-r88"]);
   assert.ok(SCREENING_FILMS.every(x=>x.kind==='Music video' && x.state==='screening' && x.chronology===null && x.comicHref==='../#/comic'));
   assert.ok(SCREENING_FILMS.every(x=>x.description.includes('under-construction')));
   const review={...f,id:'review-a',title:'Synthetic review A',state:'screening',screeningEvidence:'synthetic-test-only',runtimeSeconds:12,revision:'R1',
@@ -200,10 +200,10 @@ test('boot watcher dismisses exactly once on normal interaction, completion or b
 
 // Exact approved scope: absence of prospective titles is intentional until separately qualified.
 test('exact selected review runtimes, revisions and media metadata; no private-source locators',()=>{
-  assert.deepEqual(SCREENING_FILMS.map(({revision,runtimeSeconds})=>[revision,runtimeSeconds]),[["R5.41", 241.7], ["R5 (interim)", 104.8], ["R9.18", 63.151995], ["R5C", 93.374981], ["R6.1", 185.333323], ["R4", 82.64], ["R6", 282.166667], ["El R2", 96.4], ["R22", 127.633333], ["R2", 221.6], ["R1", 70.0]]);
-  assert.equal(new Set(SCREENING_FILMS.flatMap(f=>[f.media,f.poster])).size,22);
-  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes,0),440410593);
-  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes+f.posterBytes,0),440947245);
+  assert.deepEqual(SCREENING_FILMS.map(({revision,runtimeSeconds})=>[revision,runtimeSeconds]),[["R5.41", 241.7], ["R5 (interim)", 104.8], ["R9.18", 63.151995], ["R5C", 93.374981], ["R6.1", 185.333323], ["R4", 82.64], ["R6", 282.166667], ["El R2", 96.4], ["R22", 127.633333], ["R2", 221.6], ["R1", 70.0], ["R8.8", 166.4]]);
+  assert.equal(new Set(SCREENING_FILMS.flatMap(f=>[f.media,f.poster])).size,24);
+  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes,0),501533327);
+  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes+f.posterBytes,0),502106639);
   assert.deepEqual(publicCatalogue([...PUBLIC_FILMS,...SCREENING_FILMS]),PUBLIC_FILMS);
   const data=JSON.stringify(SCREENING_FILMS);
   assert.doesNotMatch(data,/libfile_|sandbox:|PRIVATE-REVIEW|https?:\/\//i);
@@ -211,5 +211,16 @@ test('exact selected review runtimes, revisions and media metadata; no private-s
 
 // Exact additional five only; content-addressed derivative checks supplement source/dist CI.
 test('five additional screened films match the owner-approved byte and hash bindings',()=>{
-  assert.deepEqual(SCREENING_FILMS.slice(6).map(({id,mediaBytes,mediaSha256,posterBytes,posterSha256})=>({id,mediaBytes,mediaSha256,posterBytes,posterSha256})),[{"id": "enough-time-r6", "mediaBytes": 65335391, "mediaSha256": "f763cdc62424083bd91cff42f78337b3974cf4984b6b9935fb7faf410dd37085", "posterBytes": 32868, "posterSha256": "3157a8c26b1ea08ed7e7a2773e50c1c2c3feb274d236167bd30439ce4b2e9822"}, {"id": "chariot-el-r2", "mediaBytes": 75218739, "mediaSha256": "68e8d253baf2c3d4dc818daca7b5356e999f100291ee4919450eec0a2bf28cc2", "posterBytes": 52674, "posterSha256": "d9c280768c417cdb95e1b9905e73d4f233f673d4657bf432227d62572ceb7c88"}, {"id": "when-we-were-together-r22", "mediaBytes": 37418212, "mediaSha256": "0f28dd7a712bcb32816e1a5e24b92ee5d439eca979088d393ccbae456035cb2a", "posterBytes": 15370, "posterSha256": "76f89528dd33c940fb055f79d7e0e39c39db86da4626299a2094710b02abee3b"}, {"id": "running-back-roads-r2", "mediaBytes": 75106682, "mediaSha256": "706606356b0932efcd5f49e522563c1eb405c8ae5483f699b00c1efc94605ec0", "posterBytes": 27482, "posterSha256": "b172d02342cf2dc318d2daed43883d2210c30fa3f78d8484d08d03b347b08e21"}, {"id": "where-did-the-time-go-r1", "mediaBytes": 34521937, "mediaSha256": "7992eb9be7eedfe4102f04ae459254222cc333192d0afc5bb916bf61a58cdd5b", "posterBytes": 9976, "posterSha256": "783c8d37cb233563a84f6f095bec9fa0bae84adc495aa7bd61e52edda37df1f8"}]);
+  assert.deepEqual(SCREENING_FILMS.slice(6,11).map(({id,mediaBytes,mediaSha256,posterBytes,posterSha256})=>({id,mediaBytes,mediaSha256,posterBytes,posterSha256})),[{"id": "enough-time-r6", "mediaBytes": 65335391, "mediaSha256": "f763cdc62424083bd91cff42f78337b3974cf4984b6b9935fb7faf410dd37085", "posterBytes": 32868, "posterSha256": "3157a8c26b1ea08ed7e7a2773e50c1c2c3feb274d236167bd30439ce4b2e9822"}, {"id": "chariot-el-r2", "mediaBytes": 75218739, "mediaSha256": "68e8d253baf2c3d4dc818daca7b5356e999f100291ee4919450eec0a2bf28cc2", "posterBytes": 52674, "posterSha256": "d9c280768c417cdb95e1b9905e73d4f233f673d4657bf432227d62572ceb7c88"}, {"id": "when-we-were-together-r22", "mediaBytes": 37418212, "mediaSha256": "0f28dd7a712bcb32816e1a5e24b92ee5d439eca979088d393ccbae456035cb2a", "posterBytes": 15370, "posterSha256": "76f89528dd33c940fb055f79d7e0e39c39db86da4626299a2094710b02abee3b"}, {"id": "running-back-roads-r2", "mediaBytes": 75106682, "mediaSha256": "706606356b0932efcd5f49e522563c1eb405c8ae5483f699b00c1efc94605ec0", "posterBytes": 27482, "posterSha256": "b172d02342cf2dc318d2daed43883d2210c30fa3f78d8484d08d03b347b08e21"}, {"id": "where-did-the-time-go-r1", "mediaBytes": 34521937, "mediaSha256": "7992eb9be7eedfe4102f04ae459254222cc333192d0afc5bb916bf61a58cdd5b", "posterBytes": 9976, "posterSha256": "783c8d37cb233563a84f6f095bec9fa0bae84adc495aa7bd61e52edda37df1f8"}]);
+});
+
+test('Memory Palace R8.8 uses the titled screening assets and leaves the trailer separate',()=>{
+  const film=SCREENING_FILMS.find(f=>f.id==='memory-palace-r88');
+  assert.equal(film.title,'Memory Palace');
+  assert.equal(film.screeningEvidence,'creator-authorized-screening-2026-12-31-memory-palace');
+  assert.equal(film.mediaBytes,61122734);
+  assert.equal(film.mediaSha256,'38d3b43bd2e088d202661a18aa67778268825c3e88d1684af0fded758b1e6e81');
+  assert.equal(film.posterBytes,36660);
+  assert.equal(film.posterSha256,'5b27ce0cb3eb62abb10e705df77958c95a253446fa24f8b283ca6a89e117ec66');
+  assert.ok(!PUBLIC_FILMS.some(f=>f.id===film.id));
 });
