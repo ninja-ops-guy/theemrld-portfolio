@@ -1,5 +1,5 @@
 const LOCAL_ART = [
- ['cope','A','COPE'],['fear','B','FEAR'],['death-eater','C','DEATH EATER'],['wolf','D','SIGNAL HOUND'],['garden','E','ORCHARD SIGNAL'],['meteor','F','METEOR / RABBIT'],['cathedral','G','STAIR / CATHEDRAL'],['blue-relic','H','BLUE RELIC'],['neon-cosmos','I','NEON COSMOS'],['equations','J','EQUATION STUDY'],['self-i','K','K // SELF I'],['self-ii','L','K // SELF II']
+ ['cope','A','COPE'],['fear','B','FEAR'],['wolf','D','SIGNAL HOUND'],['garden','E','ORCHARD SIGNAL'],['meteor','F','METEOR / RABBIT'],['cathedral','G','STAIR / CATHEDRAL'],['blue-relic','H','BLUE RELIC'],['neon-cosmos','I','NEON COSMOS'],['equations','J','EQUATION STUDY'],['self-i','K','K // SELF I'],['self-ii','L','K // SELF II']
 ].map(([id,letter,title])=>({id,letter,title,src:`assets/${id}.webp`}));
 
 // Extended user-supplied archive. The gallery has twelve physical frames; these

@@ -11,10 +11,11 @@ function frame(g,a,id,x,y,z,w,h,yaw=0){
  const p=(sx,sy,d=0)=>[x+right[0]*sx+normal[0]*d,y+sy,z+right[2]*sx+normal[2]*d];
  const corners=[p(-w/2-.06,-h/2-.06,.035),p(w/2+.06,-h/2-.06,.035),p(w/2+.06,h/2+.06,.035),p(-w/2-.06,h/2+.06,.035)];
  for(let i=0;i<4;i++)g.beam(corners[i],corners[(i+1)%4],.045,GOLD,{emission:.28});
+ // Preserve an empty frame and its fixture without an exhibit or interaction.
+ const lamp=p(0,h/2+.38,.30);g.box(...lamp,.22,.09,.26,'#423333');g.box(lamp[0],lamp[1]-.05,lamp[2],.15,.023,.15,'#ffcfa0',{emission:1.05});
+ if(!art)return;
  g.plane(x+normal[0]*.026,y,z+normal[2]*.026,iw,ih,yaw,'#ffffff',{texture:id,emission:1});
  label(g,a,[`K//ARCHIVE ${art.letter}`],x+normal[0]*.06,y-h/2-.29,z+normal[2]*.06,Math.max(1.35,w*.75),.25,'#00ff41',yaw,{fontSize:32,width:768,height:96,border:false,background:'#010401'});
- // Real small fixture above the work; spot response is deliberately restrained.
- const lamp=p(0,h/2+.38,.30);g.box(...lamp,.22,.09,.26,'#423333');g.box(lamp[0],lamp[1]-.05,lamp[2],.15,.023,.15,'#ffcfa0',{emission:1.05});
  g.interactions.push({id:'art-'+id,type:'art',art:id,title:art.title,position:p(0,0,.25),radius:4.5});
 }
 function column(g,x,z,height=9,r=.28,name){
@@ -68,7 +69,7 @@ export function buildGallery(a){const g=new Geometry();
  // Reference-style A-E left, F-G central, H-J right, personal diptych beside entry.
  frame(g,a,'cope',-11.69,3.72,-9.4,2.75,3.3,Math.PI/2);
  frame(g,a,'fear',-11.69,3.66,-5.5,2.65,3.25,Math.PI/2);
- frame(g,a,'death-eater',-11.69,3.4,-.6,3.85,2.7,Math.PI/2);
+ frame(g,a,null,-11.69,3.4,-.6,3.85,2.7,Math.PI/2);
  frame(g,a,'wolf',-11.69,2.85,4.9,2.65,2.65,Math.PI/2);
  frame(g,a,'garden',-11.69,3,9.2,3.0,2.65,Math.PI/2);
  frame(g,a,'meteor',-4.9,3.6,-16.65,3.1,4.12,0);
