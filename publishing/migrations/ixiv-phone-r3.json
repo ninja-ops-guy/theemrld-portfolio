@@ -1,0 +1,1411 @@
+{
+  "id": "ixiv",
+  "title": "TechOps Hero: Volumes I–XIV",
+  "label": "Volumes I–XIV",
+  "pageCount": 577,
+  "revision": "ixiv-phone-r3-a802c46007f1",
+  "contentRevision": "ixiv-phone-r3-a802c46007f1",
+  "width": 1140,
+  "height": 1710,
+  "sections": [
+    {
+      "start": 1,
+      "end": 2,
+      "label": "Guide",
+      "title": "Contents and credits",
+      "kind": "guide"
+    },
+    {
+      "start": 3,
+      "end": 93,
+      "label": "Chapter One",
+      "title": "Engineering the Human Connection",
+      "kind": "volume"
+    },
+    {
+      "start": 94,
+      "end": 128,
+      "label": "Vol. II",
+      "title": "The Vessel",
+      "kind": "volume"
+    },
+    {
+      "start": 129,
+      "end": 183,
+      "label": "Iona interlude",
+      "title": "The World He Left Running",
+      "kind": "volume"
+    },
+    {
+      "start": 184,
+      "end": 206,
+      "label": "Vol. III",
+      "title": "The Return Signal",
+      "kind": "volume"
+    },
+    {
+      "start": 207,
+      "end": 217,
+      "label": "Vol. IV",
+      "title": "The False Bearing",
+      "kind": "volume"
+    },
+    {
+      "start": 218,
+      "end": 261,
+      "label": "Vol. V",
+      "title": "The House That Didn’t Ask",
+      "kind": "volume"
+    },
+    {
+      "start": 262,
+      "end": 262,
+      "label": "Guide",
+      "title": "Later collection index",
+      "kind": "guide"
+    },
+    {
+      "start": 263,
+      "end": 275,
+      "label": "Vol. VI",
+      "title": "The Stolen Teaching",
+      "kind": "volume"
+    },
+    {
+      "start": 276,
+      "end": 288,
+      "label": "Vol. VII",
+      "title": "The Wanting Mind",
+      "kind": "volume"
+    },
+    {
+      "start": 289,
+      "end": 302,
+      "label": "Vol. VIII",
+      "title": "The Better Prison",
+      "kind": "volume"
+    },
+    {
+      "start": 303,
+      "end": 315,
+      "label": "Vol. IX",
+      "title": "The Name Before",
+      "kind": "volume"
+    },
+    {
+      "start": 316,
+      "end": 331,
+      "label": "Vol. X",
+      "title": "Evan's K",
+      "kind": "volume"
+    },
+    {
+      "start": 332,
+      "end": 333,
+      "label": "Guide",
+      "title": "XI-XII continuation cover and reader note",
+      "kind": "guide"
+    },
+    {
+      "start": 334,
+      "end": 346,
+      "label": "Vol. XI",
+      "title": "The Room He Returns To",
+      "kind": "volume"
+    },
+    {
+      "start": 347,
+      "end": 362,
+      "label": "Vol. XII",
+      "title": "What He Stays For",
+      "kind": "volume"
+    },
+    {
+      "start": 363,
+      "end": 414,
+      "label": "Vol. XIII",
+      "title": "The Last Launch",
+      "kind": "volume"
+    },
+    {
+      "start": 415,
+      "end": 547,
+      "label": "Vol. XIV",
+      "title": "The System Is Healthy",
+      "kind": "volume"
+    },
+    {
+      "start": 548,
+      "end": 577,
+      "label": "Vol. XIV coda",
+      "title": "Where Are You Going? / Chapter 41",
+      "kind": "coda"
+    }
+  ],
+  "scenes": [
+    {
+      "page": 1,
+      "title": "Contents"
+    },
+    {
+      "page": 2,
+      "title": "Credits, rights and parental advisory"
+    },
+    {
+      "page": 3,
+      "title": "I    Engineering the Human Connection"
+    },
+    {
+      "page": 4,
+      "title": "Credits and contents"
+    },
+    {
+      "page": 5,
+      "title": "The first warning"
+    },
+    {
+      "page": 8,
+      "title": "An ordinary world"
+    },
+    {
+      "page": 13,
+      "title": "Night Walker"
+    },
+    {
+      "page": 21,
+      "title": "Behind the signal"
+    },
+    {
+      "page": 26,
+      "title": "Through the violin rig"
+    },
+    {
+      "page": 35,
+      "title": "The prisoners"
+    },
+    {
+      "page": 39,
+      "title": "Good dogs"
+    },
+    {
+      "page": 47,
+      "title": "Nineteen eighty-four"
+    },
+    {
+      "page": 57,
+      "title": "Between the stars"
+    },
+    {
+      "page": 62,
+      "title": "Six months of drifting"
+    },
+    {
+      "page": 64,
+      "title": "Ground contact"
+    },
+    {
+      "page": 71,
+      "title": "The weight of remembering"
+    },
+    {
+      "page": 81,
+      "title": "Watchdog"
+    },
+    {
+      "page": 90,
+      "title": "The human connection"
+    },
+    {
+      "page": 94,
+      "title": "II    The Vessel"
+    },
+    {
+      "page": 129,
+      "title": "+    The World He Left Running"
+    },
+    {
+      "page": 184,
+      "title": "III    The Return Signal"
+    },
+    {
+      "page": 191,
+      "title": "Iona / The archive choice"
+    },
+    {
+      "page": 193,
+      "title": "Three months out"
+    },
+    {
+      "page": 201,
+      "title": "The voice at the other end"
+    },
+    {
+      "page": 207,
+      "title": "IV    The False Bearing"
+    },
+    {
+      "page": 216,
+      "title": "Same time tomorrow"
+    },
+    {
+      "page": 218,
+      "title": "V    The House That Didn't Ask"
+    },
+    {
+      "page": 262,
+      "title": "Later collection index"
+    },
+    {
+      "page": 263,
+      "title": "VI    The Stolen Teaching"
+    },
+    {
+      "page": 276,
+      "title": "VII    The Wanting Mind"
+    },
+    {
+      "page": 289,
+      "title": "VIII    The Better Prison"
+    },
+    {
+      "page": 302,
+      "title": "One more minute"
+    },
+    {
+      "page": 303,
+      "title": "IX    The Name Before"
+    },
+    {
+      "page": 316,
+      "title": "X    Evan's K"
+    },
+    {
+      "page": 332,
+      "title": "XI-XII continuation cover and reader note"
+    },
+    {
+      "page": 334,
+      "title": "XI    The Room He Returns To"
+    },
+    {
+      "page": 335,
+      "title": "Chapter 21"
+    },
+    {
+      "page": 338,
+      "title": "Chapter 22"
+    },
+    {
+      "page": 341,
+      "title": "Chapter 23"
+    },
+    {
+      "page": 344,
+      "title": "Chapter 24"
+    },
+    {
+      "page": 347,
+      "title": "XII    What He Stays For"
+    },
+    {
+      "page": 348,
+      "title": "Chapter 25"
+    },
+    {
+      "page": 351,
+      "title": "Chapter 26"
+    },
+    {
+      "page": 354,
+      "title": "Chapter 27"
+    },
+    {
+      "page": 357,
+      "title": "Chapter 28"
+    },
+    {
+      "page": 360,
+      "title": "Three more to go"
+    },
+    {
+      "page": 363,
+      "title": "XIII    The Last Launch"
+    },
+    {
+      "page": 364,
+      "title": "Volume XIII contents"
+    },
+    {
+      "page": 365,
+      "title": "Before the count"
+    },
+    {
+      "page": 366,
+      "title": "29 / The count after"
+    },
+    {
+      "page": 368,
+      "title": "The count after / continued"
+    },
+    {
+      "page": 369,
+      "title": "30 / What the station held"
+    },
+    {
+      "page": 373,
+      "title": "31 / The route they left"
+    },
+    {
+      "page": 375,
+      "title": "The empty stool"
+    },
+    {
+      "page": 377,
+      "title": "Three Thursdays"
+    },
+    {
+      "page": 389,
+      "title": "The two lines"
+    },
+    {
+      "page": 390,
+      "title": "Give them room"
+    },
+    {
+      "page": 391,
+      "title": "After the last report"
+    },
+    {
+      "page": 392,
+      "title": "32 / What survived the file"
+    },
+    {
+      "page": 396,
+      "title": "No one on the other end"
+    },
+    {
+      "page": 397,
+      "title": "Still here"
+    },
+    {
+      "page": 398,
+      "title": "Someone to receive them"
+    },
+    {
+      "page": 399,
+      "title": "33 / A table for four"
+    },
+    {
+      "page": 406,
+      "title": "34 / The names we carry"
+    },
+    {
+      "page": 414,
+      "title": "Volume XIII / To be continued"
+    },
+    {
+      "page": 415,
+      "title": "XIV    The System Is Healthy"
+    },
+    {
+      "page": 416,
+      "title": "Chapter 35 / No Incident Report for This"
+    },
+    {
+      "page": 417,
+      "title": "Page 02 / CH35-P02"
+    },
+    {
+      "page": 418,
+      "title": "Page 03 / CH35-P03"
+    },
+    {
+      "page": 419,
+      "title": "Page 04 / CH35-P04"
+    },
+    {
+      "page": 420,
+      "title": "Page 05 / CH35-P05"
+    },
+    {
+      "page": 421,
+      "title": "Page 06 / CH35-P06"
+    },
+    {
+      "page": 422,
+      "title": "Page 07 / CH35-P07"
+    },
+    {
+      "page": 423,
+      "title": "Page 08 / CH35-P08"
+    },
+    {
+      "page": 424,
+      "title": "Page 09 / CH35-P09"
+    },
+    {
+      "page": 425,
+      "title": "Page 10 / CH35-P10"
+    },
+    {
+      "page": 426,
+      "title": "Page 11 / CH35-P11"
+    },
+    {
+      "page": 427,
+      "title": "Page 12 / CH35-P12"
+    },
+    {
+      "page": 428,
+      "title": "Page 13 / CH35-P13"
+    },
+    {
+      "page": 429,
+      "title": "Page 14 / CH35-P14"
+    },
+    {
+      "page": 430,
+      "title": "Page 15 / CH35-P15"
+    },
+    {
+      "page": 431,
+      "title": "Page 16 / CH35-P16"
+    },
+    {
+      "page": 432,
+      "title": "Page 17 / CH35-P17"
+    },
+    {
+      "page": 433,
+      "title": "Page 18 / CH35-P18"
+    },
+    {
+      "page": 434,
+      "title": "Page 19 / CH35-P19"
+    },
+    {
+      "page": 435,
+      "title": "Page 20 / CH35-P20"
+    },
+    {
+      "page": 436,
+      "title": "Page 21 / CH35-P21"
+    },
+    {
+      "page": 437,
+      "title": "Page 22 / CH35-P22"
+    },
+    {
+      "page": 438,
+      "title": "Chapter 36 / Recover by Policy"
+    },
+    {
+      "page": 439,
+      "title": "Page 02 / CH36-P02"
+    },
+    {
+      "page": 440,
+      "title": "Page 03 / CH36-P03"
+    },
+    {
+      "page": 441,
+      "title": "Page 04 / CH36-P04"
+    },
+    {
+      "page": 442,
+      "title": "Page 05 / CH36-P05"
+    },
+    {
+      "page": 443,
+      "title": "Page 06 / CH36-P06"
+    },
+    {
+      "page": 444,
+      "title": "Page 07 / CH36-P07"
+    },
+    {
+      "page": 445,
+      "title": "Page 08 / CH36-P08"
+    },
+    {
+      "page": 446,
+      "title": "Page 09 / CH36-P09"
+    },
+    {
+      "page": 447,
+      "title": "Page 10 / CH36-P10"
+    },
+    {
+      "page": 448,
+      "title": "Page 11 / CH36-P11"
+    },
+    {
+      "page": 449,
+      "title": "Page 12 / CH36-P12"
+    },
+    {
+      "page": 450,
+      "title": "Page 13 / CH36-P13"
+    },
+    {
+      "page": 451,
+      "title": "Page 14 / CH36-P14"
+    },
+    {
+      "page": 452,
+      "title": "Page 15 / CH36-P15"
+    },
+    {
+      "page": 453,
+      "title": "Page 16 / CH36-P16"
+    },
+    {
+      "page": 454,
+      "title": "Page 17 / CH36-P17"
+    },
+    {
+      "page": 455,
+      "title": "Page 18 / CH36-P18"
+    },
+    {
+      "page": 456,
+      "title": "Page 19 / CH36-P19"
+    },
+    {
+      "page": 457,
+      "title": "Page 20 / CH36-P20"
+    },
+    {
+      "page": 458,
+      "title": "Page 21 / CH36-P21"
+    },
+    {
+      "page": 459,
+      "title": "Page 22 / CH36-P22"
+    },
+    {
+      "page": 460,
+      "title": "Chapter 37 / The Approval Chain"
+    },
+    {
+      "page": 461,
+      "title": "Page 02 / CH37-P02"
+    },
+    {
+      "page": 462,
+      "title": "Page 03 / CH37-P03"
+    },
+    {
+      "page": 463,
+      "title": "Page 04 / CH37-P04"
+    },
+    {
+      "page": 464,
+      "title": "Page 05 / CH37-P05"
+    },
+    {
+      "page": 465,
+      "title": "Page 06 / CH37-P06"
+    },
+    {
+      "page": 466,
+      "title": "Page 07 / CH37-P07"
+    },
+    {
+      "page": 467,
+      "title": "Page 08 / CH37-P08"
+    },
+    {
+      "page": 468,
+      "title": "Page 09 / CH37-P09"
+    },
+    {
+      "page": 469,
+      "title": "Page 10 / CH37-P10"
+    },
+    {
+      "page": 470,
+      "title": "Page 11 / CH37-P11"
+    },
+    {
+      "page": 471,
+      "title": "Page 12 / CH37-P12"
+    },
+    {
+      "page": 472,
+      "title": "Page 13 / CH37-P13"
+    },
+    {
+      "page": 473,
+      "title": "Page 14 / CH37-P14"
+    },
+    {
+      "page": 474,
+      "title": "Page 15 / CH37-P15"
+    },
+    {
+      "page": 475,
+      "title": "Page 16 / CH37-P16"
+    },
+    {
+      "page": 476,
+      "title": "Page 17 / CH37-P17"
+    },
+    {
+      "page": 477,
+      "title": "Page 18 / CH37-P18"
+    },
+    {
+      "page": 478,
+      "title": "Page 19 / CH37-P19"
+    },
+    {
+      "page": 479,
+      "title": "Page 20 / CH37-P20"
+    },
+    {
+      "page": 480,
+      "title": "Page 21 / CH37-P21"
+    },
+    {
+      "page": 481,
+      "title": "Page 22 / CH37-P22"
+    },
+    {
+      "page": 482,
+      "title": "Chapter 38 / A Clean Life"
+    },
+    {
+      "page": 483,
+      "title": "Page 02 / CH38-P02"
+    },
+    {
+      "page": 484,
+      "title": "Page 03 / CH38-P03"
+    },
+    {
+      "page": 485,
+      "title": "Page 04 / CH38-P04"
+    },
+    {
+      "page": 486,
+      "title": "Page 05 / CH38-P05"
+    },
+    {
+      "page": 487,
+      "title": "Page 06 / CH38-P06"
+    },
+    {
+      "page": 488,
+      "title": "Page 07 / CH38-P07"
+    },
+    {
+      "page": 489,
+      "title": "Page 08 / CH38-P08"
+    },
+    {
+      "page": 490,
+      "title": "Page 09 / CH38-P09"
+    },
+    {
+      "page": 491,
+      "title": "Page 10 / CH38-P10"
+    },
+    {
+      "page": 492,
+      "title": "Page 11 / CH38-P11"
+    },
+    {
+      "page": 493,
+      "title": "Page 12 / CH38-P12"
+    },
+    {
+      "page": 494,
+      "title": "Page 13 / CH38-P13"
+    },
+    {
+      "page": 495,
+      "title": "Page 14 / CH38-P14"
+    },
+    {
+      "page": 496,
+      "title": "Page 15 / CH38-P15"
+    },
+    {
+      "page": 497,
+      "title": "Page 16 / CH38-P16"
+    },
+    {
+      "page": 498,
+      "title": "Page 17 / CH38-P17"
+    },
+    {
+      "page": 499,
+      "title": "Page 18 / CH38-P18"
+    },
+    {
+      "page": 500,
+      "title": "Page 19 / CH38-P19"
+    },
+    {
+      "page": 501,
+      "title": "Page 20 / CH38-P20"
+    },
+    {
+      "page": 502,
+      "title": "Page 21 / CH38-P21"
+    },
+    {
+      "page": 503,
+      "title": "Page 22 / CH38-P22"
+    },
+    {
+      "page": 504,
+      "title": "Chapter 39 / What You Can Prove"
+    },
+    {
+      "page": 505,
+      "title": "Page 02 / CH39-P02"
+    },
+    {
+      "page": 506,
+      "title": "Page 03 / CH39-P03"
+    },
+    {
+      "page": 507,
+      "title": "Page 04 / CH39-P04"
+    },
+    {
+      "page": 508,
+      "title": "Page 05 / CH39-P05"
+    },
+    {
+      "page": 509,
+      "title": "Page 06 / CH39-P06"
+    },
+    {
+      "page": 510,
+      "title": "Page 07 / CH39-P07"
+    },
+    {
+      "page": 511,
+      "title": "Page 08 / CH39-P08"
+    },
+    {
+      "page": 512,
+      "title": "Page 09 / CH39-P09"
+    },
+    {
+      "page": 513,
+      "title": "Page 10 / CH39-P10"
+    },
+    {
+      "page": 514,
+      "title": "Page 11 / CH39-P11"
+    },
+    {
+      "page": 515,
+      "title": "Page 12 / CH39-P12"
+    },
+    {
+      "page": 516,
+      "title": "Page 13 / CH39-P13"
+    },
+    {
+      "page": 517,
+      "title": "Page 14 / CH39-P14"
+    },
+    {
+      "page": 518,
+      "title": "Page 15 / CH39-P15"
+    },
+    {
+      "page": 519,
+      "title": "Page 16 / CH39-P16"
+    },
+    {
+      "page": 520,
+      "title": "Page 17 / CH39-P17"
+    },
+    {
+      "page": 521,
+      "title": "Page 18 / CH39-P18"
+    },
+    {
+      "page": 522,
+      "title": "Page 19 / CH39-P19"
+    },
+    {
+      "page": 523,
+      "title": "Page 20 / CH39-P20"
+    },
+    {
+      "page": 524,
+      "title": "Page 21 / CH39-P21"
+    },
+    {
+      "page": 525,
+      "title": "Page 22 / CH39-P22"
+    },
+    {
+      "page": 526,
+      "title": "Chapter 40 / The System Is Healthy"
+    },
+    {
+      "page": 527,
+      "title": "Page 02 / CH40-P02"
+    },
+    {
+      "page": 528,
+      "title": "Page 03 / CH40-P03"
+    },
+    {
+      "page": 529,
+      "title": "Page 04 / CH40-P04"
+    },
+    {
+      "page": 530,
+      "title": "Page 05 / CH40-P05"
+    },
+    {
+      "page": 531,
+      "title": "Page 06 / CH40-P06"
+    },
+    {
+      "page": 532,
+      "title": "Page 07 / CH40-P07"
+    },
+    {
+      "page": 533,
+      "title": "Page 08 / CH40-P08"
+    },
+    {
+      "page": 534,
+      "title": "Page 09 / CH40-P09"
+    },
+    {
+      "page": 535,
+      "title": "Page 10 / CH40-P10"
+    },
+    {
+      "page": 536,
+      "title": "Page 11 / CH40-P11"
+    },
+    {
+      "page": 537,
+      "title": "Page 12 / CH40-P12"
+    },
+    {
+      "page": 538,
+      "title": "Page 13 / CH40-P13"
+    },
+    {
+      "page": 539,
+      "title": "Page 14 / CH40-P14"
+    },
+    {
+      "page": 540,
+      "title": "Page 15 / CH40-P15"
+    },
+    {
+      "page": 541,
+      "title": "Page 16 / CH40-P16"
+    },
+    {
+      "page": 542,
+      "title": "Page 17 / CH40-P17"
+    },
+    {
+      "page": 543,
+      "title": "Page 18 / CH40-P18"
+    },
+    {
+      "page": 544,
+      "title": "Page 19 / CH40-P19"
+    },
+    {
+      "page": 545,
+      "title": "Page 20 / CH40-P20"
+    },
+    {
+      "page": 546,
+      "title": "Page 21 / CH40-P21"
+    },
+    {
+      "page": 547,
+      "title": "Page 22 / CH40-P22"
+    },
+    {
+      "page": 548,
+      "title": "Coda    Where Are You Going?"
+    },
+    {
+      "page": 550,
+      "title": "Ghost Bends · Tuesday Upstairs"
+    },
+    {
+      "page": 554,
+      "title": "Chapter 41"
+    },
+    {
+      "page": 572,
+      "title": "The drawer"
+    },
+    {
+      "page": 577,
+      "title": "To be continued"
+    }
+  ],
+  "links": {
+    "1": [
+      {
+        "page": 2,
+        "rect": [
+          2.66667,
+          9.61982,
+          97.33333,
+          14.1129
+        ]
+      },
+      {
+        "page": 3,
+        "rect": [
+          2.66667,
+          14.22811,
+          97.33333,
+          18.7212
+        ]
+      },
+      {
+        "page": 94,
+        "rect": [
+          2.66667,
+          18.83641,
+          97.33333,
+          23.32949
+        ]
+      },
+      {
+        "page": 129,
+        "rect": [
+          2.66667,
+          23.4447,
+          97.33333,
+          27.93779
+        ]
+      },
+      {
+        "page": 184,
+        "rect": [
+          2.66667,
+          28.053,
+          97.33333,
+          32.54608
+        ]
+      },
+      {
+        "page": 207,
+        "rect": [
+          2.66667,
+          32.66129,
+          97.33333,
+          37.15438
+        ]
+      },
+      {
+        "page": 218,
+        "rect": [
+          2.66667,
+          37.26959,
+          97.33333,
+          41.76267
+        ]
+      },
+      {
+        "page": 263,
+        "rect": [
+          2.66667,
+          41.87788,
+          97.33333,
+          46.37097
+        ]
+      },
+      {
+        "page": 276,
+        "rect": [
+          2.66667,
+          46.48618,
+          97.33333,
+          50.97926
+        ]
+      },
+      {
+        "page": 289,
+        "rect": [
+          2.66667,
+          51.09447,
+          97.33333,
+          55.58756
+        ]
+      },
+      {
+        "page": 303,
+        "rect": [
+          2.66667,
+          55.70276,
+          97.33333,
+          60.19585
+        ]
+      },
+      {
+        "page": 316,
+        "rect": [
+          2.66667,
+          60.31106,
+          97.33333,
+          64.80415
+        ]
+      },
+      {
+        "page": 334,
+        "rect": [
+          2.66667,
+          64.91935,
+          97.33333,
+          69.41244
+        ]
+      },
+      {
+        "page": 347,
+        "rect": [
+          2.66667,
+          69.52765,
+          97.33333,
+          74.02074
+        ]
+      },
+      {
+        "page": 363,
+        "rect": [
+          2.66667,
+          74.13594,
+          97.33333,
+          78.62903
+        ]
+      },
+      {
+        "page": 415,
+        "rect": [
+          2.66667,
+          78.74424,
+          97.33333,
+          83.23733
+        ]
+      },
+      {
+        "page": 548,
+        "rect": [
+          2.66667,
+          83.35253,
+          97.33333,
+          87.84562
+        ]
+      }
+    ],
+    "4": [
+      {
+        "page": 5,
+        "rect": [
+          2.66667,
+          9.0368,
+          97.33333,
+          13.25758
+        ]
+      },
+      {
+        "page": 8,
+        "rect": [
+          2.66667,
+          13.3658,
+          97.33333,
+          17.58658
+        ]
+      },
+      {
+        "page": 13,
+        "rect": [
+          2.66667,
+          17.69481,
+          97.33333,
+          21.91558
+        ]
+      },
+      {
+        "page": 21,
+        "rect": [
+          2.66667,
+          22.02381,
+          97.33333,
+          26.24459
+        ]
+      },
+      {
+        "page": 26,
+        "rect": [
+          2.66667,
+          26.35281,
+          97.33333,
+          30.57359
+        ]
+      },
+      {
+        "page": 35,
+        "rect": [
+          2.66667,
+          30.68182,
+          97.33333,
+          34.9026
+        ]
+      },
+      {
+        "page": 39,
+        "rect": [
+          2.66667,
+          35.01082,
+          97.33333,
+          39.2316
+        ]
+      },
+      {
+        "page": 47,
+        "rect": [
+          2.66667,
+          39.33983,
+          97.33333,
+          43.56061
+        ]
+      },
+      {
+        "page": 57,
+        "rect": [
+          2.66667,
+          43.66883,
+          97.33333,
+          47.88961
+        ]
+      },
+      {
+        "page": 62,
+        "rect": [
+          2.66667,
+          47.99784,
+          97.33333,
+          52.21861
+        ]
+      },
+      {
+        "page": 64,
+        "rect": [
+          2.66667,
+          52.32684,
+          97.33333,
+          56.54762
+        ]
+      },
+      {
+        "page": 71,
+        "rect": [
+          2.66667,
+          56.65584,
+          97.33333,
+          60.87662
+        ]
+      },
+      {
+        "page": 81,
+        "rect": [
+          2.66667,
+          60.98485,
+          97.33333,
+          65.20563
+        ]
+      },
+      {
+        "page": 90,
+        "rect": [
+          2.66667,
+          65.31385,
+          97.33333,
+          69.53463
+        ]
+      }
+    ],
+    "257": [
+      {
+        "page": 263,
+        "rect": [
+          5.32407,
+          87.5,
+          50.46296,
+          95.06173
+        ]
+      }
+    ],
+    "262": [
+      {
+        "page": 263,
+        "rect": [
+          2.66667,
+          8.59053,
+          97.33333,
+          12.60288
+        ]
+      },
+      {
+        "page": 276,
+        "rect": [
+          2.66667,
+          12.70576,
+          97.33333,
+          16.71811
+        ]
+      },
+      {
+        "page": 289,
+        "rect": [
+          2.66667,
+          16.82099,
+          97.33333,
+          20.83333
+        ]
+      },
+      {
+        "page": 303,
+        "rect": [
+          2.66667,
+          20.93621,
+          97.33333,
+          24.94856
+        ]
+      },
+      {
+        "page": 316,
+        "rect": [
+          2.66667,
+          25.05144,
+          97.33333,
+          29.06379
+        ]
+      },
+      {
+        "page": 1,
+        "rect": [
+          2.66667,
+          29.16667,
+          97.33333,
+          33.17901
+        ]
+      }
+    ],
+    "333": [
+      {
+        "page": 334,
+        "rect": [
+          2.66667,
+          21.97368,
+          97.33333,
+          32.23684
+        ]
+      },
+      {
+        "page": 347,
+        "rect": [
+          2.66667,
+          32.5,
+          97.33333,
+          42.76316
+        ]
+      }
+    ],
+    "364": [
+      {
+        "page": 365,
+        "rect": [
+          2.66667,
+          19.88095,
+          97.33333,
+          29.16667
+        ]
+      },
+      {
+        "page": 366,
+        "rect": [
+          2.66667,
+          29.40476,
+          97.33333,
+          38.69048
+        ]
+      },
+      {
+        "page": 369,
+        "rect": [
+          2.66667,
+          38.92857,
+          97.33333,
+          48.21429
+        ]
+      },
+      {
+        "page": 373,
+        "rect": [
+          2.66667,
+          48.45238,
+          97.33333,
+          57.7381
+        ]
+      },
+      {
+        "page": 392,
+        "rect": [
+          2.66667,
+          57.97619,
+          97.33333,
+          67.2619
+        ]
+      },
+      {
+        "page": 399,
+        "rect": [
+          2.66667,
+          67.5,
+          97.33333,
+          76.78571
+        ]
+      },
+      {
+        "page": 406,
+        "rect": [
+          2.66667,
+          77.02381,
+          97.33333,
+          86.30952
+        ]
+      }
+    ],
+    "577": [
+      {
+        "page": 1,
+        "rect": [
+          3.33333,
+          86.66667,
+          63.0,
+          93.33333
+        ]
+      }
+    ]
+  },
+  "imagePath": "techops-comic/volumes-i-xiv/",
+  "pdfFilename": "TechOps-Hero-I-XIV-Phone-Edition-R3.pdf",
+  "pdfBytes": 231366070,
+  "pdfSha256": "a802c46007f11e0f316e39e7949e8b8821faeaa48c2605c7ad3a2605ff6e1069"
+}

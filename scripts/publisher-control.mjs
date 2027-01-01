@@ -11,6 +11,8 @@ export function validateRequest(request, manifest, raw, actor, owner) {
   need(['status', 'prepare', 'stage', 'publish', 'resume'].includes(request.action), 'Invalid action');
   const identity = hash(raw);
   if (request.action !== 'status') {
+    // Remove only after Mike confirms scrolling and navigation on his iPhone.
+    need(manifest.id !== 'ixiv-phone-r3-a802c46007f1', 'PHONE_R3_IPHONE_HOLD');
     need(actor === owner, 'Only the repository owner may request a mutation');
     need(manifest.enabled !== false && !manifest.retired && manifest.lifecycle !== 'retired', 'RELEASE_RETIRED: register the approved revision instead');
     need(idPattern.test(request.request_id || ''), 'A durable request_id is required');

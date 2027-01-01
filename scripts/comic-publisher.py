@@ -156,7 +156,18 @@ def validate_v2(m: dict) -> dict:
          and changed == sorted(set(changed)), 'Changed pages must be unique sorted page numbers')
     if m['edition'] == 'ixiv':
         pagination = m.get('pagination')
-        if m['id'] == CLARITY_RELEASE + '-recovery':
+        if m['id'] == 'ixiv-phone-r3-a802c46007f1':
+            # Target PR is bound separately by the controller and reviewed head.
+            # Freeze everything else, including every image, source and pagination.
+            payload = json.dumps({k: v for k, v in m.items() if k != 'target'},
+                                 sort_keys=True, separators=(',', ':')).encode()
+            need(hashlib.sha256(payload).hexdigest() ==
+                 'b6a6c0194aeed06a9de4b188452ee2a394bb5bc47c9eb1474a7202d5e71052c7',
+                 'Phone R3 differs from the frozen 577-page source')
+            need(set(target) == {'branch', 'pr'} and target['pr'] > 169
+                 and target['branch'] == 'release/ixiv-phone-r3-a802c46007f1',
+                 'Phone R3 requires a dedicated release PR')
+        elif m['id'] == CLARITY_RELEASE + '-recovery':
             original = Path(__file__).resolve().parents[1] / f'publishing/releases/{CLARITY_RELEASE}.json'
             approved = json.loads(original.read_text(encoding='utf-8'))
             actual = {k: v for k, v in m.items() if k not in ('id', 'target')}

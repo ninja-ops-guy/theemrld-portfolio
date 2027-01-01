@@ -56,6 +56,15 @@ export async function finalizePublication(distRoot = path.join(ROOT, 'dist')) {
   if (pacing) { expected.g = 318; expected['xiii-r'] = 54; }
   const chapterOne = manifest.books.ixiv?.revision === 'ixiv-chapter-one-20261206';
   const book = manifest.books.ixiv;
+  const phoneId = 'ixiv-phone-r3-a802c46007f1';
+  const phone = book?.publisherRelease === phoneId;
+  if (phone && (book.revision !== phoneId || book.contentRevision !== phoneId ||
+      book.pdfSha256 !== 'a802c46007f11e0f316e39e7949e8b8821faeaa48c2605c7ad3a2605ff6e1069' ||
+      book.pdfBytes !== 231366070 || book.releaseTag !== 'techops-' + phoneId ||
+      book.pdfFilename !== 'TechOps-Hero-I-XIV-Phone-Edition-R3.pdf' ||
+      Object.keys(book.pageDimensions ?? {}).length !== 577)) {
+    throw new Error('Phone R3 identity or dimensions changed');
+  }
   const clarityId = 'ixiv-chapter-clarity-61a1d4c397a2';
   const recovery = book?.publisherRelease === clarityId + '-recovery';
   if (recovery && (book.contentRevision !== clarityId ||
@@ -67,10 +76,10 @@ export async function finalizePublication(distRoot = path.join(ROOT, 'dist')) {
     && (book.publisherRelease === clarityId || recovery);
   const opening = manifest.books.g?.revision === 'g-pacing-5508929170ca'
     && manifest.books['xiii-r']?.revision === 'xiii-r-opening-20261130'
-    && (clarity || chapterOne || manifest.books.ixiv?.revision === 'ixiv-opening-20261130');
+    && (phone || clarity || chapterOne || manifest.books.ixiv?.revision === 'ixiv-opening-20261130');
   if (opening) { expected.g = 318; expected['xiii-r'] = 52; }
   if (Object.hasOwn(manifest.books, 'ixiv')) {
-    expected.ixiv = clarity ? 552 : chapterOne ? 511 : opening ? 510 : pacing ? 512 : 514;
+    expected.ixiv = phone ? 577 : clarity ? 552 : chapterOne ? 511 : opening ? 510 : pacing ? 512 : 514;
     if (manifest.books.ixiv.imagePath !== 'techops-comic/volumes-i-xiv/' ||
         !labels.ixiv?.label || !labels.ixiv?.title ||
         manifest.imageCount !== Object.values(expected).reduce((sum, n) => sum + n, 0)) {
