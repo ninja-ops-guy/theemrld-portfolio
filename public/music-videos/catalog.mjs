@@ -269,6 +269,27 @@ export const SCREENING_FILMS = Object.freeze([
     "preview": "../terminal-media/memory-palace-r88-preview.mp4",
     "previewBytes": 617343,
     "previewSha256": "fe5ebfa96f2f7f317a4402e13675f03deb98b684277d77bd99e3616aed6150f7"
+  }),
+  Object.freeze({
+      "id": "agamemnon-ionas-revenge-r46",
+      "title": "Agamemnon — Iona’s Revenge",
+      "kind": "Music video",
+      "state": "screening",
+      "media": "../terminal-media/agamemnon-ionas-revenge-r46.mp4",
+      "poster": "../terminal-media/agamemnon-ionas-revenge-r46.webp",
+      "description": "Creator-authorized under-construction R46 screening cut of Iona’s Revenge.",
+      "runtimeSeconds": 162.291667,
+      "chronology": null,
+      "comicHref": "../#/comic",
+      "revision": "R46",
+      "screeningEvidence": "creator-authorized-screening-2027-01-01-agamemnon-r46",
+      "mediaBytes": 44517917,
+      "mediaSha256": "040b6f7d9d11d158baf20856e033f8372bcfa06493dff14827070ac54c4f7c07",
+      "posterBytes": 27164,
+      "posterSha256": "9c7e38838cc5320c0eb0d460aff7a3eec504848f206241af9fb848bc6ad15220",
+      "preview": "../terminal-media/agamemnon-ionas-revenge-r46-preview.mp4",
+      "previewBytes": 601525,
+      "previewSha256": "6ef332950d6a576ccb5c583f3aa7fe0b707435298710883f8ca61095f521559b"
   })
 ]);
 const localVideo = /^\.\.\/terminal-media\/[a-z0-9-]+\.mp4$/;

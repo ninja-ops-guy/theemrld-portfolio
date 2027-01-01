@@ -350,6 +350,7 @@ REVIEW_ROWS = [
     ("when-we-were-together-r22","When We Were Together","R22"),
     ("running-back-roads-r2","Running Back Roads","R2"),
     ("memory-palace-r88","Memory Palace","R8.8"),
+    ("agamemnon-ionas-revenge-r46","Agamemnon — Iona’s Revenge","R46"),
 ]
 CARD_COUNT = 1 + len(REVIEW_ROWS)
 PREVIEW_PATHS = {
