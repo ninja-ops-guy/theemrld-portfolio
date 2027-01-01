@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PUBLIC_FILMS, SCREENING_FILMS, screeningCatalogue } from '../public/music-videos/catalog.mjs';
+import {previewBinding} from '../public/music-videos/preview.mjs';
 
 export const PAGE_LIMIT_BYTES = 1_000_000_000;
 const SCREENING_DIR = 'terminal-media';
@@ -40,8 +41,8 @@ async function hashFile(file) {
   return hash.digest('hex');
 }
 
-function boundInventory(entries) {
-  const approved = screeningCatalogue(PUBLIC_FILMS,entries).filter(f=>f.state==='screening');
+function boundInventory(entries,published) {
+  const approved = screeningCatalogue(published,entries).filter(f=>f.state==='screening');
   if (approved.length !== entries.length) throw Error('Screening manifest contains rejected, duplicate, or unbound entries');
   const expected = new Map();
   for (const film of approved) for (const [url,bytes,sha256] of [
@@ -53,6 +54,14 @@ function boundInventory(entries) {
       throw Error('Screening media path or size not eligible');
     }
     expected.set(rel,{bytes,sha256,film:film.id,revision:film.revision});
+  }
+  // Preview attachments must be separately approved local media, even for the baseline trailer.
+  for (const film of screeningCatalogue(published,entries)) {
+    const binding=previewBinding(film);
+    if (!binding) continue;
+    const rel=binding.url.slice(3);
+    if (expected.has(rel) || BASELINE_MEDIA.has(rel)) throw Error('Duplicate preview path');
+    expected.set(rel,{bytes:binding.bytes,sha256:binding.sha256,film:film.id,revision:film.revision??'published trailer preview'});
   }
   return expected;
 }
@@ -80,11 +89,11 @@ async function checkInventory(root,expected) {
 }
 
 export async function inspectScreeningRelease({
-  publicRoot,distRoot,entries=SCREENING_FILMS,limitBytes=PAGE_LIMIT_BYTES
+  publicRoot,distRoot,entries=SCREENING_FILMS,published=PUBLIC_FILMS,limitBytes=PAGE_LIMIT_BYTES
 }) {
   if (!Number.isSafeInteger(limitBytes) || limitBytes<=0 || limitBytes>PAGE_LIMIT_BYTES) throw Error('Invalid build capacity limit');
   // Validate both pre-build source files and the exact deployed files; no accidental substitution.
-  const expected = boundInventory(entries);
+  const expected = boundInventory(entries,published);
   if (!expected.size) throw Error('No screening derivatives bound to this review batch');
   const dist = path.resolve(distRoot);
   const all = await filesUnder(dist);

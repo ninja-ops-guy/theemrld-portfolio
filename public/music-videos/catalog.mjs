@@ -34,7 +34,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 50963109,
     "mediaSha256": "2a1a81b04a1444ea75b8fff6ae9f0656ca07159d9ece228ab03ca8095caf991c",
     "posterBytes": 41656,
-    "posterSha256": "de72ff9c9a5ffd36870f588ed48412d1b8e41d278ed148a111cb6a77316fb485"
+    "posterSha256": "de72ff9c9a5ffd36870f588ed48412d1b8e41d278ed148a111cb6a77316fb485",
+    "preview": "../terminal-media/erosion-r541-preview.mp4",
+    "previewBytes": 215393,
+    "previewSha256": "49cd44ffedbfacffa0ae0f27ec17b03b39fa631a7a4f61a844130d768ffd2dc2"
   }),
   Object.freeze({
     "id": "idle-r5-exact-audio",
@@ -52,7 +55,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 21433057,
     "mediaSha256": "12eebacdd3ab1e2419280b97df275215566292f1041e53cfa56ea01f225a9695",
     "posterBytes": 30670,
-    "posterSha256": "149660e3f2cc2a95ed77167aeed31571b5ea50e9c41988b6b8d9a253a763979b"
+    "posterSha256": "149660e3f2cc2a95ed77167aeed31571b5ea50e9c41988b6b8d9a253a763979b",
+    "preview": "../terminal-media/idle-r5-exact-audio-preview.mp4",
+    "previewBytes": 247132,
+    "previewSha256": "fe6535c0e1a0b99ff7766aa9a5043211454a88a6a585c61761e397ff05d4d390"
   }),
   Object.freeze({
     "id": "starstruck-blue-r918",
@@ -70,7 +76,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 18154805,
     "mediaSha256": "18811d4383cb57ce2679bb10ea45ed75f56bed8013a5b26265ac18db99109f43",
     "posterBytes": 253450,
-    "posterSha256": "584e21f8eeb8eaecf2b9f855942ce05b7c887780120646d71333d3ae2c11086d"
+    "posterSha256": "584e21f8eeb8eaecf2b9f855942ce05b7c887780120646d71333d3ae2c11086d",
+    "preview": "../terminal-media/starstruck-blue-r918-preview.mp4",
+    "previewBytes": 476644,
+    "previewSha256": "9d0a1a920ee3435f517166a11a80b69590969743047d4e6125704d43f47c3c5c"
   }),
   Object.freeze({
     "id": "sense-of-direction-r5c",
@@ -88,7 +97,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 10253138,
     "mediaSha256": "67896f5abe8061657cfff681e099d7752e5c934c28a5ed7799b7cad1ad076876",
     "posterBytes": 21182,
-    "posterSha256": "b4bdd1f5953cd415c0ea4a4b41360c7510e04da55b3a2fc189557c29804b0d96"
+    "posterSha256": "b4bdd1f5953cd415c0ea4a4b41360c7510e04da55b3a2fc189557c29804b0d96",
+    "preview": "../terminal-media/sense-of-direction-r5c-preview.mp4",
+    "previewBytes": 238492,
+    "previewSha256": "2240b8040c35807ec57a14bceb44e0f8ff8deb2bdb2a7151b9cf35dee9363e86"
   }),
   Object.freeze({
     "id": "worth-it-r61",
@@ -106,7 +118,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 19628489,
     "mediaSha256": "820b887d833806636b6e2f65f184a364bc0caf49913e67d14c6825b1daed7bc8",
     "posterBytes": 36822,
-    "posterSha256": "c83750ebfcabca569d6887c4289b92e7f0b957c8096555c1ada31f596de0c8cf"
+    "posterSha256": "c83750ebfcabca569d6887c4289b92e7f0b957c8096555c1ada31f596de0c8cf",
+    "preview": "../terminal-media/worth-it-r61-preview.mp4",
+    "previewBytes": 239095,
+    "previewSha256": "280c3118c8d7f60c893647f6f4071aa5996abf523baab8de1fa93502c91d3a76"
   }),
   Object.freeze({
     "id": "nostalgia-r4",
@@ -124,7 +139,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 32377034,
     "mediaSha256": "6e3c07aa2348d964e34fe04282540c4c6187e3a083737cc5ca5e9b6dd32b26ac",
     "posterBytes": 14502,
-    "posterSha256": "1ab7d426086dcb382f156bbf5f2f952f870e30fda10aad279fad6f3c61b23538"
+    "posterSha256": "1ab7d426086dcb382f156bbf5f2f952f870e30fda10aad279fad6f3c61b23538",
+    "preview": "../terminal-media/nostalgia-r4-preview.mp4",
+    "previewBytes": 179524,
+    "previewSha256": "f2b8eb9aabcdc5969faba776de569f18b50e9960c3465145d4e5bb0282724698"
   }),
   Object.freeze({
     "id": "enough-time-r6",
@@ -142,7 +160,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 65335391,
     "mediaSha256": "f763cdc62424083bd91cff42f78337b3974cf4984b6b9935fb7faf410dd37085",
     "posterBytes": 32868,
-    "posterSha256": "3157a8c26b1ea08ed7e7a2773e50c1c2c3feb274d236167bd30439ce4b2e9822"
+    "posterSha256": "3157a8c26b1ea08ed7e7a2773e50c1c2c3feb274d236167bd30439ce4b2e9822",
+    "preview": "../terminal-media/enough-time-r6-preview.mp4",
+    "previewBytes": 152726,
+    "previewSha256": "cb492c596d589ce327063c64e267352cab69ce26fde84b37049505327e3f9316"
   }),
   Object.freeze({
     "id": "chariot-el-r2",
@@ -160,7 +181,31 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 75218739,
     "mediaSha256": "68e8d253baf2c3d4dc818daca7b5356e999f100291ee4919450eec0a2bf28cc2",
     "posterBytes": 52674,
-    "posterSha256": "d9c280768c417cdb95e1b9905e73d4f233f673d4657bf432227d62572ceb7c88"
+    "posterSha256": "d9c280768c417cdb95e1b9905e73d4f233f673d4657bf432227d62572ceb7c88",
+    "preview": "../terminal-media/chariot-el-r2-preview.mp4",
+    "previewBytes": 1068033,
+    "previewSha256": "e2bfec2498d31fd801c58eed3aaeb012cb3102ca690ecc04d8138d3dd6b3dc23"
+  }),
+  Object.freeze({
+    "id": "chariot-el-r1-promo",
+    "title": "The Chariot — Promo",
+    "kind": "Music video",
+    "state": "screening",
+    "media": "../terminal-media/chariot-el-r1-promo.mp4",
+    "poster": "../terminal-media/chariot-el-r1-promo.webp",
+    "description": "Creator-authorized under-construction 20-second R1 promo; separate from the El R2 song video.",
+    "runtimeSeconds": 20.25,
+    "chronology": null,
+    "comicHref": "../#/comic",
+    "revision": "R1 Promo",
+    "screeningEvidence": "creator-authorized-screening-2026-12-31-chariot-promo",
+    "mediaBytes": 5417958,
+    "mediaSha256": "7266db2d8c9ece17800c0d80c664c99b66771e54e1569527332267f220c8781e",
+    "posterBytes": 31020,
+    "posterSha256": "0e60875262702a6a6c2266b92f60477495c10220f693267c99c5390ec355a504",
+    "preview": "../terminal-media/chariot-el-r1-promo-preview.mp4",
+    "previewBytes": 516206,
+    "previewSha256": "87ae4b145e01bc08d2adcde56ae2680fe6afb85a6be7ae225607503b72824c92"
   }),
   Object.freeze({
     "id": "when-we-were-together-r22",
@@ -178,7 +223,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 37418212,
     "mediaSha256": "0f28dd7a712bcb32816e1a5e24b92ee5d439eca979088d393ccbae456035cb2a",
     "posterBytes": 15370,
-    "posterSha256": "76f89528dd33c940fb055f79d7e0e39c39db86da4626299a2094710b02abee3b"
+    "posterSha256": "76f89528dd33c940fb055f79d7e0e39c39db86da4626299a2094710b02abee3b",
+    "preview": "../terminal-media/when-we-were-together-r22-preview.mp4",
+    "previewBytes": 202824,
+    "previewSha256": "f4f9d735d75f9b0cf709cc8d6aa90f694d93edbe5d256ec04d20f9086e9c6e5b"
   }),
   Object.freeze({
     "id": "running-back-roads-r2",
@@ -196,25 +244,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 75106682,
     "mediaSha256": "706606356b0932efcd5f49e522563c1eb405c8ae5483f699b00c1efc94605ec0",
     "posterBytes": 27482,
-    "posterSha256": "b172d02342cf2dc318d2daed43883d2210c30fa3f78d8484d08d03b347b08e21"
-  }),
-  Object.freeze({
-    "id": "where-did-the-time-go-r1",
-    "title": "Where Did the Time Go",
-    "kind": "Music video",
-    "state": "screening",
-    "media": "../terminal-media/where-did-the-time-go-r1.mp4",
-    "poster": "../terminal-media/where-did-the-time-go-r1.webp",
-    "description": "Creator-authorized under-construction R1 screening cut; not an artistic final or public-release master.",
-    "runtimeSeconds": 70.0,
-    "chronology": null,
-    "comicHref": "../#/comic",
-    "revision": "R1",
-    "screeningEvidence": "creator-authorized-screening-2026-12-31-five-only",
-    "mediaBytes": 34521937,
-    "mediaSha256": "7992eb9be7eedfe4102f04ae459254222cc333192d0afc5bb916bf61a58cdd5b",
-    "posterBytes": 9976,
-    "posterSha256": "783c8d37cb233563a84f6f095bec9fa0bae84adc495aa7bd61e52edda37df1f8"
+    "posterSha256": "b172d02342cf2dc318d2daed43883d2210c30fa3f78d8484d08d03b347b08e21",
+    "preview": "../terminal-media/running-back-roads-r2-preview.mp4",
+    "previewBytes": 619530,
+    "previewSha256": "fc8e06788281ebc6442a2291b36631550527df3f1ea03edb5cc42f6df23a8f44"
   }),
   Object.freeze({
     "id": "memory-palace-r88",
@@ -232,7 +265,10 @@ export const SCREENING_FILMS = Object.freeze([
     "mediaBytes": 61122734,
     "mediaSha256": "38d3b43bd2e088d202661a18aa67778268825c3e88d1684af0fded758b1e6e81",
     "posterBytes": 36660,
-    "posterSha256": "5b27ce0cb3eb62abb10e705df77958c95a253446fa24f8b283ca6a89e117ec66"
+    "posterSha256": "5b27ce0cb3eb62abb10e705df77958c95a253446fa24f8b283ca6a89e117ec66",
+    "preview": "../terminal-media/memory-palace-r88-preview.mp4",
+    "previewBytes": 617343,
+    "previewSha256": "fe5ebfa96f2f7f317a4402e13675f03deb98b684277d77bd99e3616aed6150f7"
   })
 ]);
 const localVideo = /^\.\.\/terminal-media\/[a-z0-9-]+\.mp4$/;
