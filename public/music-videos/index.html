@@ -101,6 +101,14 @@
           <button id="screening-lock" type="button">[LOCK ROOM]</button>
         </div>
         <p id="release-count" class="archive-status" aria-live="polite">Loading archive</p>
+        <div class="view-bar" aria-label="Screening display controls">
+          <div class="view-controls" role="group" aria-label="Screening view">
+            <button id="view-gallery" type="button" aria-pressed="true" disabled>[GALLERY]</button>
+            <button id="view-list" type="button" aria-pressed="false" disabled>[LIST]</button>
+          </div>
+          <button id="preview-toggle" type="button" aria-pressed="false" disabled>Pause previews</button>
+          <p class="small" id="view-description" aria-live="polite">Gallery: select a film to open its full player.</p>
+        </div>
         <div id="film-list" class="film-list"></div>
         <p class="small note">Current cuts are screening versions. Album trailers are identified separately from full music videos.</p>
       </section>

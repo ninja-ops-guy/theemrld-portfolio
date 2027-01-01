@@ -346,12 +346,16 @@ REVIEW_ROWS = [
     ("nostalgia-r4","Feeling Like Nostalgia","R4"),
     ("enough-time-r6","I Didn’t Have Enough Time","R6"),
     ("chariot-el-r2","The Chariot","El R2"),
+    ("chariot-el-r1-promo","The Chariot — Promo","R1 Promo"),
     ("when-we-were-together-r22","When We Were Together","R22"),
     ("running-back-roads-r2","Running Back Roads","R2"),
-    ("where-did-the-time-go-r1","Where Did the Time Go","R1"),
     ("memory-palace-r88","Memory Palace","R8.8"),
 ]
 CARD_COUNT = 1 + len(REVIEW_ROWS)
+PREVIEW_PATHS = {
+    '/terminal-media/despair-nights-dried-trailer-preview.mp4',
+    *('/terminal-media/'+slug+'-preview.mp4' for slug,_,_ in REVIEW_ROWS),
+}
 VIDEO_PATHS = {
     "/terminal-media/despair-nights-dried.mp4",
     "/music-videos/qa-silent-fixture.mp4",
@@ -388,7 +392,7 @@ def assert_all_screening_paused(page):
     assert page.locator('#film-list').get_by_text('Story order',exact=False).count()==0
     assert page.locator('#film-list').get_by_text('under-construction',exact=False).count()==len(REVIEW_ROWS)
 
-def authorize_routes(context):
+def authorize_routes(context, fixture_previews=False):
     requests = []
     def handle(route):
         u = urlsplit(route.request.url)
@@ -402,6 +406,18 @@ def authorize_routes(context):
             return
         if u.path == "/music-videos/catalog.mjs":
             requests.append("screening-catalogue")
+            if fixture_previews:
+                # Dedicated synthetic gallery exercise: retain the actual catalogue data and
+                # validation functions, adding silent local fixture bindings to screening rows.
+                response=route.fetch()
+                assert response.ok
+                body=response.text()
+                body=body.replace('export const SCREENING_FILMS','const ORIGINAL_SCREENING_FILMS',1)
+                # Original validation functions receive exported fixture rows. Each route
+                # still serves only the original synthetic silent fixture.
+                body+='\nexport const SCREENING_FILMS = ORIGINAL_SCREENING_FILMS.map((f,i)=>i===0 ? {...Object.fromEntries(Object.entries(f).filter(([k])=>!k.startsWith("preview")))} : {...f,preview:"../terminal-media/"+f.id+"-preview.mp4",previewBytes:12197,previewSha256:"'+FIXTURE_SHA256+'"});\n'
+                route.fulfill(status=200,content_type="text/javascript",body=body)
+                return
         # Distinguish screening-room requests from the home page's existing artwork.
         if u.path in POSTER_PATHS:
             if urlsplit(route.request.frame.url).path == "/music-videos/":
@@ -410,9 +426,9 @@ def authorize_routes(context):
             route.fulfill(status=200,content_type="image/png",body=base64.b64decode(
                 "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVd8AAAAASUVORK5CYII="))
             return
-        if u.path in VIDEO_PATHS:
+        if u.path in VIDEO_PATHS or u.path in PREVIEW_PATHS:
             if urlsplit(route.request.frame.url).path == "/music-videos/":
-                requests.append("screening-media")
+                requests.append("screening-preview" if u.path in PREVIEW_PATHS else "screening-media")
             requests.append("silent-fixture")
             # Full same-origin synthetic file. For native seeking, handle byte-range explicitly.
             raw = route.request.headers.get("range")
@@ -450,16 +466,21 @@ def assert_screening_locked(page, requests, before):
     expect(page.locator("#screening-content")).to_be_hidden()
     expect(page.locator("#film-list video, #film-list source, #film-list iframe")).to_have_count(0)
     assert page.evaluate("!!document.querySelector('#screening-passcode') && !document.querySelector('video[src],audio[src],iframe[src]')"), "media element leaked"
-    observed = [r for r in requests[before:] if r in ("screening-catalogue","screening-poster","screening-media","unexpected-screening-asset")]
+    observed = [r for r in requests[before:] if r in ("screening-catalogue","screening-poster","screening-media","screening-preview","unexpected-screening-asset")]
     assert observed == [], "catalogue or media requested while locked"
 
-def unlock_screening(page):
+def unlock_screening(page, list_view=True):
     field = page.get_by_label("Screening passcode",exact=True)
     expect(field).to_be_enabled()
     field.fill(PASSCODE)
     field.press("Enter")
     expect(page.get_by_role("heading",name="Screening library",exact=True)).to_be_visible()
-    assert_all_screening_paused(page)
+    expect(page.locator('#view-gallery')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('#film-list .gallery-card')).to_have_count(CARD_COUNT)
+    if list_view:
+        page.locator('#view-list').click()
+        assert_all_screening_paused(page)
+        page.locator('#release-heading').focus()
     assert page.evaluate("document.querySelector('#screening-passcode').value === ''"),"passcode retained in input"
 
 def check_screening(browser, label, mobile=False, storage_blocked=False):
@@ -501,6 +522,8 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         if not storage_blocked:
             page.reload(wait_until="domcontentloaded",timeout=30000)
             expect(page.get_by_role("heading",name="Screening library",exact=True)).to_be_visible()
+            expect(page.locator('#view-gallery')).to_have_attribute('aria-pressed','true')
+            page.locator('#view-list').click()
             assert_all_screening_paused(page)
         else:
             before=len(requests)
@@ -514,13 +537,13 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         first.get_by_role("button",name="Play video",exact=True).click()
         page.wait_for_function("""() => {
           const a=document.querySelectorAll('#film-list video');
-          return a.length===13 && !a[1].paused && a[1].currentTime>0 &&
+          return a.length>1 && !a[1].paused && a[1].currentTime>0 &&
             Array.from(a).filter(v=>!v.paused).length===1;
         }""",timeout=12000)
         second.get_by_role("button",name="Play video",exact=True).click()
         page.wait_for_function("""() => {
           const a=document.querySelectorAll('#film-list video');
-          return a.length===13 && a[1].paused && !a[12].paused && a[12].currentTime>0 &&
+          return a.length>1 && a[1].paused && !a[a.length-1].paused && a[a.length-1].currentTime>0 &&
             Array.from(a).filter(v=>!v.paused).length===1;
         }""",timeout=12000)
         expect(first.get_by_role("button",name="Play video",exact=True)).to_be_visible()
@@ -528,7 +551,7 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         # Preserve references to all scoped real players to prove removal, no test-side mutation.
         page.evaluate("window.__gateWitness=Array.from(document.querySelectorAll('#film-list video'))")
         page.get_by_role("button",name="[LOCK ROOM]",exact=True).click()
-        page.wait_for_function("window.__gateWitness.length===13 && window.__gateWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.hasAttribute('poster') && !v.isConnected)")
+        page.wait_for_function("(count)=>window.__gateWitness.length===count && window.__gateWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.hasAttribute('poster') && !v.isConnected)",arg=CARD_COUNT)
         expect(field).to_be_focused()
         before=len(requests)
         page.wait_for_timeout(300)
@@ -537,7 +560,64 @@ def check_screening(browser, label, mobile=False, storage_blocked=False):
         assert_screening_locked(page,requests,before)
         result.update(status="PASS", storage="blocked document-only fallback" if storage_blocked else "session only",
                       routed_request_counts={k:requests.count(k) for k in set(requests)},
-                      checks=["no locked catalogue/media traffic","wrong passcode stays locked","correct passcode opens 13 paused players","session reload or blocked-storage fallback","two ordinary plays pause the first, only one active; relock detaches all 13","cold reload remains locked","no viewport overflow"])
+                      checks=["no locked catalogue/media traffic","wrong passcode stays locked",f"correct passcode opens gallery, list has {CARD_COUNT} paused players","session reload or blocked-storage fallback",f"two ordinary plays pause the first, only one active; relock detaches all {CARD_COUNT}","cold reload remains locked","no viewport overflow"])
+    except Exception as exc:
+        result["error"]=redact_error(exc)
+        raise RuntimeError(redact_error(exc)) from None
+    finally:
+        results.append(result)
+        ctx.close()
+
+def check_gallery(browser,label,mobile=False,reduced=False):
+    ctx=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1280,"height":900},
+                            is_mobile=mobile,has_touch=mobile,reduced_motion="reduce" if reduced else "no-preference",
+                            service_workers="block")
+    requests=authorize_routes(ctx,fixture_previews=True)
+    page=ctx.new_page()
+    result={"scenario":label,"status":"HOLD","media":"silent synthetic gallery fixture; actual full film not requested until manual play"}
+    try:
+        page.goto(BASE+"music-videos/",wait_until="networkidle",timeout=30000)
+        assert_screening_locked(page,requests,0)
+        unlock_screening(page,list_view=False)
+        cards=page.locator('#film-list .gallery-card')
+        expect(cards).to_have_count(CARD_COUNT)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert cards.nth(1).locator('video').count()==0,"missing preview did not fall back to poster"
+        assert not page.locator('#film-list .film-card video').count()
+        assert not [r for r in requests if r=="screening-media"]
+        # Pick a known preview-backed card and scroll using the standard browser viewport.
+        previewCard=cards.nth(2)
+        previewCard.scroll_into_view_if_needed()
+        if reduced:
+            page.wait_for_timeout(500)
+            assert page.locator('.gallery-frame video[src]').count()==0
+            assert not [r for r in requests if r=="screening-preview"]
+        else:
+            page.wait_for_function("""() => Array.from(document.querySelectorAll('.gallery-frame video')).some(v=>v.hasAttribute('src') && !v.paused && v.currentTime>0 && v.loop && v.muted)""",timeout=12000)
+            assert page.evaluate("""() => Array.from(document.querySelectorAll('.gallery-frame video[src]')).every(v=>v.muted && v.loop && !v.controls && !v.autoplay && v.getBoundingClientRect().bottom>0 && v.getBoundingClientRect().top<innerHeight)""")
+            page.locator('#preview-toggle').click()
+            assert page.locator('.gallery-frame video[src]').count()==0
+            page.locator('#preview-toggle').click()
+            previewCard.scroll_into_view_if_needed()
+            page.wait_for_function("() => Array.from(document.querySelectorAll('.gallery-frame video')).some(v=>!v.paused && v.hasAttribute('src'))")
+        # Normal keyboard/touch action opens the unchanged full-player list, without starting playback.
+        page.evaluate("window.__galleryWitness=Array.from(document.querySelectorAll('.gallery-frame video'))")
+        opening=previewCard.get_by_role('button')
+        if mobile: opening.tap()
+        else: opening.focus(); opening.press('Enter')
+        expect(page.locator('#view-list')).to_have_attribute('aria-pressed','true')
+        assert_all_screening_paused(page)
+        assert page.evaluate("window.__galleryWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.isConnected)")
+        assert page.evaluate("document.activeElement.textContent==='Play video'")
+        # Mode switch back clears all full sources and never starts a full song.
+        page.evaluate("window.__listWitness=Array.from(document.querySelectorAll('#film-list video'))")
+        page.locator('#view-gallery').click()
+        assert page.evaluate("window.__listWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.isConnected)")
+        page.evaluate("window.__finalWitness=Array.from(document.querySelectorAll('.gallery-frame video'))")
+        page.locator('#screening-lock').click()
+        assert page.evaluate("window.__finalWitness.every(v=>v.paused && !v.hasAttribute('src') && !v.isConnected)")
+        expect(page.locator('#film-list video')).to_have_count(0)
+        result["status"]="PASS"
     except Exception as exc:
         result["error"]=redact_error(exc)
         raise RuntimeError(redact_error(exc)) from None
@@ -585,7 +665,7 @@ def check_flight_boot(browser, label, mobile=False, dismiss=False):
         expect(boot).to_be_hidden(timeout=3200)
         expect(field).to_be_enabled()
         assert_screening_locked(page,requests,0)
-        assert not [r for r in requests if r in ("screening-media","screening-poster","screening-catalogue","blocked-external","blocked-other-media")]
+        assert not [r for r in requests if r in ("screening-media","screening-preview","screening-poster","screening-catalogue","blocked-external","blocked-other-media")]
         result.update(status="PASS",checks=["actual boot displayed","pointer-transparent and aria-hidden","dismissal or natural finite handoff","existing locked input remains usable","zero locked-media/provider request","viewport fits"])
     except Exception as exc:
         result["error"]=redact_error(exc)
@@ -726,6 +806,11 @@ def main():
                 for name,mobile,dismiss in (("desktop-flight-boot",False,False),("portrait-flight-boot-dismiss",True,True)):
                     try:
                         check_flight_boot(browser,name,mobile,dismiss)
+                    except Exception as error:
+                        failures.append(f"{name}: {redact_error(error)}")
+                for name,mobile,reduced in (("desktop-gallery",False,False),("portrait-gallery",True,False),("reduced-motion-gallery",False,True)):
+                    try:
+                        check_gallery(browser,name,mobile,reduced)
                     except Exception as error:
                         failures.append(f"{name}: {redact_error(error)}")
                 for name,mobile,storage_blocked in (("desktop-screening-room",False,False),("portrait-screening-room",True,False),("blocked-storage-screening-room",False,True)):

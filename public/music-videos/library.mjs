@@ -1,4 +1,5 @@
 import {matchesPasscode, readGrant, writeGrant} from './gate.mjs';
+import {previewBinding} from './preview.mjs';
 
 const list = document.getElementById('film-list');
 const count = document.getElementById('release-count');
@@ -15,6 +16,47 @@ const lock = document.getElementById('screening-lock');
 let unlocked = false;
 let epoch = 0;
 let mount = null;
+const galleryButton = document.getElementById('view-gallery');
+const listButton = document.getElementById('view-list');
+const previewToggle = document.getElementById('preview-toggle');
+const viewDescription = document.getElementById('view-description');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let selectedView = 'gallery', previewsPaused = false, entries = null, runtimeFormatter = null;
+let observer = null;
+const visiblePreviews = new Map();
+let pageActive = true;
+function stopPreview(video) {
+  video.pause();
+  video.classList.remove('preview-ready');
+  if (video.hasAttribute('src')) { video.removeAttribute('src'); video.load(); }
+}
+function refreshPreviews() {
+  for (const [v,preview] of visiblePreviews) {
+    if (!unlocked || selectedView!=='gallery' || previewsPaused || reduceMotion.matches ||
+        document.hidden || !pageActive || !v.isConnected || !preview.visible || preview.failed) {
+      stopPreview(v); continue;
+    }
+    if (v.getAttribute('src')!==preview.url) v.src=preview.url;
+    if (v.paused) void v.play().catch(error => {
+      // Ignore an intentional stop race; errors otherwise fall back to the poster.
+      if (!v.isConnected || v.getAttribute('src')!==preview.url || error?.name==='AbortError') return;
+      preview.failed=true; stopPreview(v);
+    });
+  }
+}
+function configureViewControls() {
+  galleryButton.setAttribute('aria-pressed',String(selectedView==='gallery'));
+  listButton.setAttribute('aria-pressed',String(selectedView==='list'));
+  galleryButton.disabled=listButton.disabled=!entries;
+  previewToggle.hidden=selectedView!=='gallery';
+  previewToggle.disabled=!entries || reduceMotion.matches || !('IntersectionObserver' in window) || !visiblePreviews.size;
+  previewToggle.setAttribute('aria-pressed',String(previewsPaused || reduceMotion.matches));
+  previewToggle.textContent=reduceMotion.matches?'Previews off (reduced motion)':previewsPaused?'Resume previews':'Pause previews';
+  viewDescription.textContent=selectedView==='gallery'
+    ? 'Gallery: select a film to open its full player.'
+    : 'List: full film players and production notes.';
+}
+
 const node = (tag, cls, contents) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -25,12 +67,14 @@ function pauseAll() {
   for (const video of list.querySelectorAll('video')) video.pause();
 }
 function clearPlayers() {
+  observer?.disconnect(); observer=null; visiblePreviews.clear();
   for (const video of list.querySelectorAll('video')) {
     video.pause();
     video.removeAttribute('src');
     video.removeAttribute('poster');
     video.load();
   }
+  for (const image of list.querySelectorAll('.gallery-frame img')) image.removeAttribute('src');
   list.replaceChildren();
 }
 
@@ -38,6 +82,7 @@ function renderFilms(entries, formatRuntime) {
   const fragment = document.createDocumentFragment();
   for (const f of entries) {
     const article = node('article','film-card');
+    article.dataset.filmId=f.id;
     const frame = node('div','video-frame');
     const video = document.createElement('video');
     video.controls = true;
@@ -109,6 +154,68 @@ function renderFilms(entries, formatRuntime) {
   count.textContent = `${String(entries.length).padStart(2,'0')} SCREENING ${entries.length===1?'ITEM':'ITEMS'}`;
   if (!entries.length) list.append(node('p','small','No films are currently available in this archive.'));
 }
+function renderGallery(films, formatRuntime) {
+  const fragment = document.createDocumentFragment();
+  for (const film of films) {
+    const card=node('article','gallery-card');
+    const button=node('button','gallery-open'); button.type='button';
+    button.setAttribute('aria-label', 'Open full video: '+film.title);
+    const frame=node('span','gallery-frame');
+    const poster=node('img'); poster.src=film.poster; poster.alt=''; poster.loading='lazy';
+    frame.append(poster);
+    let binding=null;
+    try { binding=previewBinding(film); } catch { /* malformed optional metadata: stay poster-only */ }
+    if (binding && 'IntersectionObserver' in window) {
+      const clip=node('video'); clip.muted=true; clip.defaultMuted=true; clip.loop=true;
+      clip.playsInline=true; clip.preload='none'; clip.tabIndex=-1; clip.setAttribute('aria-hidden','true');
+      const preview={url:binding.url,visible:false,failed:false};
+      visiblePreviews.set(clip,preview);
+      clip.addEventListener('playing',()=> {
+        if (clip.getAttribute('src')===preview.url && !clip.paused) clip.classList.add('preview-ready');
+      });
+      clip.addEventListener('error',()=> {
+        if (clip.getAttribute('src')===preview.url) {preview.failed=true;stopPreview(clip);}
+      });
+      frame.append(clip);
+    }
+    const meta=node('span','gallery-meta');
+    meta.append(node('span','tag',film.kind.toUpperCase()));
+    if (film.state==='screening') meta.append(node('span','tag review',' REVIEW CUT / '+film.revision));
+    meta.append(node('span','gallery-title',film.title),node('span','metadata',formatRuntime(film.runtimeSeconds)),node('span','gallery-action','[ OPEN FULL VIDEO ]'));
+    button.append(frame,meta); card.append(button); fragment.append(card);
+    button.addEventListener('click',()=> {
+      if (!unlocked || selectedView!=='gallery') return;
+      setView('list');
+      const article=Array.from(list.querySelectorAll('.film-card')).find(a=>a.dataset.filmId===film.id);
+      if (article) {
+        const play=article.querySelector('.film-controls button');
+        play?.focus({preventScroll:true}); article.scrollIntoView({block:'start'});
+      }
+    });
+  }
+  list.replaceChildren(fragment);
+  if (visiblePreviews.size) {
+    observer=new IntersectionObserver(records=>{
+      for (const record of records) {
+        const p=visiblePreviews.get(record.target);
+        if (p) p.visible=record.isIntersecting && record.intersectionRatio>=.25;
+      }
+      refreshPreviews();
+    },{threshold:[0,.25]});
+    for (const video of visiblePreviews.keys()) observer.observe(video);
+  }
+  count.textContent=`${String(films.length).padStart(2,'0')} SCREENING ${films.length===1?'ITEM':'ITEMS'}`;
+  if (!films.length) list.append(node('p','small','No films are currently available in this archive.'));
+}
+function setView(view) {
+  if (!unlocked || !entries) return;
+  clearPlayers();
+  selectedView=view;
+  list.classList.toggle('gallery-view',view==='gallery');
+  if (view==='gallery') renderGallery(entries,runtimeFormatter);
+  else renderFilms(entries,runtimeFormatter);
+  configureViewControls();
+}
 function lockRoom({persist=true,focus=false}={}) {
   ++epoch;
   unlocked = false;
@@ -116,6 +223,8 @@ function lockRoom({persist=true,focus=false}={}) {
   // Hide and detach media before any further interaction.
   room.hidden = true;
   clearPlayers();
+  entries=null; runtimeFormatter=null; selectedView='gallery'; previewsPaused=false;
+  configureViewControls();
   gate.hidden = false;
   count.textContent = 'Loading archive';
   status.textContent = '[SCREENING ROOM LOCKED]';
@@ -139,7 +248,8 @@ function openRoom({focus=false}={}) {
   // No catalogue import, player creation, poster or video request while locked.
   mount = import('./catalog.mjs').then(({PUBLIC_FILMS,SCREENING_FILMS,screeningCatalogue,formatRuntime}) => {
     if (!unlocked || thisEpoch !== epoch) return;
-    renderFilms(screeningCatalogue(PUBLIC_FILMS,SCREENING_FILMS), formatRuntime);
+    entries=screeningCatalogue(PUBLIC_FILMS,SCREENING_FILMS); runtimeFormatter=formatRuntime;
+    setView('gallery');
   }).catch(() => {
     if (!unlocked || thisEpoch !== epoch) return;
     count.textContent = 'Archive could not load. Lock the room and try again.';
@@ -170,13 +280,20 @@ form.addEventListener('submit', async event => {
   void openRoom({focus:true});
 });
 lock.addEventListener('click', () => lockRoom({focus:true}));
-window.addEventListener('pagehide', pauseAll);
+galleryButton.addEventListener('click',()=>{if(selectedView!=='gallery')setView('gallery');});
+listButton.addEventListener('click',()=>{if(selectedView!=='list')setView('list');});
+previewToggle.addEventListener('click',()=>{previewsPaused=!previewsPaused;configureViewControls();refreshPreviews();});
+reduceMotion.addEventListener('change',()=>{configureViewControls();refreshPreviews();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll();refreshPreviews();});
+window.addEventListener('pagehide',()=>{pageActive=false;pauseAll();refreshPreviews();});
 window.addEventListener('pageshow', () => {
   const stored = readGrant();
   if (stored === false && unlocked) lockRoom({persist:false});
   else if (stored === true && !unlocked) void openRoom();
   // A browser blocking storage allows an in-memory grant only until navigation/reload.
+  pageActive=true;
   pauseAll();
+  refreshPreviews();
 });
 
 input.disabled = false;

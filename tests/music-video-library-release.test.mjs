@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { inspectScreeningRelease,PAGE_LIMIT_BYTES } from '../scripts/music-video-screening-release-check.mjs';
+import {previewBinding,MAX_PREVIEW_BYTES} from '../public/music-videos/preview.mjs';
 const baseline=['despair-nights-dried-cover.webp','despair-nights-dried.mp4','despair-nights-dried.webp'];
 
 async function fixture(t) {
@@ -25,7 +26,7 @@ async function fixture(t) {
     await writeFile(path.join(dir,'fixture-a.webp'),poster);
   }
   await writeFile(path.join(distRoot,'index.html'),'synthetic index');
-  return {publicRoot,distRoot,entries:[film],media,poster};
+  return {publicRoot,distRoot,entries:[film],published:[],media,poster};
 }
 test('counts actual uncompressed regular files and binds both source and built exact hashes',async t=>{
   const q=await fixture(t),result=await inspectScreeningRelease(q);
@@ -73,4 +74,44 @@ test('rejected or duplicate review metadata cannot qualify the build',async t=>{
   await assert.rejects(inspectScreeningRelease({...q,entries:[{...q.entries[0],state:'private'}]}),/rejected|unbound/);
   await assert.rejects(inspectScreeningRelease({...q,entries:[q.entries[0],q.entries[0]]}),/duplicate|rejected/);
   await assert.rejects(inspectScreeningRelease({...q,entries:[]}),/No screening derivatives/);
+});
+
+test('optional preview binding requires separate same-origin slug, bounded bytes and exact hash',()=>{
+  const film={id:'clip',media:'../terminal-media/clip.mp4'};
+  assert.equal(previewBinding(film),null);
+  const good={...film,preview:'../terminal-media/clip-preview.mp4',previewBytes:100,previewSha256:'a'.repeat(64)};
+  assert.deepEqual(previewBinding(good),{url:good.preview,bytes:100,sha256:good.previewSha256});
+  for(const bad of [{...film,preview:good.preview},{...good,preview:film.media},{...good,preview:'../terminal-media/other-preview.mp4'},
+    {...good,previewBytes:MAX_PREVIEW_BYTES+1},{...good,previewSha256:'x'.repeat(64)},{...good,preview:'https://external.example/clip.mp4'}])
+    assert.throws(()=>previewBinding(bad),/Invalid screening preview binding/);
+});
+test('approved preview participates in strict source and finished payload inventory and hash gate',async t=>{
+  const q=await fixture(t),clip=Buffer.from('synthetic muted fixture preview');
+  const preview={preview:'../terminal-media/fixture-a-preview.mp4',previewBytes:clip.length,previewSha256:createHash('sha256').update(clip).digest('hex')};
+  q.entries=[{...q.entries[0],...preview}];
+  for(const root of [q.publicRoot,q.distRoot]) await writeFile(path.join(root,'terminal-media','fixture-a-preview.mp4'),clip);
+  const good=await inspectScreeningRelease(q);
+  assert.equal(good.screeningFiles,3);
+  assert.equal(good.screeningBytes,q.media.length+q.poster.length+clip.length);
+  await assert.rejects(inspectScreeningRelease({...q,entries:[{...q.entries[0],previewSha256:'b'.repeat(64)}]}),/SHA-256 mismatch/);
+  await assert.rejects(inspectScreeningRelease({...q,entries:[{...q.entries[0],previewBytes:null}]}),/Invalid screening preview binding/);
+  await rm(path.join(q.distRoot,'terminal-media','fixture-a-preview.mp4'));
+  await assert.rejects(inspectScreeningRelease(q),/inventory/);
+});
+test('gallery mode UI uses actual buttons, default Gallery, reduced motion and explicit preview-only source',()=>{
+  const base=new URL('../public/music-videos/',import.meta.url);
+  // Tests remain detached from actual media; no soundtrack access.
+  return import('node:fs/promises').then(async fs=>{
+    const html=await fs.readFile(new URL('index.html',base),'utf8'), js=await fs.readFile(new URL('library.mjs',base),'utf8');
+    assert.match(html,/id="view-gallery"[^>]*aria-pressed="true"/);
+    assert.match(html,/id="view-list"[^>]*aria-pressed="false"/);
+    assert.match(html,/id="preview-toggle"/);
+    assert.match(js,/setView\('gallery'\)/);
+    assert.match(js,/new IntersectionObserver/);
+    assert.match(js,/reduceMotion\.matches/);
+    assert.match(js,/previewBinding\(film\)/);
+    assert.match(js,/clip\.loop=true/);
+    assert.match(js,/clip\.muted=true/);
+    assert.match(js,/observer\?\.disconnect\(\)/);
+  });
 });
