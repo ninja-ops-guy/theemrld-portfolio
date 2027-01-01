@@ -47,9 +47,9 @@ test('public page uses same-origin entry points, no private artifact URLs or aut
 });
 
 test('screening list requires explicit upload evidence, full runtime and revision; public remains release-only',()=>{
-  assert.equal(SCREENING_FILMS.length,12);
-  assert.equal(screeningCatalogue(PUBLIC_FILMS,SCREENING_FILMS).length,13);
-  assert.deepEqual(SCREENING_FILMS.map(x=>x.id),["erosion-r541", "idle-r5-exact-audio", "starstruck-blue-r918", "sense-of-direction-r5c", "worth-it-r61", "nostalgia-r4", "enough-time-r6", "chariot-el-r2", "chariot-el-r1-promo", "when-we-were-together-r22", "running-back-roads-r2", "memory-palace-r88"]);
+  assert.equal(SCREENING_FILMS.length,13);
+  assert.equal(screeningCatalogue(PUBLIC_FILMS,SCREENING_FILMS).length,14);
+  assert.deepEqual(SCREENING_FILMS.map(x=>x.id),["erosion-r541", "idle-r5-exact-audio", "starstruck-blue-r918", "sense-of-direction-r5c", "worth-it-r61", "nostalgia-r4", "enough-time-r6", "chariot-el-r2", "chariot-el-r1-promo", "when-we-were-together-r22", "running-back-roads-r2", "memory-palace-r88", "agamemnon-ionas-revenge-r46"]);
   assert.ok(SCREENING_FILMS.every(x=>x.kind==='Music video' && x.state==='screening' && x.chronology===null && x.comicHref==='../#/comic'));
   assert.ok(SCREENING_FILMS.every(x=>x.description.includes('under-construction')));
   const review={...f,id:'review-a',title:'Synthetic review A',state:'screening',screeningEvidence:'synthetic-test-only',runtimeSeconds:12,revision:'R1',
@@ -200,10 +200,10 @@ test('boot watcher dismisses exactly once on normal interaction, completion or b
 
 // Exact approved scope: absence of prospective titles is intentional until separately qualified.
 test('exact selected review runtimes, revisions and media metadata; no private-source locators',()=>{
-  assert.deepEqual(SCREENING_FILMS.map(({revision,runtimeSeconds})=>[revision,runtimeSeconds]),[["R5.41", 241.7], ["R5 (interim)", 104.8], ["R9.18", 63.151995], ["R5C", 93.374981], ["R6.1", 185.333323], ["R4", 82.64], ["R6", 282.166667], ["El R2", 96.4], ["R1 Promo", 20.25], ["R22", 127.633333], ["R2", 221.6], ["R8.8", 166.4]]);
-  assert.equal(new Set(SCREENING_FILMS.flatMap(f=>[f.media,f.poster])).size,24);
-  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes,0),472429348);
-  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes+f.posterBytes,0),473023704);
+  assert.deepEqual(SCREENING_FILMS.map(({revision,runtimeSeconds})=>[revision,runtimeSeconds]),[["R5.41", 241.7], ["R5 (interim)", 104.8], ["R9.18", 63.151995], ["R5C", 93.374981], ["R6.1", 185.333323], ["R4", 82.64], ["R6", 282.166667], ["El R2", 96.4], ["R1 Promo", 20.25], ["R22", 127.633333], ["R2", 221.6], ["R8.8", 166.4], ["R46", 162.291667]]);
+  assert.equal(new Set(SCREENING_FILMS.flatMap(f=>[f.media,f.poster])).size,26);
+  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes,0),516947265);
+  assert.equal(SCREENING_FILMS.reduce((n,f)=>n+f.mediaBytes+f.posterBytes,0),517568785);
   assert.deepEqual(publicCatalogue([...PUBLIC_FILMS,...SCREENING_FILMS]),PUBLIC_FILMS);
   const data=JSON.stringify(SCREENING_FILMS);
   assert.doesNotMatch(data,/libfile_|sandbox:|PRIVATE-REVIEW|https?:\/\//i);
@@ -231,4 +231,13 @@ test('withdrawn reused-clip cut cannot appear in either catalogue',()=>{
 });
 
 import {previewBinding} from "../public/music-videos/preview.mjs";
-test("all 12 authorized music screening rows have exact silent preview metadata; historical trailer falls back",()=>{assert.equal(SCREENING_FILMS.length,12);assert.equal(PUBLIC_FILMS.length,1);assert.equal(previewBinding(PUBLIC_FILMS[0]),null);assert.equal(SCREENING_FILMS.reduce((t,f)=>t+previewBinding(f).bytes,0),4772942);assert.equal(new Set(SCREENING_FILMS.map(f=>previewBinding(f).url)).size,12);});
+test("all 13 authorized music screening rows have exact silent preview metadata; historical trailer falls back",()=>{assert.equal(SCREENING_FILMS.length,13);assert.equal(PUBLIC_FILMS.length,1);assert.equal(previewBinding(PUBLIC_FILMS[0]),null);assert.equal(SCREENING_FILMS.reduce((t,f)=>t+previewBinding(f).bytes,0),5374467);assert.equal(new Set(SCREENING_FILMS.map(f=>previewBinding(f).url)).size,13);});
+
+
+// Exact owner-authorized R46 screening copies: no release master or other cut.
+test('Agamemnon R46 exact screening and preview binding',()=>{
+  const film=SCREENING_FILMS.find(f=>f.id==="agamemnon-ionas-revenge-r46");
+  assert.deepEqual(film,{"id":"agamemnon-ionas-revenge-r46","title":"Agamemnon — Iona’s Revenge","kind":"Music video","state":"screening","media":"../terminal-media/agamemnon-ionas-revenge-r46.mp4","poster":"../terminal-media/agamemnon-ionas-revenge-r46.webp","description":"Creator-authorized under-construction R46 screening cut of Iona’s Revenge.","runtimeSeconds":162.291667,"chronology":null,"comicHref":"../#/comic","revision":"R46","screeningEvidence":"creator-authorized-screening-2027-01-01-agamemnon-r46","mediaBytes":44517917,"mediaSha256":"040b6f7d9d11d158baf20856e033f8372bcfa06493dff14827070ac54c4f7c07","posterBytes":27164,"posterSha256":"9c7e38838cc5320c0eb0d460aff7a3eec504848f206241af9fb848bc6ad15220","preview":"../terminal-media/agamemnon-ionas-revenge-r46-preview.mp4","previewBytes":601525,"previewSha256":"6ef332950d6a576ccb5c583f3aa7fe0b707435298710883f8ca61095f521559b"});
+  assert.ok(!PUBLIC_FILMS.some(f=>f.id===film.id));
+  assert.deepEqual(previewBinding(film),{url:film.preview,bytes:film.previewBytes,sha256:film.previewSha256});
+});
